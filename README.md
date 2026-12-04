@@ -59,7 +59,7 @@ The project is organized around four research questions:
 
 Completed SetFit and Qwen3-8B runs are retained for reproducibility. Results obtained with the legacy `<KW>` placeholder are treated as historical sensitivity experiments rather than definitive evidence of keyword-independent diagnostic robustness; corrected deletion-based runs are tracked separately.
 
-The [reviewed Qwen3 handoff](results/rq3/runs/qwen3_8b_zeroshot_colab_v1/review/INTEGRATION_PROVENANCE.md) is verified against the frozen records; tokenizer replay and Qwen/SetFit deletion runs remain pending. A matched hybrid deletion sensitivity run holds the frozen code/stack indicators fixed. See [RQ3 results](docs/final/RQ3_RESULTS.md) for results and limitations.
+The [reviewed Qwen3 handoff](results/rq3/runs/qwen3_8b_zeroshot_colab_v1/review/INTEGRATION_PROVENANCE.md) is verified against the frozen records; tokenizer replay and Qwen deletion runs remain pending. The matched SetFit normal/deletion predictions are verified: macro-F1 is 0.794423/0.716168, with a paired deletion-minus-normal difference of -0.078255 (project-bootstrap 95% CI [-0.121584, -0.037150]). A matched hybrid deletion sensitivity run holds the frozen code/stack indicators fixed. See [RQ3 results](docs/final/RQ3_RESULTS.md) for provenance and limitations.
 
 # Team
 

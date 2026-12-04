@@ -1,0 +1,279 @@
+{
+  "run_id": "setfit_delete_full_001",
+  "status": "completed",
+  "created_utc": "2026-12-03T17:21:11.140254+00:00",
+  "data": {
+    "path": "data/processed/gold_v1.csv",
+    "sha256": "5ae3365e515e22ceb986859cb84c65a2b1d376872bd11a804033eeebf505da8e",
+    "n_reports": 369,
+    "n_projects": 61,
+    "class_counts": {
+      "concurrency": 122,
+      "memory": 121,
+      "semantic": 126
+    }
+  },
+  "canonical_folds": {
+    "path": "results/rq3/configs/canonical_rq3_folds.csv",
+    "sha256": "8b73d39e6d9125366db2a59656207d82e42fb32dd95641a7cba7ece5c62ff95c",
+    "fold_sizes": {
+      "1": 85,
+      "2": 69,
+      "3": 67,
+      "4": 68,
+      "5": 80
+    }
+  },
+  "lexicon": {
+    "path": "data/raw/keywordSearch/constants.py",
+    "sha256": "04f36a0650a84d9b9114ee04b76447c132e1cab6c3876c271ec8c75eadc0705e",
+    "selection_regex_count": 24
+  },
+  "deletion_transform": {
+    "function": "src.repair_masking.transform",
+    "mode": "delete",
+    "source_sha256": "87c11d63b2428ce2009f5915c04187ca083a2f9df315c3f7e64db3eeeb89f801",
+    "assertions": {
+      "zero_residual_matches": true,
+      "zero_kw_placeholders": true
+    }
+  },
+  "model_id": "sentence-transformers/paraphrase-mpnet-base-v2",
+  "model_revision": "6cc9279c672dc57f94445ef259b28a1b736fec8f",
+  "seed": 42,
+  "training": {
+    "trainer": "setfit.Trainer",
+    "num_epochs": 1,
+    "num_iterations": 20,
+    "batch_size": 4,
+    "samples_per_label": 2,
+    "sampling_note": "SetFit Trainer sampling implementation; package versions recorded in manifest"
+  },
+  "text_columns": [
+    "title",
+    "description_clean",
+    "comments_model"
+  ],
+  "normal_text_sha256": "6ffcfda614f76528c7d243426324ee89b68a99785944c93e8e5e631dd89491a3",
+  "delete_text_sha256": "b268f92a623f79f67e7abb58efc4e82d2898bb89342f257017de39f6ad79b2aa",
+  "versions": {
+    "setfit": "1.2.0",
+    "sentence-transformers": "5.7.0",
+    "transformers": "5.23.0",
+    "datasets": "4.8.5",
+    "torch": "2.14.1+cu130",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "huggingface-hub": "1.33.0"
+  },
+  "python": "3.13.16",
+  "git": {
+    "commit": null,
+    "dirty": null
+  },
+  "script_sha256": "f443fbc259f617419c0588354889ddff3d48b0f952c81dbc0d2ff163139817f5",
+  "historical_normal_equivalence_audit": {
+    "manifest_found": false,
+    "equivalent": false,
+    "reason": "historical manifest not found"
+  },
+  "historical_normal_reused": false,
+  "smoke_test_only": false,
+  "fold_runs": [
+    {
+      "condition": "normal",
+      "fold_id": 1,
+      "train_n": 284,
+      "test_n": 85,
+      "train_seconds": 1944.3201055170002,
+      "inference_seconds": 2.5555793020002966,
+      "prediction_file": "rq3_setfit_normal_fold1.csv"
+    },
+    {
+      "condition": "normal",
+      "fold_id": 2,
+      "train_n": 300,
+      "test_n": 69,
+      "train_seconds": 2187.0206322489994,
+      "inference_seconds": 1.6769726109996554,
+      "prediction_file": "rq3_setfit_normal_fold2.csv"
+    },
+    {
+      "condition": "normal",
+      "fold_id": 3,
+      "train_n": 302,
+      "test_n": 67,
+      "train_seconds": 2230.41008829,
+      "inference_seconds": 1.5104382560002705,
+      "prediction_file": "rq3_setfit_normal_fold3.csv"
+    },
+    {
+      "condition": "normal",
+      "fold_id": 4,
+      "train_n": 301,
+      "test_n": 68,
+      "train_seconds": 2228.1205008319994,
+      "inference_seconds": 1.6197190540005977,
+      "prediction_file": "rq3_setfit_normal_fold4.csv"
+    },
+    {
+      "condition": "normal",
+      "fold_id": 5,
+      "train_n": 289,
+      "test_n": 80,
+      "train_seconds": 2055.296884669,
+      "inference_seconds": 2.085322691998954,
+      "prediction_file": "rq3_setfit_normal_fold5.csv"
+    },
+    {
+      "condition": "delete",
+      "fold_id": 1,
+      "train_n": 284,
+      "test_n": 85,
+      "train_seconds": 1947.2832375239996,
+      "inference_seconds": 2.5480946650022815,
+      "prediction_file": "rq3_setfit_delete_fold1.csv"
+    },
+    {
+      "condition": "delete",
+      "fold_id": 2,
+      "train_n": 300,
+      "test_n": 69,
+      "train_seconds": 2183.2996989899984,
+      "inference_seconds": 1.6518766840017634,
+      "prediction_file": "rq3_setfit_delete_fold2.csv"
+    },
+    {
+      "condition": "delete",
+      "fold_id": 3,
+      "train_n": 302,
+      "test_n": 67,
+      "train_seconds": 2227.6023920709995,
+      "inference_seconds": 1.5048982010011969,
+      "prediction_file": "rq3_setfit_delete_fold3.csv"
+    },
+    {
+      "condition": "delete",
+      "fold_id": 4,
+      "train_n": 301,
+      "test_n": 68,
+      "train_seconds": 2221.0242565180015,
+      "inference_seconds": 1.6128555069990398,
+      "prediction_file": "rq3_setfit_delete_fold4.csv"
+    },
+    {
+      "condition": "delete",
+      "fold_id": 5,
+      "train_n": 289,
+      "test_n": 80,
+      "train_seconds": 2047.5109677360015,
+      "inference_seconds": 2.073751132000325,
+      "prediction_file": "rq3_setfit_delete_fold5.csv"
+    }
+  ],
+  "metrics": {
+    "normal": {
+      "condition": "normal",
+      "n_reports": 369,
+      "n_projects": 61,
+      "macro_f1": 0.7944228467220497,
+      "weighted_f1": 0.7943429323190355,
+      "accuracy": 0.7940379403794038,
+      "mcc": 0.6914265336059743,
+      "per_class_f1": {
+        "concurrency": 0.7755102040816326,
+        "memory": 0.8154506437768241,
+        "semantic": 0.7923076923076923
+      },
+      "classification_report": {
+        "concurrency": {
+          "precision": 0.7723577235772358,
+          "recall": 0.7786885245901639,
+          "f1-score": 0.7755102040816326,
+          "support": 122.0
+        },
+        "memory": {
+          "precision": 0.8482142857142857,
+          "recall": 0.7851239669421488,
+          "f1-score": 0.8154506437768241,
+          "support": 121.0
+        },
+        "semantic": {
+          "precision": 0.7686567164179104,
+          "recall": 0.8174603174603174,
+          "f1-score": 0.7923076923076923,
+          "support": 126.0
+        },
+        "accuracy": 0.7940379403794038,
+        "macro avg": {
+          "precision": 0.7964095752364773,
+          "recall": 0.7937576029975434,
+          "f1-score": 0.7944228467220497,
+          "support": 369.0
+        },
+        "weighted avg": {
+          "precision": 0.7959683390691276,
+          "recall": 0.7940379403794038,
+          "f1-score": 0.7943429323190355,
+          "support": 369.0
+        }
+      },
+      "training_duration_seconds": 10645.1682,
+      "inference_duration_seconds": 9.448,
+      "prediction_file": "rq3_setfit_normal.csv",
+      "predictions_sha256": "2056665775e8d6f2c41df1f94ff634c8f17fa12416bcf077eddc533c4bbf9d3e"
+    },
+    "delete": {
+      "condition": "delete",
+      "n_reports": 369,
+      "n_projects": 61,
+      "macro_f1": 0.7161680911680911,
+      "weighted_f1": 0.7160806522595141,
+      "accuracy": 0.7154471544715447,
+      "mcc": 0.5750029401022756,
+      "per_class_f1": {
+        "concurrency": 0.675,
+        "memory": 0.7555555555555555,
+        "semantic": 0.717948717948718
+      },
+      "classification_report": {
+        "concurrency": {
+          "precision": 0.6864406779661016,
+          "recall": 0.6639344262295082,
+          "f1-score": 0.675,
+          "support": 122.0
+        },
+        "memory": {
+          "precision": 0.8173076923076923,
+          "recall": 0.7024793388429752,
+          "f1-score": 0.7555555555555555,
+          "support": 121.0
+        },
+        "semantic": {
+          "precision": 0.6666666666666666,
+          "recall": 0.7777777777777778,
+          "f1-score": 0.717948717948718,
+          "support": 126.0
+        },
+        "accuracy": 0.7154471544715447,
+        "macro avg": {
+          "precision": 0.7234716789801535,
+          "recall": 0.7147305142834203,
+          "f1-score": 0.7161680911680911,
+          "support": 369.0
+        },
+        "weighted avg": {
+          "precision": 0.7226016083498514,
+          "recall": 0.7154471544715447,
+          "f1-score": 0.7160806522595141,
+          "support": 369.0
+        }
+      },
+      "training_duration_seconds": 10626.7206,
+      "inference_duration_seconds": 9.3916,
+      "prediction_file": "rq3_setfit_delete.csv",
+      "predictions_sha256": "6d83aa64c6cf8656e108a6d55af5787592ee5b9a3649a5bb5cd9d9d0ff7e0f17"
+    }
+  }
+}

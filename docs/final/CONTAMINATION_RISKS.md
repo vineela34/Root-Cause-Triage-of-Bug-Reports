@@ -59,6 +59,15 @@ macro-F1 mean changed from 0.609321 (range 0.591361–0.630819) to 0.610233
 (range 0.593925–0.633847); full restoration changed from 0.627530 to 0.627544.
 These small evaluation-only changes do not settle the contamination risk.
 
+For the newly received matched SetFit predictions, the 369-report
+deletion-minus-normal macro-F1 difference is -0.078255 (95% project CI
+[-0.121584, -0.037150]); on the 366-report excluded cohort it is -0.084413
+([-0.127438, -0.046451]). Normal/deletion macro-F1 changes from
+0.794423/0.716168 to 0.798246/0.713833. The separate
+[SetFit sensitivity run](../../results/sensitivity/setfit_delete_full_001_exclusion_v3/manifest.json)
+uses the same frozen exclusion list and saved predictions, with no retraining.
+It cannot remove possible training-time exposure.
+
 [Classification metrics](../../results/sensitivity/contamination_exclusion_v3/classification_metrics.csv),
 [metric changes](../../results/sensitivity/contamination_exclusion_v3/metric_changes.csv),
 [paired RQ3/RQ4 intervals](../../results/sensitivity/contamination_exclusion_v3/paired_macro_f1.csv),

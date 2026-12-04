@@ -1,0 +1,3 @@
+comparison,cohort,n,macro_f1_delta,ci_low,ci_high,seed,resamples
+setfit_delete_minus_normal,original,369,-0.07825475555395855,-0.12158414353481298,-0.03714958100068127,42,5000
+setfit_delete_minus_normal,excluded,366,-0.08441260902522874,-0.12743838871088,-0.04645148737863774,42,5000

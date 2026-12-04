@@ -15,7 +15,8 @@ fourth prediction label for MCC where noted.
 | Model | View | Training/test mode | n | Macro-F1 | Weighted-F1 | MCC | Accuracy | Invalid | Run ID |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|
 | Hybrid (structural corrected) | full | grouped 5-fold OOF | 369 | 0.767437 | 0.767130 | 0.651825 | 0.766938 | 0 | `rq3_hybrid_structural_corrected_v1` |
-| SetFit canonical | full | grouped 5-fold OOF | 369 | 0.797007 | 0.796849 | 0.695250 | 0.796748 | 0 | `setfit_canonical_normal_004` |
+| SetFit canonical (earlier run) | full | grouped 5-fold OOF | 369 | 0.797007 | 0.796849 | 0.695250 | 0.796748 | 0 | `setfit_canonical_normal_004` |
+| SetFit fresh matched control | full | grouped 5-fold OOF | 369 | 0.794423 | 0.794343 | 0.691427 | 0.794038 | 0 | `setfit_delete_full_001` |
 | Qwen3 8B zero-shot | full | zero-shot; canonical fold IDs for alignment | 369 | 0.756588 | 0.757098 | 0.653113* | 0.761518 | 0 | `qwen3_8b_zeroshot_colab_v1` |
 | Qwen3 8B zero-shot | report | zero-shot; canonical fold IDs for alignment | 369 | 0.745975 | 0.746265 | 0.635477* | 0.747967 | 1 | `qwen3_8b_zeroshot_colab_v1` |
 
@@ -61,6 +62,45 @@ The earlier `rq3_hybrid_cleaned_view_v1_smoke` outputs used a superseded
 all-zero code/stack policy; they are smoke artifacts, not the final experiment.
 See the [normal manifest](../../results/rq3/runs/rq3_hybrid_fixed_structural_v2_normal/manifest.json)
 and [deletion manifest](../../results/rq3/runs/rq3_hybrid_fixed_structural_v2_delete/manifest.json).
+
+## Matched SetFit keyword-deletion sensitivity
+
+The fresh normal control and deletion condition in
+[`setfit_delete_full_001`](../../results/rq3/runs/setfit_delete_full_001/manifest.json)
+share the reported model revision, training settings, seed and canonical project
+folds. The recovered runner matches the manifest's source hash; replayed normal
+and fixed-point deletion text hashes match, with no residual keyword matches or
+placeholders. All 369 URL, label, project and fold assignments, individual fold
+files and prediction hashes were checked. No predictions were regenerated.
+
+| Condition | Macro-F1 | Weighted-F1 | MCC | Accuracy | F1 concurrency / memory / semantic |
+|---|---:|---:|---:|---:|---|
+| Fresh normal | 0.794423 | 0.794343 | 0.691427 | 0.794038 | 0.775510 / 0.815451 / 0.792308 |
+| Deletion | 0.716168 | 0.716081 | 0.575003 | 0.715447 | 0.675000 / 0.755556 / 0.717949 |
+
+Deletion minus normal is -0.078255, with a 95% paired project-cluster
+percentile bootstrap interval of [-0.121584, -0.037150] (5,000 resamples,
+seed 42). Per-class F1 differences are -0.100510 / -0.059895 / -0.074359.
+Both conditions correctly classify 240 reports; 53 are correct only in normal,
+24 only in deletion, and 52 in neither. Predictions change for 89 reports.
+Confusion matrices (rows gold, columns predicted; concurrency, memory, semantic):
+normal `[[95,8,19],[14,95,12],[14,9,103]]`; deletion
+`[[81,12,29],[16,85,20],[21,7,98]]`. No predictions are invalid.
+
+The evaluation-only three-case exclusion leaves 366 reports; normal/deletion
+macro-F1 is 0.798246/0.713833 and the paired difference is -0.084413
+([-0.127438, -0.046451]). Excluded reports may still have influenced training.
+Full results and matrices are in the [sensitivity outputs](../../results/sensitivity/setfit_delete_full_001_exclusion_v3/paired_details.json)
+and [metrics](../../results/sensitivity/setfit_delete_full_001_exclusion_v3/metrics.csv).
+The older canonical normal score 0.797007 is not this experiment's matched
+control; its placeholder counterpart remains historical.
+
+The shared execution manifest reports package versions and the source hash,
+but the [handoff report](../../results/rq3/runs/setfit_delete_full_001/SetFit_RQ3_Reproducibility_Report.md)
+states that the notebook did not embed the runner or independently record
+several package versions. The matching source and shared configuration support
+equivalence but do not independently prove runtime source or dependency
+identity. Archived fields are not verified filing-time snapshots.
 
 ## Historical placeholder runs (not headline robustness)
 
@@ -169,7 +209,7 @@ macro-F1 are 0.637530 and 0.757843, respectively, with paired difference
 projects. Archived text and human labels are not verified to have existed at
 the cutoff; this is not a prospective replay.
 
-Qwen deletion and few-shot runs and SetFit deletion have not been completed.
+Qwen deletion and few-shot runs have not been completed.
 The original Qwen notebook is
 available in the separately supplied V1 ZIP, but tokenizer replay and a
 validated new deletion notebook/run remain pending. The robustness probe and
@@ -182,5 +222,5 @@ from demonstration selection, but retain them in the primary evaluation
 cohort. Every demonstration must come from a training project, with URL and
 selection rule recorded in its manifest. Integrate the teammate's zero-shot
 deletion, title-only, three-shot and matched zero-shot outputs only after
-alignment and provenance checks; SetFit deletion also awaits its handoff.
+alignment and provenance checks.
 Few-shot deletion is not required.

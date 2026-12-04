@@ -1,0 +1,110 @@
+{
+  "original": {
+    "n": 369,
+    "confusion_matrix_labels": [
+      "concurrency",
+      "memory",
+      "semantic"
+    ],
+    "confusion_matrix_rows_truth_columns_prediction": {
+      "normal": [
+        [
+          95,
+          8,
+          19
+        ],
+        [
+          14,
+          95,
+          12
+        ],
+        [
+          14,
+          9,
+          103
+        ]
+      ],
+      "delete": [
+        [
+          81,
+          12,
+          29
+        ],
+        [
+          16,
+          85,
+          20
+        ],
+        [
+          21,
+          7,
+          98
+        ]
+      ]
+    },
+    "per_class_f1_delete_minus_normal": {
+      "concurrency": -0.10051020408163258,
+      "memory": -0.059895088221268544,
+      "semantic": -0.07435897435897432
+    },
+    "both_correct": 240,
+    "normal_only_correct": 53,
+    "delete_only_correct": 24,
+    "both_incorrect": 52,
+    "changed_predictions": 89
+  },
+  "excluded": {
+    "n": 366,
+    "confusion_matrix_labels": [
+      "concurrency",
+      "memory",
+      "semantic"
+    ],
+    "confusion_matrix_rows_truth_columns_prediction": {
+      "normal": [
+        [
+          94,
+          8,
+          19
+        ],
+        [
+          13,
+          95,
+          12
+        ],
+        [
+          14,
+          8,
+          103
+        ]
+      ],
+      "delete": [
+        [
+          80,
+          12,
+          29
+        ],
+        [
+          16,
+          84,
+          20
+        ],
+        [
+          21,
+          7,
+          97
+        ]
+      ]
+    },
+    "per_class_f1_delete_minus_normal": {
+      "concurrency": -0.1045905965692061,
+      "memory": -0.069147593811271,
+      "semantic": -0.07949963669520865
+    },
+    "both_correct": 239,
+    "normal_only_correct": 53,
+    "delete_only_correct": 22,
+    "both_incorrect": 52,
+    "changed_predictions": 87
+  }
+}

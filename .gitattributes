@@ -4,6 +4,8 @@
 /results/rq2/runs/repair_human_crosscheck_v1/** -text whitespace=cr-at-eol
 /results/rq3/runs/hirsch_cleaned_*/** -text whitespace=cr-at-eol
 /results/rq3/runs/qwen3_8b_zeroshot_colab_v1/review/** -text whitespace=cr-at-eol
+/results/rq3/runs/setfit_delete_full_001/** -text whitespace=cr-at-eol
+/results/rq3/runs/setfit_delete_full_001/SetFit_RQ3_Reproducibility_Report.md -text whitespace=-blank-at-eol,cr-at-eol
 /results/rq3/runs/rq3_hybrid_cleaned_view_v1_smoke_*/** -text whitespace=cr-at-eol
 /results/rq3/runs/rq3_hybrid_fixed_structural_v2_*/** -text whitespace=cr-at-eol
 /results/rq3/runs/rq3_minilm_report_delete_*/** -text whitespace=cr-at-eol
@@ -15,9 +17,11 @@
 /scripts/hirsch_sensitivity.py -text whitespace=cr-at-eol
 /scripts/prepare_repair_review_samples.py -text whitespace=cr-at-eol
 /scripts/repair_human_crosscheck.py -text whitespace=cr-at-eol
+/scripts/validate_setfit_handoff.py -text whitespace=cr-at-eol
 /src/hirsch_cleaned_adaptation.py -text whitespace=cr-at-eol
 /src/repair_masking.py -text whitespace=cr-at-eol
 /src/repair_triage.py -text whitespace=cr-at-eol
+/src/rq3_setfit_delete.py -text whitespace=cr-at-eol
 /src/rq1_matched_field_ablation.py -text whitespace=cr-at-eol
 /src/rq3_hybrid_deletion.py -text whitespace=cr-at-eol
 /src/rq3_matched_deletion.py -text whitespace=cr-at-eol
