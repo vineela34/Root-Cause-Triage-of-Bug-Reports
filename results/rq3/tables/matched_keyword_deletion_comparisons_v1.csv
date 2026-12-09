@@ -1,0 +1,7 @@
+model,input_view,normal_macro_f1,deletion_macro_f1,paired_difference_deletion_minus_normal,ci95_low,ci95_high,n,projects,seed,resamples,registered_method
+SVM,report,0.6659945726159648,0.5551731677539737,-0.1108214048619911,-0.14504392494883311,-0.06652986418201275,369,61,42,5000,"paired integer project-index bootstrap, sorted projects, NumPy default_rng(42)"
+MiniLM + logistic regression,report,0.7561238562079605,0.6323315614919812,-0.1237922947159793,-0.16306793750093362,-0.08962167327452239,369,61,42,5000,"paired integer project-index bootstrap, sorted projects, NumPy default_rng(42)"
+Hybrid structural (fixed covariates),full,0.7575126461194704,0.6443234101219962,-0.11318923599747421,-0.15409822840223336,-0.06214146374476867,369,61,42,5000,"paired integer project-index bootstrap, sorted projects, NumPy default_rng(42)"
+SetFit,full,0.7944228467220497,0.7161680911680911,-0.07825475555395855,-0.12158414353481298,-0.03714958100068127,369,61,42,5000,"paired integer project-index bootstrap, sorted projects, NumPy default_rng(42)"
+Qwen3 8B zero-shot,full,0.7565878403179269,0.5997543135584599,-0.15683352675946705,-0.20384663721842186,-0.11991920918674334,369,61,42,5000,"paired integer project-index bootstrap, sorted projects, NumPy default_rng(42)"
+Qwen3 8B zero-shot,report,0.745974820483004,0.6084604914392148,-0.13751432904378924,-0.19226710382980086,-0.09954517907386246,369,61,42,5000,"paired integer project-index bootstrap, sorted projects, NumPy default_rng(42)"

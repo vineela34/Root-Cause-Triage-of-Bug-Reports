@@ -1,0 +1,171 @@
+{
+  "report_fewshot_minus_matched_zero_shot": {
+    "cohort": "original",
+    "n": 369,
+    "projects": 61,
+    "delta_macro_f1_fewshot_minus_zero": -0.009647323928144935,
+    "ci95_project_cluster_percentile": [
+      -0.06596663397869246,
+      0.05526618010889266
+    ],
+    "seed": 42,
+    "resamples": 5000,
+    "sampling": "scripts.contamination_sensitivity.paired_interval; sorted project groups; default_rng(42); integer project-index draws with replacement; same project draws for both conditions"
+  },
+  "report_fewshot_minus_matched_zero_shot_exclude3": {
+    "cohort": "exclude3_evaluation_only",
+    "n": 366,
+    "projects": 61,
+    "delta_macro_f1_fewshot_minus_zero": -0.012455295674237199,
+    "ci95_project_cluster_percentile": [
+      -0.06786821856882816,
+      0.050153890872726974
+    ],
+    "seed": 42,
+    "resamples": 5000,
+    "sampling": "scripts.contamination_sensitivity.paired_interval; sorted project groups; default_rng(42); integer project-index draws with replacement; same project draws for both conditions"
+  },
+  "paired_prediction_changes": {
+    "n": 369,
+    "changed": 81,
+    "unchanged": 288,
+    "both_correct": 240,
+    "fewshot_only_correct": 31,
+    "zero_shot_only_correct": 36,
+    "both_wrong": 62,
+    "fewshot_and_zero_input_hash_matches": 369
+  },
+  "excluded_records": {
+    "count": 3,
+    "urls": [
+      "https://github.com/google/ExoPlayer/issues/789",
+      "https://github.com/grpc/grpc-java/issues/6850",
+      "https://github.com/netty/netty/issues/440"
+    ],
+    "retained_for_primary_evaluation": true,
+    "excluded_from_demonstration_candidates": true,
+    "three_case_report_metrics": {
+      "matched_zero_shot": {
+        "n": 3,
+        "projects": 3,
+        "class_counts": {
+          "concurrency": 1,
+          "memory": 1,
+          "semantic": 1
+        },
+        "macro_f1": 0.5555555555555555,
+        "weighted_f1": 0.5555555555555555,
+        "accuracy": 0.6666666666666666,
+        "mcc": 0.6123724356957946,
+        "invalid": 0,
+        "class_f1": {
+          "concurrency": 1.0,
+          "memory": 0.0,
+          "semantic": 0.6666666666666666
+        },
+        "confusion_matrix_rows_true_cols_pred": {
+          "labels": [
+            "concurrency",
+            "memory",
+            "semantic",
+            "__invalid__"
+          ],
+          "values": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "three_shot": {
+        "n": 3,
+        "projects": 3,
+        "class_counts": {
+          "concurrency": 1,
+          "memory": 1,
+          "semantic": 1
+        },
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "accuracy": 1.0,
+        "mcc": 1.0,
+        "invalid": 0,
+        "class_f1": {
+          "concurrency": 1.0,
+          "memory": 1.0,
+          "semantic": 1.0
+        },
+        "confusion_matrix_rows_true_cols_pred": {
+          "labels": [
+            "concurrency",
+            "memory",
+            "semantic",
+            "__invalid__"
+          ],
+          "values": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "source_hashes": {
+    "fewshot_predictions_sha256": "41dc453a6e35e3534b1fcb925afb6ba2b28785bed94833610585eb85119f7fec",
+    "matched_zero_predictions_sha256": "8d3402a92c1cf628aa268fc4f65ce1d036f4603eed7b8280e61d5546fe3a56e2",
+    "original_v1_report_normal_predictions_sha256": "d3049315c2182e3ef5551231e74d1af9892e9996f458b930975e908054442e1c",
+    "gold_sha256": "5ae3365e515e22ceb986859cb84c65a2b1d376872bd11a804033eeebf505da8e",
+    "canonical_folds_sha256": "8b73d39e6d9125366db2a59656207d82e42fb32dd95641a7cba7ece5c62ff95c",
+    "frozen_exclusions_sha256": "b3063ac06900dcb9d76dec8275329a06e5a71ec72417af338ad8b6a573f0a8d5",
+    "registered_evaluator_sha256": "02c1f2e81678e4f1867ba45a1ad56b59857d8deeacdb120f3917296d63823b14"
+  },
+  "limitations": [
+    "Evaluation-only removal; no retraining or tuning.",
+    "Excluded reports may still have occurred in other folds training data.",
+    "Retrospective archived text is not verified to be a filing-time snapshot.",
+    "Intervals are conditional on saved predictions and selected demonstrations; they do not quantify demonstration-selection or retraining uncertainty."
+  ]
+}

@@ -3,6 +3,16 @@
 See the cumulative [findings register](FINDINGS_REGISTER.md) for evidence
 status and the history of cross-RQ findings.
 
+## Research motivation and design
+
+RQ2 tests whether report-level diagnostic sufficiency provides information
+for selective root-cause prediction beyond a classifier's own confidence.
+The evaluation separates two questions: whether a model predicts the human
+sufficiency label, and whether a sufficiency score ranks root-cause errors
+well enough to support abstention. Human labels supervise the sufficiency
+classifier only in each fold's training projects; held-out annotations are
+the evaluation reference.
+
 ## Scope and inputs
 
 RQ2 evaluates report-text sufficiency and selective root-cause prediction using
@@ -33,19 +43,33 @@ The separate `repair_triage` helper can return a deterministic clarification
 when an external policy abstains; it does not select or calibrate a threshold,
 and has not been evaluated as an interactive benefit.
 
+On the 50-report sufficiency overlap, Human A and Human B agreed on 48/50
+binary judgments (96%); Cohen's κ was 0.864499. This is inter-annotator
+agreement on sufficiency labels, not performance of the automated sufficiency
+classifier. The saved
+[agreement summary](../../results/rq2_annotation_comparison/agreement_summary.csv)
+also keeps the supplementary LLM comparisons separate from the human labels.
+
 The root-cause and sufficiency models use project-grouped five-fold
 `StratifiedGroupKFold`, seed 42, frozen `all-MiniLM-L6-v2` embeddings, and
 logistic regression with balanced class weights. Root-cause training uses all
 labeled reports in training projects; sufficiency training uses annotated
 reports in training projects. The saved OOF outputs are the evaluation basis.
+Grouping by project prevents reports from the same codebase appearing in both
+training and held-out folds, reducing optimistic estimates from project-
+specific vocabulary and reporting conventions. It targets generalization to
+unseen projects, not an independent external test population.
 
 ## Verified results
 
 Root-cause macro-F1 was 0.761 on all 369 OOF reports and 0.756 on the same
 201-report annotated subset. The sufficiency classifier had F1 0.861 for the
-sufficient class, ROC-AUC 0.794, insufficient-class recall 0.477, and
-insufficient-class average precision 0.558 against an insufficient prevalence
-of 0.219. The always-sufficient F1 baseline was 0.877.
+sufficient class at p>=0.5 and ROC-AUC 0.794. For the insufficient class,
+precision was 0.500, recall 0.477, F1 0.488, and average precision 0.558
+against prevalence 0.219. The always-sufficient F1 baseline was 0.877.
+Human-human agreement was high in the 50-report overlap, while the
+cross-validated classifier's insufficient-class recall remained below 0.5;
+the two statistics describe different stages of the measurement pipeline.
 
 Human-judged sufficiency was associated with observed root-cause errors:
 
@@ -61,10 +85,17 @@ of [-0.022, 0.382], with 2,000 usable replicates, 0 invalid replicates, and
 that sufficiency improves abstention.
 
 Correctness-ranking ROC-AUC was 0.791 for classifier confidence and 0.614 for
-predicted sufficiency. Their Spearman correlation was 0.290.
+predicted sufficiency. Their Spearman correlation was 0.290. Thus the
+predicted sufficiency score separated human sufficiency labels better than
+chance overall (ROC-AUC 0.794) but ranked root-cause correctness less
+effectively than confidence (0.614 versus 0.791). Label discrimination and
+error ranking are distinct objectives.
 
-Selective prediction used the same annotated OOF reports and root-cause
-predictions:
+Selective classification ranks reports by a score, retains the
+highest-ranked fraction at each coverage level, and measures error risk among
+retained predictions. AURC integrates risk across coverage; lower AURC means
+a ranking maintains lower error over the coverage range. The analysis used
+the same annotated OOF reports and root-cause predictions:
 
 | Ranking | AURC | Error at 90% | Error at 80% | Error at 70% |
 | --- | ---: | ---: | ---: | ---: |
@@ -132,6 +163,8 @@ The additive diagnostics produce:
 - `results/rq2_diagnostic_summary.csv`
 - `results/rq2_correctness_by_human_sufficiency.csv`
 - `results/rq2_diagnostic_subset.csv`
+- [saved metric summary](../../results/rq2_diagnostic_summary.csv)
+- [50-report inter-annotator agreement](../../results/rq2_annotation_comparison/agreement_summary.csv)
 
 The prior audit remains preserved as
 `results/rq2_embedding_truncation_audit.csv`. Human annotations and the
@@ -143,7 +176,31 @@ These are grouped out-of-fold results, not an untouched independent test set.
 The annotation sample is stratified, the sufficiency construct is subjective,
 and the category cross-check does not prove that an evidence span establishes
 a diagnosis. The bootstrap is conditional on fixed OOF predictions and does
-not include retraining or annotation uncertainty. Human-insufficient reports
-had a higher observed error rate, but predicted sufficiency ranked correctness
-worse than confidence, and the combined ranking did not improve the primary
-AURC comparison.
+not include retraining or annotation uncertainty. Project-level resampling
+preserves within-project dependence and keeps paired policy outcomes together;
+it does not account for uncertainty in which projects entered the original
+cohort. Human-insufficient reports had a higher observed error rate, but its
+interval includes zero. Predicted sufficiency ranked correctness worse than
+confidence, and the combined ranking did not improve the primary AURC
+comparison. These are informative results for the tested sufficiency scores,
+not evidence that confidence-based abstention is itself calibrated or
+deployment-ready.
+
+## Context from independent error coding
+
+A separate post-hoc review of 50 frozen Qwen3 report-only zero-shot errors
+complements this sufficiency analysis but measures a different construct.
+Reviewers categorized observable report–prediction mismatches; they did not
+relabel sufficiency, adjudicate gold, or infer model reasoning. Insufficient
+evidence and root-cause ambiguity were frequent categories, but their
+association with classification errors is descriptive for the sampled errors.
+The reviewers agreed on 33/50 primary error categories (66%; unweighted
+nominal Cohen's κ=0.547632), with both assigning insufficient evidence or
+category ambiguity to the same 21 reports. These categories provide a
+qualitative bridge between RQ2's diagnostic-sufficiency construct and RQ3's
+classification errors, but they are not the same label or sample. Reviewer
+distributions remain separate; the 17-case proposed adjudication is pending
+team confirmation or revision and is not included in any consolidated
+distribution.
+See the [RQ3 error analysis](RQ3_RESULTS.md#independent-human-error-coding)
+for the reviewer distributions, agreement, and limits.

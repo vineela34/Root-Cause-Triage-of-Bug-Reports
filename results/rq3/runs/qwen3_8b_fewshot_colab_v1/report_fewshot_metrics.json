@@ -1,0 +1,20 @@
+{
+  "condition": "report_fewshot",
+  "n": 369,
+  "macro_f1": 0.7363274965548591,
+  "weighted_f1": 0.7365232859232055,
+  "accuracy": 0.7344173441734417,
+  "mcc": 0.6044463625246678,
+  "invalid": 0,
+  "truncated": 1,
+  "class_f1": {
+    "concurrency": 0.6867924528301886,
+    "memory": 0.7615062761506276,
+    "semantic": 0.7606837606837606
+  },
+  "reports_with_visible_comments": 0,
+  "input_tokens_total": 207615,
+  "generated_tokens_total": 881,
+  "total_inference_seconds": 296.737446,
+  "total_score_seconds": 0.0
+}

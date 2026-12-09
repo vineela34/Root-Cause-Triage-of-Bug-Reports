@@ -1,0 +1,18 @@
+{
+  "source_files": {
+    "CSI5187_QWEN3_8B_COLAB_DELETE_V2_FIXEDPOINT_RESULTS.zip": "c4a8a32f53ea88389b903b551734b7fe531392c5860d78048581f58ad7fbb6d1",
+    "CSI5187_Qwen3_ZeroShot_Deletion_Colab.ipynb": "a918f406e903c035c6c3087d6f6cb40bd9b30d5ca5c735755d349348b0611fe0",
+    "CSI5187_Qwen3_Deletion_Independent_Audit.json": "c51e20935c34e07a270d0383a03f9452f1ad5097b0e6515a3290b3f05e15481a",
+    "sanitized_notebook_sha256": "814fc333f318603b8e8f0bfb2ce9395251742728c01814d99da5795d409d070c"
+  },
+  "archive_members": {
+    "full_delete.csv": "1abdc5db55b3369001a293fcd8ff547bcd7060aeb66bec616482392ee960575a",
+    "full_delete_metrics.json": "804a1c0ac303fa0c789ca831068b63e8a1e5b249c5ee5bd5f533140b5c0226d0",
+    "manifest.json": "8c69a9b508ed740105f34e32f68d4e54976d941c58ef4eb89679442f839f108d",
+    "report_delete.csv": "043b142a7652cde66e2c92aae0c71a636f85239fd44b1716a84cf61c97ab69db",
+    "report_delete_metrics.json": "a8b7b93e42b0c3a1f94cf46dc32e647286516847d908589b24054feafb61c88e",
+    "summary_metrics.csv": "960a162cded1f9cb4c6109a8aab63ce59494464448153028b9561e04015fc930",
+    "title_normal.csv": "54fdc1a14449b73ad73fd3f4a7c2bfeea9cbce154a6a60315516cc7ac42d6239",
+    "title_normal_metrics.json": "8ad50125739fe3dd25d13883923df24190b70396816f3761ff0b115aef119678"
+  }
+}

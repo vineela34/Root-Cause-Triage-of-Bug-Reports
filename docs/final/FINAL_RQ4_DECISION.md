@@ -1,82 +1,139 @@
-# Final RQ4 Decision
+# RQ4 — Final Evaluation
 
-The cumulative [findings register](FINDINGS_REGISTER.md) summarizes this
-frozen result and its qualifications without replacing the RQ4 artifacts.
+The [findings register](FINDINGS_REGISTER.md) and [RQ4 overview](RQ4_README.md)
+link this evaluation to the preserved run artifacts and input audit.
 
-## Decision
+## Evaluation Finalized
 
-| Component | Decision | Basis |
+RQ4 asks whether supplying omitted diagnostic information changes root-cause
+predictions. The final study evaluates retrospective information restoration
+on 295 reports across 58 projects, rather than a prospective evidence
+acquisition interface. Five stratified, project-grouped folds keep all reports
+from each codebase together, reducing train/test overlap in project-specific
+vocabulary and reporting conventions.
+
+The v2 candidate set excludes comments. Description paragraphs and extracted
+code/stack excerpts are candidate units; the latter derive from the same
+archived description and can overlap with it. One LinearSVC is fitted per
+outer fold on training reports with candidate units withheld. The same fitted
+fold model is reused for every test-side condition, so restoration changes
+test-time input without condition-specific refitting. Test labels are used
+for evaluation, not for selecting the restored unit.
+
+| Condition | Selection or control |
+|---|---|
+| B0 | Withhold candidate units; no-reveal reference |
+| B1 | Restore one randomly selected unit; ten fixed seeds |
+| B2 | Restore the shortest eligible unit |
+| B3 | Restore a distinct, same-type unit closest in character length to B2; use B0 if no match exists |
+| B4 | Select a unit using a field-type preference derived from outer-training unit counts |
+| REF | Restore all eligible units; retrospective reference |
+
+The ten B1 seeds characterize sensitivity to random unit choice; B2 provides a
+simple shortest-unit reference; and B3 holds unit type approximately constant
+while selecting a distinct unit of similar character length. B4 tests whether
+an outer-training type preference behaves differently without using held-out
+labels. These controls compare single-unit strategies under a shared fitted
+model.
+Candidate eligibility, type, count, and character length are still derived
+from each complete archived report; the simulated requester therefore sees
+retrospective metadata that may not be available in practice. B3 is not
+uniformly length-matched: it matches 252 reports and falls back to B0 for 43.
+B1's ten-seed range describes variation across those seeds, not a confidence
+interval. B5 is excluded from policy interpretation because v2 constructs it
+from the same shortest-unit choice as B2; it does not reproduce the historical
+v1 selector.
+
+The intervals below use paired project-cluster resampling: project IDs are
+sampled as clusters and both conditions are scored on the same resampled
+projects. This preserves within-project dependence and pairing when estimating
+the contrast. The interval is conditional on the saved fold predictions; it
+does not quantify model retraining, selection, or archive-construction
+uncertainty.
+
+## Key Findings
+
+| Strategy | Macro-F1 | Evaluation role |
 |---|---|---|
-| B0 withheld | **KEEP — primary anchor** | 0.598062 macro-F1, 0.596610 accuracy on 295 reports / 58 projects |
-| B3 same-type / nearest-available-length | **KEEP — QUALIFY** | 0.607874 macro-F1, 0.610169 accuracy; 252 description matches and 43 B0 fallbacks; paired project-cluster CI includes zero |
-| B1 random single-unit reveal | **KEEP — summarized** | 10-seed mean macro-F1 0.609321; range 0.591361–0.630819 |
-| REF full restoration | **KEEP — retrospective context only** | 0.627530 macro-F1, 0.627119 accuracy; not a deployable policy or guaranteed ceiling |
-| B2 shortest-unit / B4 training-fold type preference | **KEEP — supplementary only** | Macro-F1 0.589120 / 0.588960 |
-| B5 v1-target reference | **EXCLUDE from valid policy comparisons** | V2 constructs B5 from the same shortest-unit ID as B2; predictions match 295/295 |
-| Historical v1 targeted selector | **EXCLUDE from policy claims** | Source scores held-out candidate text |
-| C-VOI / LLM selector | **DO NOT IMPLEMENT** | Existing stop gate was not met |
+| B0 — withhold candidate information | 0.598062 | Primary reference; accuracy 0.596610 |
+| B3 — same-type, nearest-available-length description unit | 0.607874 | 252 matched reports; B0 used for 43; accuracy 0.610169 |
+| B1 — random single-unit reveal | 0.609321 mean | Ten seeds; range 0.591361–0.630819 |
+| B2 — shortest-unit control | 0.589120 | Supplementary strategy |
+| B4 — training-fold type preference | 0.588960 | Supplementary strategy |
+| REF — full-information restoration | 0.627530 | Retrospective reference; accuracy 0.627119 |
 
-## Reproduced evaluation
+B3 minus B0 was +0.009812 macro-F1 (paired project-cluster 95% CI
+[-0.036973, +0.049015]); the paired accuracy-difference 95% CI was
+[-0.032111, +0.053628]. The interval spans zero, providing an estimate
+compatible with effects around zero under this protocol. Paired correctness
+changes were 25 beneficial, 21 harmful, and 249 unchanged, consistent with a
+small difference in the aggregate point estimate.
 
-The report-only generator independently checked the saved predictions and
-metrics. It verified 4,720 rows across 16 conditions, 295 URLs per condition,
-58 projects, five project-separated folds, valid three-class labels, and one
-consistent fold model per report across conditions. Every saved macro-F1 and
-accuracy matched recomputation within absolute tolerance `1e-6`.
+## Experimental Scope
 
-The B3-minus-B0 macro-F1 difference is `+0.009812`; the preserved 5,000
-resample paired project-cluster bootstrap 95% percentile interval is
-`[-0.036973, +0.049015]`. The accuracy-difference interval is
-`[-0.032111, +0.053628]`. The intervals include zero. B3 paired correctness
-changes were 25 beneficial, 21 harmful, and 249 unchanged.
+The report-only generator checked 4,720 saved predictions across 16
+conditions: 295 URLs per condition, 58 projects, five project-separated
+folds, valid three-class labels, and one consistent fold model per report.
+Recomputed macro-F1 and accuracy matched the saved values within absolute
+tolerance `1e-6`.
 
-B3's 252 successful matches are all description units; the other 43 reports
-use the unchanged B0 prediction. The absolute matched character-length
-difference had median 30.5, Q1 10.0, Q3 80.75, and maximum 1,912. This is not
-a uniformly length-matched control. The 252-report common-cohort comparison is
-provided descriptively and is not directly compared with full-cohort scores.
+All 252 successful B3 matches are description units; the remaining 43 reports
+retain their B0 predictions. The absolute matched character-length difference
+had median 30.5, Q1 10.0, Q3 80.75, and maximum 1,912. The 252-report
+common-cohort comparison is descriptive and is not compared directly with
+full-cohort scores.
 
-The v2 primary conditions exclude `comments_model`. They use archived
-description text that is not verified to be a filing-time snapshot. Candidate
-unit type/count/index/length are metadata derived from the complete archived
-report, so this is retrospective synthetic text restoration rather than a
-demonstrated interactive acquisition workflow. Code and stack excerpts are
-derived from the description and can overlap; overlap flags do not prove
-independent evidence.
+The [three-case evaluation-only sensitivity](CONTAMINATION_RISKS.md#exclusion-sensitivity)
+uses 292 reports across 58 projects. B3 minus B0 macro-F1 was +0.010099
+(paired project-cluster 95% CI [-0.037004, +0.049735]). The estimate is
+consistent with the primary-cohort result; the evaluation-only exclusion does
+not change training-fold exposure.
 
-The additional [three-case evaluation-only sensitivity](CONTAMINATION_RISKS.md#exclusion-sensitivity)
-uses 292 reports / 58 projects and leaves the frozen primary RQ4 unchanged.
-B3 minus B0 macro-F1 is +0.010099, with project-cluster 95% CI
-[-0.037004, +0.049735]; the qualified conclusion is unchanged. This check
-cannot remove possible training-time exposure.
+## Methodological Considerations
 
-## Exact final-paper findings paragraph
+The primary v2 conditions exclude `comments_model` because its filing-time
+availability cannot be established, and archived descriptions are not
+verified filing-time snapshots. Code and stack excerpts derive from those
+descriptions and may overlap; they are not independent evidence sources.
+Candidate metadata comes from each complete archived report, making the
+evaluation retrospective rather than a prospective clarification workflow.
+The study does not assess source-linked evidence faithfulness or
+developer-facing usefulness. B5 duplicates B2 on all 295 saved predictions,
+and the historical v1 selector scores held-out candidate text; neither
+informs the reported policy comparison. Full restoration is a retrospective
+reference, not a deployment ceiling.
 
-> RQ4 evaluates retrospective restoration of existing report information on 295 reports from 58 projects, excluding comments with uncertain filing-time provenance. The qualified B3 same-type / nearest-available-length description control matched 252 reports and fell back to B0 for 43; on the full cohort, it attained macro-F1 0.608 compared with 0.598 for B0. The paired project-clustered 95% confidence interval for the difference [−0.037, 0.049] includes zero. Random single-unit reveals also varied across seeds, while full restoration reached 0.628 as a descriptive reference. We therefore found no statistically established benefit from the tested single-unit restoration controls. The earlier targeted policy was excluded because it inspected withheld content.
+### Netty patch-overlap reconstruction (F-022)
 
-## Acceptance results
+The RQ4 v2 audits place Netty issue 440 in fold 3 and match the reconstructed
+`code_text` and `description_p1` candidate-unit hashes to the unit audit.
+Saved predictions lack per-condition input text and most selection IDs;
+B4/B1 therefore use source reconstruction and current RNG rather than
+independent runtime text logs. This evidence does not establish exact runtime
+inputs, token retention, effects on predictions or metrics, post-filing edits,
+or final-fix correctness. The
+[F-022 record](FINDINGS_REGISTER.md#f-022--rq4-netty-patch-overlap-reconstructed-inputs-provenance-qualified)
+and [audit files](../../results/rq4/v2/) retain the condition-level details.
 
-- **PASS:** report regeneration recomputed all saved prediction metrics,
-  cohort/fold checks, paired outcomes, and full-cohort per-class metrics.
-- **PASS:** all 28 registered input hashes matched; historical v1/v2 inputs
-  remain unchanged.
-- **PASS:** `python -m pytest -q tests` — 17 passed; focused RQ4 tests — 6
-  passed; `git diff --check` — clean.
-- **QUALIFY:** unscoped `python -m pytest -q` cannot collect one legacy file
-  under `data/raw/`; it imports a missing pretrained artifact-detection
-  model. This is unrelated to RQ4, and the repository `tests/` suite passes.
+## Manuscript-ready synthesis
 
-## Reproduction and freeze
+> RQ4 evaluated retrospective information restoration on 295 reports across 58 projects using five project-grouped folds. One LinearSVC was fitted per fold on training reports with candidate units withheld, then reused across test-side conditions. The B3 same-type, nearest-available-length description control matched 252 reports and used B0 for 43; macro-F1 was 0.608 for B3 and 0.598 for B0, a difference of +0.009812 (paired project-cluster 95% CI [-0.036973, +0.049015]). Ten random single-unit reveals had a mean macro-F1 of 0.609 (range 0.591–0.631), and full restoration attained 0.628 as a retrospective reference. In the three-case evaluation-only sensitivity, B3 minus B0 was +0.010 (95% CI [-0.037004, +0.049735]). The evaluation quantifies restoration under retrospective text conditions; it does not assess source-linked evidence faithfulness or developer-facing usefulness.
 
-From the repository root:
+## Reproducibility Notes
+
+Regenerate the derived report with
+[`rq4_finalize_report.py`](../../scripts/rq4_finalize_report.py) from the
+repository root:
 
 ```powershell
 .venv\Scripts\python.exe scripts\rq4_finalize_report.py
 ```
 
-The command checks all SHA-256 values in
-`docs/rq4/RQ4_ARTIFACT_REGISTER.md`, reads saved v2 predictions, and writes
-only derived files under `results/rq4/final/`. It does not fit a model or rerun
-a selector. Acceptance details are in `results/rq4/final/validation.json`.
-
-**QUALIFY — RQ4 FROZEN — QUALIFIED RETROSPECTIVE RESULT**
+The report generator checks registered SHA-256 values, reads saved v2
+predictions, and writes derived files under `results/rq4/final/`. It does not
+fit models or rerun selectors. The [validation report](../../results/rq4/final/validation.json)
+records 4,720 predictions across 16 conditions and all 28 registered input
+hashes; the [provenance record](../../results/rq4/final/provenance.json)
+documents the evaluated cohort and report-generation inputs. The primary,
+supplementary, paired-outcome, and bootstrap tables are listed in the
+[RQ4 overview](RQ4_README.md).

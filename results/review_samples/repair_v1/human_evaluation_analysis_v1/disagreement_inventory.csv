@@ -1,0 +1,18 @@
+Report ID,Issue URL,Project,Reviewer A category,Reviewer B category
+ERR-002,https://github.com/AsyncHttpClient/async-http-client/issues/1461,AsyncHttpClient/async-http-client,2. Root-cause category ambiguity,3. Misinterpretation of observable evidence
+ERR-007,https://github.com/bazelbuild/bazel/issues/6890,bazelbuild/bazel,6. Other or unclear,2. Root-cause category ambiguity
+ERR-017,https://github.com/eclipse/deeplearning4j/issues/4766,eclipse/deeplearning4j,4. Prediction consistent with misleading lexical cues,3. Misinterpretation of observable evidence
+ERR-024,https://github.com/elastic/elasticsearch/issues/9849,elastic/elasticsearch,4. Prediction consistent with misleading lexical cues,3. Misinterpretation of observable evidence
+ERR-025,https://github.com/facebook/buck/issues/1518,facebook/buck,3. Misinterpretation of observable evidence,2. Root-cause category ambiguity
+ERR-027,https://github.com/google/guava/issues/1977,google/guava,3. Misinterpretation of observable evidence,1. Insufficient diagnostic evidence
+ERR-028,https://github.com/graphhopper/graphhopper/issues/1938,graphhopper/graphhopper,2. Root-cause category ambiguity,1. Insufficient diagnostic evidence
+ERR-029,https://github.com/graphhopper/graphhopper/issues/743,graphhopper/graphhopper,3. Misinterpretation of observable evidence,1. Insufficient diagnostic evidence
+ERR-030,https://github.com/grpc/grpc-java/issues/2726,grpc/grpc-java,2. Root-cause category ambiguity,6. Other or unclear
+ERR-033,https://github.com/hazelcast/hazelcast/issues/9423,hazelcast/hazelcast,6. Other or unclear,2. Root-cause category ambiguity
+ERR-035,https://github.com/mybatis/mybatis-3/issues/138,mybatis/mybatis-3,2. Root-cause category ambiguity,1. Insufficient diagnostic evidence
+ERR-037,https://github.com/netty/netty/issues/4170,netty/netty,3. Misinterpretation of observable evidence,2. Root-cause category ambiguity
+ERR-042,https://github.com/netty/netty/issues/6620,netty/netty,2. Root-cause category ambiguity,6. Other or unclear
+ERR-045,https://github.com/redisson/redisson/issues/1935,redisson/redisson,3. Misinterpretation of observable evidence,1. Insufficient diagnostic evidence
+ERR-046,https://github.com/redisson/redisson/issues/237,redisson/redisson,2. Root-cause category ambiguity,3. Misinterpretation of observable evidence
+ERR-048,https://github.com/redisson/redisson/issues/2845,redisson/redisson,3. Misinterpretation of observable evidence,1. Insufficient diagnostic evidence
+ERR-050,https://github.com/spring-projects/spring-framework/issues/24088,spring-projects/spring-framework,1. Insufficient diagnostic evidence,2. Root-cause category ambiguity

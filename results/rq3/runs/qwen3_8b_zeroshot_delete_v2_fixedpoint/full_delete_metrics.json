@@ -1,0 +1,20 @@
+{
+  "condition": "full_delete",
+  "n": 369,
+  "macro_f1": 0.5997543135584599,
+  "weighted_f1": 0.6006815356258117,
+  "accuracy": 0.6151761517615176,
+  "mcc": 0.45771101300133915,
+  "invalid": 0,
+  "truncated": 17,
+  "class_f1": {
+    "concurrency": 0.5882352941176471,
+    "memory": 0.5405405405405406,
+    "semantic": 0.670487106017192
+  },
+  "reports_with_visible_comments": 251,
+  "input_tokens_total": 168600,
+  "generated_tokens_total": 820,
+  "total_inference_seconds": 230.092355,
+  "total_score_seconds": 0.0
+}

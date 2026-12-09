@@ -1,0 +1,7 @@
+Reviewer A \ Reviewer B,1. Insufficient diagnostic evidence,2. Root-cause category ambiguity,3. Misinterpretation of observable evidence,4. Prediction consistent with misleading lexical cues,5. Output-format failure,6. Other or unclear
+1. Insufficient diagnostic evidence,11,1,0,0,0,0
+2. Root-cause category ambiguity,2,7,2,0,0,2
+3. Misinterpretation of observable evidence,4,2,10,0,0,0
+4. Prediction consistent with misleading lexical cues,0,0,2,0,0,0
+5. Output-format failure,0,0,0,0,1,0
+6. Other or unclear,0,2,0,0,0,4

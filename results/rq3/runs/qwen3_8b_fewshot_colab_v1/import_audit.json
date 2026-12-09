@@ -1,0 +1,156 @@
+{
+  "run_id": "qwen3_8b_fewshot_colab_v1",
+  "source_zip_sha256": "b572caba73f7996f81cfda696f5f9ba21fcaf68f47ff3aa5d3edd4be9a8db920",
+  "source_notebook_sha256": "4d802f933419283d8aff811cbbc214e9e38cce0bd2c3ac2c79e242056061798c",
+  "sanitized_notebook_sha256": "1ab1617260016db0a41717a621758b2479a20d87c64eaec3f573cf3e229e429e",
+  "original_manifest_sha256": "23c194307b809a65c9835e878507e1b4771bd6b94d9b293ee4f1749f687627d4",
+  "sanitized_manifest_sha256": "bc355c15dc207f95cf424dc488925a251d6f35aef8ae1e0f32e5ee50a47028b7",
+  "source_member_sha256": {
+    "manifest.json": "23c194307b809a65c9835e878507e1b4771bd6b94d9b293ee4f1749f687627d4",
+    "report_fewshot.csv": "41dc453a6e35e3534b1fcb925afb6ba2b28785bed94833610585eb85119f7fec",
+    "report_zero_matched.csv": "8d3402a92c1cf628aa268fc4f65ce1d036f4603eed7b8280e61d5546fe3a56e2",
+    "report_fewshot_metrics.json": "1cbc4457b9cb4084ebc3bbce65ae89546cb5eb7af33cdd5a207f5bccb64c4bf2",
+    "report_zero_matched_metrics.json": "b37f60e13cf1431d201d751ab08f0496d5219118bff08d079e3be9c34cc47167",
+    "summary_metrics.csv": "7f800c8b5c413656cb02f85290e30c2ddd7b64a1124653f579229c1c3a66cf81"
+  },
+  "output_members_preserved_byte_identically": {
+    "report_fewshot.csv": true,
+    "report_zero_matched.csv": true,
+    "report_fewshot_metrics.json": true,
+    "report_zero_matched_metrics.json": true,
+    "summary_metrics.csv": true
+  },
+  "aligned_prediction_rows": 738,
+  "rows_per_condition": 369,
+  "gold_projects_and_folds_aligned": true,
+  "prediction_urls_unique": true,
+  "target_input_hashes_match_between_conditions": 369,
+  "fewshot_v1_prediction_match_count": 369,
+  "matched_zero_v1_input_hash_match_count": 368,
+  "exemplar_selection": {
+    "all_five_folds_rebuilt_from_training_only": true,
+    "all_exclusion_urls_omitted": true,
+    "one_per_root_cause_class": true,
+    "project_disjoint_from_heldout_fold": true,
+    "all_row_level_exemplar_lists_match_manifest": true,
+    "all_fewshot_manifest_text_hashes_match_original": true,
+    "matched_zero_shot_exemplar_lists_empty": true,
+    "fold_checks": {
+      "1": {
+        "training_only_and_project_disjoint": true,
+        "one_per_class": true,
+        "risk_exclusions_absent": true
+      },
+      "2": {
+        "training_only_and_project_disjoint": true,
+        "one_per_class": true,
+        "risk_exclusions_absent": true
+      },
+      "3": {
+        "training_only_and_project_disjoint": true,
+        "one_per_class": true,
+        "risk_exclusions_absent": true
+      },
+      "4": {
+        "training_only_and_project_disjoint": true,
+        "one_per_class": true,
+        "risk_exclusions_absent": true
+      },
+      "5": {
+        "training_only_and_project_disjoint": true,
+        "one_per_class": true,
+        "risk_exclusions_absent": true
+      }
+    }
+  },
+  "metrics": {
+    "matched_zero_shot": {
+      "n": 369,
+      "projects": 61,
+      "macro_f1": 0.745974820483004,
+      "weighted_f1": 0.7462647890546313,
+      "accuracy": 0.7479674796747967,
+      "mcc": 0.6354765181116466,
+      "invalid": 1,
+      "class_f1": {
+        "concurrency": 0.7214611872146118,
+        "memory": 0.7441860465116279,
+        "semantic": 0.7722772277227723
+      },
+      "input_tokens": 102706,
+      "generated_tokens": 835,
+      "inference_seconds": 195.50883599999997,
+      "truncated": 1,
+      "prediction_sha256": "8d3402a92c1cf628aa268fc4f65ce1d036f4603eed7b8280e61d5546fe3a56e2"
+    },
+    "three_shot": {
+      "n": 369,
+      "projects": 61,
+      "macro_f1": 0.7363274965548591,
+      "weighted_f1": 0.7365232859232055,
+      "accuracy": 0.7344173441734417,
+      "mcc": 0.6044463625246678,
+      "invalid": 0,
+      "class_f1": {
+        "concurrency": 0.6867924528301886,
+        "memory": 0.7615062761506276,
+        "semantic": 0.7606837606837606
+      },
+      "input_tokens": 207615,
+      "generated_tokens": 881,
+      "inference_seconds": 296.737446,
+      "truncated": 1,
+      "prediction_sha256": "41dc453a6e35e3534b1fcb925afb6ba2b28785bed94833610585eb85119f7fec"
+    }
+  },
+  "paired_statistics": {
+    "three_shot_minus_matched_zero_shot": {
+      "delta_macro_f1": -0.009647323928144935,
+      "repository_ci95": [
+        -0.06596663397869246,
+        0.05526618010889266
+      ],
+      "seed": 42,
+      "resamples": 5000,
+      "method": "registered paired_interval: sorted project IDs, default_rng(42), integer project-index bootstrap draws with replacement, paired conditions"
+    },
+    "paired_correctness": {
+      "changed": 81,
+      "both_correct": 240,
+      "fewshot_only_correct": 31,
+      "zero_shot_only_correct": 36,
+      "both_wrong": 62
+    },
+    "v1_matched_control": {
+      "prediction_match_count": 369,
+      "input_hash_match_count": 368,
+      "n": 369
+    }
+  },
+  "frozen_hashes": {
+    "gold_sha256": "5ae3365e515e22ceb986859cb84c65a2b1d376872bd11a804033eeebf505da8e",
+    "canonical_folds_sha256": "8b73d39e6d9125366db2a59656207d82e42fb32dd95641a7cba7ece5c62ff95c",
+    "masking_sha256": "31d80171d2e173298d0a1dce838c215e96daf95df35fc517e756ab627ce3699f",
+    "lexicon_sha256": "04f36a0650a84d9b9114ee04b76447c132e1cab6c3876c271ec8c75eadc0705e",
+    "prompt_sha256": "d5527276d152da3f8adf54ef6bb05fd06676fe3f69930538b4a8319772a7c6c0",
+    "input_code_sha256": "e568079ca1c3b0b2a647bc89e62837bc66761dfd56d6d247c3875de960fbbd73"
+  },
+  "privacy_review": {
+    "source_files_preserved_privately": true,
+    "public_scan": {
+      "home_paths": false,
+      "emails": false,
+      "private_ipv4": false,
+      "credential_pattern": false
+    },
+    "public_manifest_exemplar_text_removed": true,
+    "executed_notebook_outputs_removed": true
+  },
+  "limitations": [
+    "Conditional paired bootstrap does not quantify retraining or demonstration-selection uncertainty.",
+    "Three-case exclusion is evaluation-only and does not undo possible training exposure.",
+    "Matched zero-shot is distinct from original V1 report-normal; their target input hashes match for 368/369 despite identical predictions on all 369.",
+    "Archived report text is not verified to be a filing-time snapshot.",
+    "No additional model inference was performed; validation is limited to saved artifacts and recorded hashes."
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "protocol": "CSI5187_QWEN3_8B_COLAB_DELETE_V2_FIXEDPOINT",
+  "source_files": {
+    "CSI5187_QWEN3_8B_COLAB_DELETE_V2_FIXEDPOINT_RESULTS.zip": "c4a8a32f53ea88389b903b551734b7fe531392c5860d78048581f58ad7fbb6d1",
+    "CSI5187_Qwen3_ZeroShot_Deletion_Colab.ipynb": "a918f406e903c035c6c3087d6f6cb40bd9b30d5ca5c735755d349348b0611fe0",
+    "CSI5187_Qwen3_Deletion_Independent_Audit.json": "c51e20935c34e07a270d0383a03f9452f1ad5097b0e6515a3290b3f05e15481a",
+    "sanitized_notebook_sha256": "814fc333f318603b8e8f0bfb2ce9395251742728c01814d99da5795d409d070c"
+  },
+  "archive_member_sha256": {
+    "full_delete.csv": "1abdc5db55b3369001a293fcd8ff547bcd7060aeb66bec616482392ee960575a",
+    "full_delete_metrics.json": "804a1c0ac303fa0c789ca831068b63e8a1e5b249c5ee5bd5f533140b5c0226d0",
+    "manifest.json": "8c69a9b508ed740105f34e32f68d4e54976d941c58ef4eb89679442f839f108d",
+    "report_delete.csv": "043b142a7652cde66e2c92aae0c71a636f85239fd44b1716a84cf61c97ab69db",
+    "report_delete_metrics.json": "a8b7b93e42b0c3a1f94cf46dc32e647286516847d908589b24054feafb61c88e",
+    "summary_metrics.csv": "960a162cded1f9cb4c6109a8aab63ce59494464448153028b9561e04015fc930",
+    "title_normal.csv": "54fdc1a14449b73ad73fd3f4a7c2bfeea9cbce154a6a60315516cc7ac42d6239",
+    "title_normal_metrics.json": "8ad50125739fe3dd25d13883923df24190b70396816f3761ff0b115aef119678"
+  },
+  "frozen_input_hashes": {
+    "gold_sha256": "5ae3365e515e22ceb986859cb84c65a2b1d376872bd11a804033eeebf505da8e",
+    "canonical_folds_sha256": "8b73d39e6d9125366db2a59656207d82e42fb32dd95641a7cba7ece5c62ff95c",
+    "masking_sha256": "31d80171d2e173298d0a1dce838c215e96daf95df35fc517e756ab627ce3699f",
+    "lexicon_sha256": "04f36a0650a84d9b9114ee04b76447c132e1cab6c3876c271ec8c75eadc0705e",
+    "prompt_sha256": "d5527276d152da3f8adf54ef6bb05fd06676fe3f69930538b4a8319772a7c6c0"
+  },
+  "notebook_input_code_hash_replayed": "03a7c13288d55ac25124166321063440de43bcecc0dd9b385cb03eb7bb891573",
+  "notebook_input_code_hash_matches_manifest": true,
+  "record_checks": {
+    "new_predictions_validated": 1107,
+    "preserved_original_predictions_validated": 1476,
+    "all_three_new_conditions_aligned_to_frozen_gold_project_fold": true,
+    "full_unchanged_effective_input_hashes": 151,
+    "report_unchanged_effective_input_hashes": 182,
+    "deletion_residual_selection_keyword_matches": 0,
+    "deletion_placeholders": 0,
+    "text_and_chat_hash_replay": true
+  },
+  "metrics": {
+    "full_delete": {
+      "n": 369,
+      "projects": 61,
+      "macro_f1": 0.5997543135584599,
+      "weighted_f1": 0.6006815356258117,
+      "accuracy": 0.6151761517615176,
+      "mcc": 0.45771101300133915,
+      "invalid": 0,
+      "input_tokens_total": 168600,
+      "generated_tokens_total": 820,
+      "inference_seconds": 230.092355,
+      "truncated": 17,
+      "prediction_sha256": "1abdc5db55b3369001a293fcd8ff547bcd7060aeb66bec616482392ee960575a"
+    },
+    "report_delete": {
+      "n": 369,
+      "projects": 61,
+      "macro_f1": 0.6084604914392148,
+      "weighted_f1": 0.6090705824315926,
+      "accuracy": 0.6205962059620597,
+      "mcc": 0.4692774722033904,
+      "invalid": 1,
+      "input_tokens_total": 102825,
+      "generated_tokens_total": 804,
+      "inference_seconds": 185.300973,
+      "truncated": 1,
+      "prediction_sha256": "043b142a7652cde66e2c92aae0c71a636f85239fd44b1716a84cf61c97ab69db"
+    },
+    "title_normal": {
+      "n": 369,
+      "projects": 61,
+      "macro_f1": 0.7257119449893715,
+      "weighted_f1": 0.7257480511934499,
+      "accuracy": 0.7262872628726287,
+      "mcc": 0.6020600847099247,
+      "invalid": 0,
+      "input_tokens_total": 57315,
+      "generated_tokens_total": 831,
+      "inference_seconds": 151.89468799999997,
+      "truncated": 0,
+      "prediction_sha256": "54fdc1a14449b73ad73fd3f4a7c2bfeea9cbce154a6a60315516cc7ac42d6239"
+    }
+  },
+  "registered_bootstrap_reconciliation": {
+    "full_delete_minus_full_normal_all": {
+      "delta_macro_f1": -0.15683352675946705,
+      "repository_ci95": [
+        -0.20384663721842186,
+        -0.11991920918674334
+      ],
+      "independent_multinomial_ci95": [
+        -0.2052210565885661,
+        -0.12040652520738362
+      ],
+      "ci_endpoint_difference": [
+        0.0013744193701442364,
+        0.0004873160206402827
+      ],
+      "repository_method": "scripts.contamination_sensitivity.paired_interval; sorted project groups; default_rng(42); 5000 integer project-index draws with replacement"
+    },
+    "report_delete_minus_report_normal_all": {
+      "delta_macro_f1": -0.13751432904378924,
+      "repository_ci95": [
+        -0.19226710382980086,
+        -0.09954517907386246
+      ],
+      "independent_multinomial_ci95": [
+        -0.19316154367055227,
+        -0.09949417146770112
+      ],
+      "ci_endpoint_difference": [
+        0.0008944398407514098,
+        -5.100760616133515e-05
+      ],
+      "repository_method": "scripts.contamination_sensitivity.paired_interval; sorted project groups; default_rng(42); 5000 integer project-index draws with replacement"
+    },
+    "title_normal_minus_full_normal_all": {
+      "delta_macro_f1": -0.03087589532855539,
+      "repository_ci95": [
+        -0.07480300609438734,
+        0.013034334704432823
+      ],
+      "independent_multinomial_ci95": [
+        -0.07717638628756587,
+        0.012794804919750385
+      ],
+      "ci_endpoint_difference": [
+        0.002373380193178537,
+        0.00023952978468243756
+      ],
+      "repository_method": "scripts.contamination_sensitivity.paired_interval; sorted project groups; default_rng(42); 5000 integer project-index draws with replacement"
+    }
+  },
+  "bootstrap_comparison_note": "The independent audit uses paired multinomial project resampling; the repository uses sorted projects and integer project-index draws. The registered intervals are the repository-standard values; endpoint differences are retained explicitly and do not alter the direction of the findings.",
+  "cost_context": {
+    "gpu": "Tesla T4",
+    "metric_scope": "recorded inference totals, not end-to-end wall time or monetary cost"
+  },
+  "privacy": {
+    "raw_sources_preserved_outside_public_run": true,
+    "notebook_public_derivative_has_code_outputs_removed": true,
+    "notebook_source_hash_preserved": "a918f406e903c035c6c3087d6f6cb40bd9b30d5ca5c735755d349348b0611fe0"
+  },
+  "limitations": [
+    "Checks cover saved outputs and recorded hashes only; no model generation was rerun.",
+    "Deletion removes potentially legitimate diagnostic evidence as well as selection cues.",
+    "Archived report text is not verified to be a filing-time snapshot.",
+    "Distinct views and training regimes do not support a controlled cross-model ranking."
+  ],
+  "independent_audit_sha256": "c51e20935c34e07a270d0383a03f9452f1ad5097b0e6515a3290b3f05e15481a"
+}

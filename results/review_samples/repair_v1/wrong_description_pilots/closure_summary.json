@@ -1,0 +1,83 @@
+{
+  "status": "pilot-only feasibility closure; not a completed robustness experiment",
+  "source_sha256": {
+    "wrong_desc_v2_PILOT_FOR_APPROVAL.zip": "2b8e5abfdeb785f601624ccf1bdeee45289bce7583ec4f6f33c91ffa2f3438eb",
+    "wrong_desc_v3_PILOT_FOR_TEAM.zip": "f4834f354ce6e8092532db1f25f45b3185056d064f3e52f9cab9b6b38e49b176",
+    "CSI5187_Qwen3_Wrong_Descriptions_V2.ipynb": "4c81e9045b8f417d1d7499c128e9fca3ed6bc16f82efc99b50bec6f0dbb96ae9",
+    "CSI5187_Wrong_Descriptions_V3_Cloudflare_Executed.ipynb": "dabf7dbfc9b04c1bb12c22a2bc3f673563bdfb6411b064ca0a2ba4b81c8f2ea5"
+  },
+  "v1": {
+    "original_notebook_present": false,
+    "original_five_row_runtime_artifacts_present": false,
+    "teammate_reported_median_seconds": 10.86,
+    "teammate_reported_retries": 0,
+    "status": "reported only; original notebook/runtime manifest not supplied"
+  },
+  "v2": {
+    "model_id": "Qwen/Qwen3-8B",
+    "sample_sha256": "02972ed38f469f40f0a207e61d761ca873c2c88d0da8c7a8e88d8534ad190b8c",
+    "prompt_sha256": "a3337ab9eb9aad705b85d6551f94d724f8e88b1666e7b323c536eda32ae33379",
+    "pilot_rows": 5,
+    "approval_status": "pending_team_pilot_review",
+    "review_status": "PENDING",
+    "approved_by_recorded": false,
+    "comparison_reviewer_fields": [
+      "url",
+      "unchanged_title",
+      "original_description",
+      "v1_generated_description",
+      "v2_generated_description",
+      "v2_raw_output",
+      "v2_generation_status",
+      "original_diagnostic_observation",
+      "contradictory_replacement_observation",
+      "plausibility",
+      "contradiction",
+      "materiality",
+      "structural_validity",
+      "reason_no_contradiction_possible",
+      "reviewer_comments"
+    ],
+    "raw_notebook_or_issue_text_public": false
+  },
+  "v3": {
+    "model_provider": "Cloudflare Workers AI",
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "backend_revision": "unavailable",
+    "sample_sha256": "02972ed38f469f40f0a207e61d761ca873c2c88d0da8c7a8e88d8534ad190b8c",
+    "prompt_sha256": "a3337ab9eb9aad705b85d6551f94d724f8e88b1666e7b323c536eda32ae33379",
+    "pilot_csv_sha256": "e8f0292e6c6bc9be63453980d0ab2815998b4c4d364ba80a62e2975c2c9ca9ca",
+    "attempts": 10,
+    "successful_http_responses": 10,
+    "structural_failures": 6,
+    "pending_human_review": 4,
+    "maximum_possible_quality_passes": 4,
+    "required_quality_passes": 8,
+    "quality_gate_met": false,
+    "full_generation_authorized": false,
+    "robustness_scoring_authorized": false,
+    "total_recorded_inference_seconds": 36.567,
+    "review_sheets": {
+      "wrong_desc_v3_review_A.csv": {
+        "rows": 10,
+        "review_fields": 8,
+        "completed_review_cells": 0
+      },
+      "wrong_desc_v3_review_B.csv": {
+        "rows": 10,
+        "review_fields": 8,
+        "completed_review_cells": 0
+      }
+    },
+    "team_decision_recorded_in_original_approval": "pending"
+  },
+  "closure_decision": {
+    "no_v4_or_additional_generation": true,
+    "no_full_generation_or_robustness_scoring": true,
+    "v3_quality_gate_failed": true,
+    "raw_issue_text_prompts_outputs_and_request_metadata_kept_out_of_public_run": true,
+    "raw_archives_and_notebooks_preserved_privately": true,
+    "human_review_complete": false
+  },
+  "privacy_review": "Public summary contains aggregate counts, hashes, model identifiers and approval status only; raw issue text, generated descriptions, request IDs and local machine paths are excluded."
+}

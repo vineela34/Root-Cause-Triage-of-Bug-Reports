@@ -1,0 +1,7 @@
+Category ID,Category,Reviewer A count,Reviewer A proportion,Reviewer B count,Reviewer B proportion,Exact category agreements
+1,1. Insufficient diagnostic evidence,12,0.2400,17,0.3400,11
+2,2. Root-cause category ambiguity,13,0.2600,12,0.2400,7
+3,3. Misinterpretation of observable evidence,16,0.3200,14,0.2800,10
+4,4. Prediction consistent with misleading lexical cues,2,0.0400,0,0.0000,0
+5,5. Output-format failure,1,0.0200,1,0.0200,1
+6,6. Other or unclear,6,0.1200,6,0.1200,4

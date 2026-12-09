@@ -1,0 +1,116 @@
+{
+  "prior_review_summary": {
+    "available": false,
+    "expected_file": "local_only/human_evaluation_v1/Results/CSI5187_Human_Review_Results.md",
+    "note": "Not available in the supplied Results directory; all reported statistics were recomputed from the source worksheets."
+  },
+  "private_completed_sources": [
+    {
+      "contains_raw_text_or_reviewer_notes": true,
+      "expected_hash_matches": true,
+      "expected_sha256": "993d274982fbab025174be8114a98ad71682a500e45c9795b6ee9d23a2118b18",
+      "file": "local_only/human_evaluation_v1/Results/error_coding_reviewer_a_completed.csv",
+      "publication_status": "private source; not copied to aggregate outputs",
+      "sha256": "993d274982fbab025174be8114a98ad71682a500e45c9795b6ee9d23a2118b18"
+    },
+    {
+      "contains_raw_text_or_reviewer_notes": true,
+      "expected_hash_matches": true,
+      "expected_sha256": "59fc7291eddbc1eb7e471ea93458092005bc5d4f89c239d8ca71c178b398aeee",
+      "file": "local_only/human_evaluation_v1/Results/error_coding_reviewer_b_completed.csv",
+      "publication_status": "private source; not copied to aggregate outputs",
+      "sha256": "59fc7291eddbc1eb7e471ea93458092005bc5d4f89c239d8ca71c178b398aeee"
+    },
+    {
+      "contains_raw_text_or_reviewer_notes": true,
+      "expected_hash_matches": true,
+      "expected_sha256": "76c717f915e9441c6f2f186ccb6e5232eda6b884edf069a45d9a46d1ab7b14ca",
+      "file": "local_only/human_evaluation_v1/Results/case_review_reviewer_a_completed.csv",
+      "publication_status": "private source; not copied to aggregate outputs",
+      "sha256": "76c717f915e9441c6f2f186ccb6e5232eda6b884edf069a45d9a46d1ab7b14ca"
+    },
+    {
+      "contains_raw_text_or_reviewer_notes": true,
+      "expected_hash_matches": true,
+      "expected_sha256": "cb4548d63036483ec2185858bb8ea9868e1a9e968d0e2f87a878d1a3cb5d37e5",
+      "file": "local_only/human_evaluation_v1/Results/case_review_reviewer_b_completed.csv",
+      "publication_status": "private source; not copied to aggregate outputs",
+      "sha256": "cb4548d63036483ec2185858bb8ea9868e1a9e968d0e2f87a878d1a3cb5d37e5"
+    },
+    {
+      "contains_raw_text_or_reviewer_notes": true,
+      "expected_hash_matches": true,
+      "expected_sha256": "e4aaed6d34e8f78a030f38931e984b116e1c86932c2ea9001eb74ef26cb1e2c2",
+      "file": "local_only/human_evaluation_v1/Results/CSI5187_Error_Adjudication_17.csv",
+      "publication_status": "private source; not copied to aggregate outputs",
+      "sha256": "e4aaed6d34e8f78a030f38931e984b116e1c86932c2ea9001eb74ef26cb1e2c2"
+    }
+  ],
+  "schema_version": 1,
+  "validation": {
+    "case_sheets": {
+      "case_count": 3,
+      "evaluated_input_hashes_match_saved_v1": true,
+      "filing_time_claim": "not established",
+      "source_fields_match_frozen_gold": true,
+      "structured_field_agreements": 12,
+      "structured_fields_per_case": 4
+    },
+    "error_sheets": {
+      "all_rows_match_frozen_gold_and_predictions": true,
+      "project_count": 25,
+      "report_count": 50,
+      "same_membership_and_order": true,
+      "unique_report_ids": true
+    },
+    "third_pass_proposal": {
+      "approved_or_adjudicated_records": 0,
+      "classification": "machine-assisted proposal, not independent review",
+      "records": 17,
+      "student_review_status": "Pending team approval",
+      "used_in_reviewer_statistics": false
+    }
+  },
+  "validation_references": [
+    {
+      "file": "local_only/human_evaluation_v1/error_coding_reviewer_a.csv",
+      "sha256": "32988ea742f4ce28fab6ff06770faf3ed51acf6e2317fed235ac8dc41cf6651c"
+    },
+    {
+      "file": "local_only/human_evaluation_v1/error_coding_reviewer_b.csv",
+      "sha256": "32988ea742f4ce28fab6ff06770faf3ed51acf6e2317fed235ac8dc41cf6651c"
+    },
+    {
+      "file": "local_only/human_evaluation_v1/case_review_reviewer_a.csv",
+      "sha256": "cedd9a0bc16a2c56dae6216983657ca4a3cc355b8d780073ffc6d1d2623329a2"
+    },
+    {
+      "file": "local_only/human_evaluation_v1/case_review_reviewer_b.csv",
+      "sha256": "cedd9a0bc16a2c56dae6216983657ca4a3cc355b8d780073ffc6d1d2623329a2"
+    },
+    {
+      "file": "results/review_samples/repair_v1/qwen_report_normal_error_sample.csv",
+      "sha256": "308b403216b60abc9ce1e3bb06823b87c3b79f4c763a54f6f1d9ba20318dbba2"
+    },
+    {
+      "file": "results/review_samples/repair_v1/manifest.json",
+      "sha256": "f5131ef2ffa51e1971e4c7e95d71fbf61c7b830271b1a7f2fef8add219b49428"
+    },
+    {
+      "file": "data/processed/gold_v1.csv",
+      "sha256": "5ae3365e515e22ceb986859cb84c65a2b1d376872bd11a804033eeebf505da8e"
+    },
+    {
+      "file": "results/rq3/runs/qwen3_8b_zeroshot_colab_v1/report_normal.csv",
+      "sha256": "d3049315c2182e3ef5551231e74d1af9892e9996f458b930975e908054442e1c"
+    },
+    {
+      "file": "results/rq3/runs/qwen3_8b_zeroshot_colab_v1/full_normal.csv",
+      "sha256": "93edf6510eae732f63544b2ac0785dc4cef461cb02ab00fdb585aa121f2fd11e"
+    },
+    {
+      "file": "results/sensitivity/contamination_exclusion_v3/manifest.json",
+      "sha256": "864f25d7cc0ebc135045f37b24b1018f8bdbabd0c4b29c183483287984511b3a"
+    }
+  ]
+}

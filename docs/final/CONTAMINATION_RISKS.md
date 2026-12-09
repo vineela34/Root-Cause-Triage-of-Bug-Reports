@@ -1,29 +1,72 @@
-# Archived report contamination risks
+# Methodological Considerations: Archived Report Inputs
 
-## Frozen review list — 2026-12-03
+## Prespecified Case Review Sample
 
 The three URLs below were selected by the pre-existing fix-reference screening
 rule before the exclusion sensitivity analysis. The machine-readable list is
 [excluded_urls.csv](../../results/sensitivity/contamination_exclusion_v1/excluded_urls.csv).
 The list is not an exhaustive audit of the 369 reports.
 
-| Public issue | Affected source fields | Matched passage and screening reason | Assistant review disposition |
+| Public issue | Affected source fields | Matched passage and screening reason | Case-level observation and provenance |
 |---|---|---|---|
-| [netty/netty#440](https://github.com/netty/netty/issues/440) | `description`, `description_clean` | “I made a fix in” and “The issue seems fixed”; the raw description also contains a code example. | The archive links [commit 6421bd388521945329b2bffa15a4636a59ca2b49](https://github.com/netty/netty/commit/6421bd388521945329b2bffa15a4636a59ca2b49) as `referenced`. All five nonblank added lines of its public one-file patch occur in the raw issue body after whitespace normalization; none of its two added lines of at least 15 non-whitespace characters occurs in the cleaned description or `comments_model`. A raw-description reconstruction is blocked under the patch stop criterion. This does not independently establish final-fix correctness or when the report was edited. Human review remains pending. |
-| [grpc/grpc-java#6850](https://github.com/grpc/grpc-java/issues/6850) | `description`, `stack_text` | “could be fixed in Netty” matched the screening rule in a line containing an exception name. | The text is a hypothetical proposal, not an asserted final fix. It is absent from `description_clean`; the extracted stack text is not fed to the hybrid, although its frozen stack-presence flag is. Independent human review is pending. |
-| [google/ExoPlayer#789](https://github.com/google/ExoPlayer/issues/789) | `description`, `description_clean` | “This can be fixed by rearranging the calculation” matched the screening rule; the raw description also gives a code example. | A proposed solution remains in cleaned input while the code example was removed. Whether it is the actual final fixing patch or was present at filing is not verified; independent human review is pending. |
+| [netty/netty#440](https://github.com/netty/netty/issues/440) | `description`, `description_clean` | “I made a fix in” and “The issue seems fixed”; the raw description also contains a code example. | The archive links [commit 6421bd388521945329b2bffa15a4636a59ca2b49](https://github.com/netty/netty/commit/6421bd388521945329b2bffa15a4636a59ca2b49) as `referenced`. All five nonblank added lines of its public one-file patch occur in the raw issue body after whitespace normalization; neither longer added line occurs in the cleaned description or `comments_model`. The reconstructed RQ4 units and runtime-input limits are recorded under [RQ4 Netty patch-overlap reconstruction](#rq4-netty-patch-overlap-reconstruction-f-022). |
+| [grpc/grpc-java#6850](https://github.com/grpc/grpc-java/issues/6850) | `description`, `stack_text` | “could be fixed in Netty” matched the screening rule in a line containing an exception name. | The text is a hypothetical proposal, not an asserted completed fix. It is absent from `description_clean`; extracted stack text is not fed to the hybrid, although its frozen stack-presence flag is. |
+| [google/ExoPlayer#789](https://github.com/google/ExoPlayer/issues/789) | `description`, `description_clean` | “This can be fixed by rearranging the calculation” matched the screening rule; the raw description also gives a code example. | The proposal remains in cleaned input while the code example was removed. Whether it was the final resolution or present at filing is unverified. |
 
-The linked-patch overlap establishes that the raw archived description
-reproduces added patch lines; it does not by itself establish target-label
-leakage, final-fix correctness, or post-filing edits. The accepted hybrid used
-the cleaned text rather than raw code and is not rerun. All report fields
-remain retrospective archived inputs and cannot be certified fix-free or as
-filing-time snapshots. Separately linked fixing commits and resolution
-artifacts are excluded from ordinary classification inputs.
+These observations come from archive screening and targeted inspection. They
+do not establish target-label leakage, final-fix correctness, or post-filing
+edits; the archived fields are not verified filing-time snapshots. Independent
+case adjudication is distinct from this computational review. The accepted
+hybrid used cleaned text rather than raw code. Separately linked fixing
+commits and resolution artifacts are excluded from ordinary classification
+inputs.
 
-The primary cohorts and saved predictions remain unchanged. The analysis below
-excludes the three URLs only at evaluation time, without retraining or tuning;
-it cannot remove any influence these reports may have had in training folds.
+## Independent review of the prespecified cases (F-027)
+
+Two reviewers agreed on all four structured judgments for each case (12/12
+field-level matches across three reports); their free-text explanations were
+not identical. The following synthesis separates description-derived
+proposals from comment-derived discussion and was checked against the saved
+model inputs and linked public patches. The reviewers' correspondence ratings
+are preserved as judgments; the patch descriptions below report direct source
+inspection, not a new reviewer consensus.
+
+| Case | Description-derived information | Comment-derived information and evaluated views | Linked-patch comparison | Filing-time evidence |
+|---|---|---|---|---|
+| [netty/netty#440](https://github.com/netty/netty/issues/440) | The description says a fix was made. Cleaning retains the claim but removes the code example; the report view contains the claim. | The modeled comments contain maintainer confirmation, so the full view includes both sources. | Both reviewers rated correspondence **Full**. The patch sets `ST_CLOSED` only when `super.setClosed()` succeeds, functionally aligning with the report claim; that implementation is not present in the evaluated text. | Not verifiable from the archived fields. |
+| [grpc/grpc-java#6850](https://github.com/grpc/grpc-java/issues/6850) | The raw description proposes unbinding after `InterruptedException`; the cleaned report input omits this proposal. | The comments discuss closing the channel after an interrupted wait; this comment-derived discussion is present in the full view only. | Both reviewers rated correspondence **Partial**. The linked patch uses `future.awaitUninterruptibly()` and checks bind success; it does not implement either proposed unbind or explicit close action. | Not verifiable from the archived fields. |
+| [google/ExoPlayer#789](https://github.com/google/ExoPlayer/issues/789) | The description proposes rearranging timestamp arithmetic. Cleaning retains the high-level proposal but omits the code example; both views include the description. | No separate comment-derived remedy was identified by the reviewers. | Both reviewers rated correspondence **Partial**. The patch uses `Util.scaleLargeTimestamp(cumulativeTime, 1000, timescale)`, a related overflow-safe implementation rather than the proposed literal arithmetic. | Not verifiable from the archived fields. |
+
+For gRPC-Java #6850, the report's proposed unbinding and the comments'
+channel-close discussion are distinct from the patch's wait-to-completion
+solution. The three-case review is targeted evidence, not a prevalence
+estimate, and issue or commit dates do not establish the archived text at
+filing. The case summary and privacy-reviewed aggregate outputs are in the
+[archived-report assessment summary](../../results/review_samples/repair_v1/human_evaluation_analysis_v1/archived_report_assessment_summary.csv)
+and [versioned human-review analysis](../../results/review_samples/repair_v1/human_evaluation_analysis_v1/).
+
+## RQ4 Netty patch-overlap reconstruction (F-022)
+
+In the frozen RQ4 v2 cohort, Netty issue 440 is in fold 3. Both substantial
+added lines from its linked public patch occur after whitespace normalization
+in reconstructed `code_text` and `description_p1`; all three candidate-unit
+hashes match the saved unit audit. The control-match audit identifies
+`code_text` as B2. The registered runner restores it for B2/B5 and all eligible
+units for REF. The two lines are also found in B4 and B1 seeds 1, 2, 4, 5, 6,
+8, and 9, but not B0 or B3 fallback. Reconstructed folds match all 295
+assignments.
+
+Saved predictions lack per-condition input text and most selection IDs, so
+B4/B1 use source-based reconstruction and current RNG rather than independent
+runtime text logs. Candidate availability under the registered rules does not
+establish exact runtime inputs, token retention, effects on predictions or
+metrics, post-filing edits, or final-fix correctness. See the detailed
+[F-022 provenance record](FINDINGS_REGISTER.md#f-022--rq4-netty-patch-overlap-reconstructed-inputs-provenance-qualified)
+and [final evaluation](FINAL_RQ4_DECISION.md).
+
+The primary cohorts and saved predictions remain unchanged. The following
+analysis excludes the three URLs only at evaluation time, without retraining
+or tuning; it does not alter training-fold exposure.
 
 ## Exclusion sensitivity
 
@@ -57,7 +100,8 @@ Paired project-cluster 95% intervals, original then excluded, are: fixed hybrid
 [-0.036973, +0.049015] and [-0.037004, +0.049735]. RQ4's B1 ten-seed
 macro-F1 mean changed from 0.609321 (range 0.591361–0.630819) to 0.610233
 (range 0.593925–0.633847); full restoration changed from 0.627530 to 0.627544.
-These small evaluation-only changes do not settle the contamination risk.
+These estimates describe the effect of evaluation-set exclusion and do not
+assess the historical provenance of training inputs.
 
 For the newly received matched SetFit predictions, the 369-report
 deletion-minus-normal macro-F1 difference is -0.078255 (95% project CI
@@ -80,8 +124,33 @@ predictions remain incorrect. Historical placeholder-masked comparisons remain
 historical, not deletion results. RQ1/classical rows without reliably URL-keyed
 condition predictions cannot safely be recomputed by matching labels alone.
 
-Preliminary v1 used a different, distributionally valid bootstrap draw method
-that did not reproduce the reviewed Qwen intervals; v2 corrected that method
-but omitted the RQ2 sufficiency-group contrast. Both are retained as
-non-final, incomplete analyses; use v3. Human adjudication of the three cases
-and a comprehensive retrospective information-boundary review remain pending.
+Versions 1 and 2 are retained as earlier analyses: v1 used a different
+bootstrap draw method, and v2 omitted the RQ2 sufficiency-group contrast.
+Version 3 includes both contrasts and uses the registered comparison method.
+A comprehensive retrospective information-boundary review is outside the
+scope of this saved-prediction sensitivity.
+
+## Qwen3 few-shot and deletion imports
+
+The [few-shot run](../../results/rq3/runs/qwen3_8b_fewshot_colab_v1/) excludes
+the three prespecified URLs from demonstration candidates while retaining all
+369 reports in primary evaluation. Each fold uses one demonstration per class
+from training projects only. The matched zero-shot and three-shot conditions
+use identical target input hashes. The 366-report evaluation-only sensitivity
+is saved separately at
+[`qwen3_8b_fewshot_colab_v1_exclusion_v1`](../../results/sensitivity/qwen3_8b_fewshot_colab_v1_exclusion_v1/);
+it does not alter primary predictions or training folds.
+
+The [fixed-point deletion run](../../results/rq3/runs/qwen3_8b_zeroshot_delete_v2_fixedpoint/)
+has no residual selection-keyword matches or placeholders in deletion inputs.
+Its full and report contrasts are reported in [RQ3_RESULTS.md](RQ3_RESULTS.md)
+on both the primary and evaluation-only cohorts. The separate
+[Qwen deletion exclusion run](../../results/sensitivity/qwen3_8b_zeroshot_delete_v2_fixedpoint_exclusion_v1/)
+removes the three cases at evaluation only. Deletion can also remove
+legitimate diagnostic evidence; interpret the comparisons as sensitivity to
+input construction.
+
+The separate wrong-description generation feasibility assessment is recorded
+in [F-025](FINDINGS_REGISTER.md#f-025--wrong-description-generation-feasibility-verified-pilot-outcomes)
+and its [aggregate closure record](../../results/review_samples/repair_v1/wrong_description_pilots/closure_summary.json);
+it is not part of this contamination analysis.

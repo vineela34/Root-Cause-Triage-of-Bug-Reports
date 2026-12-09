@@ -1,0 +1,12 @@
+model,input_view,regime,training_seconds,inference_seconds,input_tokens,generated_tokens,hardware,run_id,measurement_note
+SVM,report,supervised grouped 5-fold OOF,,,,,Not recorded,rq3_svm_report_delete_v1,Run manifests/predictions do not record compute totals.
+MiniLM + logistic regression,report,supervised grouped 5-fold OOF,,,,,Not recorded,rq3_minilm_report_delete_v1,Run manifests/predictions do not record compute totals.
+Hybrid structural,full,supervised grouped 5-fold OOF,,,,,Not recorded,rq3_hybrid_fixed_structural_v2_normal,Run manifests/predictions do not record compute totals.
+SetFit fresh normal,full,supervised grouped 5-fold OOF,10645.1682,9.448,,,Tesla T4,setfit_delete_full_001,Summed recorded fold durations; cost totals are run-reported.
+Qwen3 8B zero-shot,full,LLM inference,,261.427,168664,,Not specified in V1 manifest,qwen3_8b_zeroshot_colab_v1,Generated-token count not recorded in V1 prediction files.
+Qwen3 8B zero-shot,report,LLM inference,,184.222,102982,,Not specified in V1 manifest,qwen3_8b_zeroshot_colab_v1,Generated-token count not recorded in V1 prediction files.
+Qwen3 8B deletion,full,LLM inference; deletion sensitivity,,230.092355,168600,820,Tesla T4,qwen3_8b_zeroshot_delete_v2_fixedpoint,Per-report inference totals; not end-to-end wall time or monetary cost.
+Qwen3 8B deletion,report,LLM inference; deletion sensitivity,,185.300973,102825,804,Tesla T4,qwen3_8b_zeroshot_delete_v2_fixedpoint,Per-report inference totals; not end-to-end wall time or monetary cost.
+Qwen3 8B title-only,title-only,LLM inference; supplementary RQ1,,151.894688,57315,831,Tesla T4,qwen3_8b_zeroshot_delete_v2_fixedpoint,Per-report inference totals; not end-to-end wall time or monetary cost.
+Qwen3 8B matched zero-shot,report,LLM inference; matched few-shot control,,195.508836,102706,835,Tesla T4,qwen3_8b_fewshot_colab_v1,Per-report inference totals; not end-to-end wall time or monetary cost.
+Qwen3 8B three-shot,report,LLM inference; three demonstrations,,296.737446,207615,881,Tesla T4,qwen3_8b_fewshot_colab_v1,Per-report inference totals; not end-to-end wall time or monetary cost.

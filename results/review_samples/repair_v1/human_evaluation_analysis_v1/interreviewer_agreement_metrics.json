@@ -1,0 +1,23 @@
+{
+  "both_reviewers_category_1_or_2_same_report_count": 21,
+  "category_order": [
+    "1. Insufficient diagnostic evidence",
+    "2. Root-cause category ambiguity",
+    "3. Misinterpretation of observable evidence",
+    "4. Prediction consistent with misleading lexical cues",
+    "5. Output-format failure",
+    "6. Other or unclear"
+  ],
+  "cohen_kappa_unweighted_nominal": 0.5476317189994678,
+  "cross_category_within_that_intersection": 3,
+  "disagreement_count": 17,
+  "expected_chance_agreement": 0.2484,
+  "interpretation_boundary": "Independent reviewer observations for the sampled errors; not adjudicated labels and not evidence of model-internal reasoning.",
+  "n_projects": 25,
+  "n_reports": 50,
+  "raw_agreement": 0.66,
+  "raw_agreement_count": 33,
+  "reviewer_A_category_1_or_2_count": 25,
+  "reviewer_B_category_1_or_2_count": 29,
+  "same_category_within_that_intersection": 18
+}

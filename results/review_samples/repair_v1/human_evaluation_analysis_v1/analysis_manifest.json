@@ -1,0 +1,38 @@
+{
+  "analysis_id": "human_evaluation_analysis_v1",
+  "analysis_script": "results/review_samples/repair_v1/human_evaluation_analysis_v1/analyze_human_review.py",
+  "analysis_script_sha256": "b86928c7582521bb5ae6eb6c2129c84e04561652aa60124a059a91ad0feaeebf",
+  "method": {
+    "agreement": "raw agreement and unweighted nominal Cohen kappa",
+    "disagreement_inventory": "report identifiers and categorical judgments only",
+    "free_text_reviewer_notes_published": false,
+    "patch_review": "linked public patches inspected directly; patch text is not reproduced in output",
+    "third_pass_proposal": "machine-assisted proposal only; not independent review, not approved, and excluded from reviewer statistics"
+  },
+  "outputs": {
+    "archived_report_assessment_summary.csv": "5b0a279751448648a8c2718912430967c260700bcb7c106d24dfb5105b5cdde7",
+    "disagreement_inventory.csv": "22c3384860c2e0d8e1c1ce6a618a71b1fa73f17c3b30e9dddf793acf4120563b",
+    "interreviewer_agreement_matrix.csv": "32193e2ad1148c5a49d5590059ca9e59ede2a0b127993c9e68db1e7a260f0951",
+    "interreviewer_agreement_metrics.json": "1af9921823620c534f1161a72daa8905335642a61cb1e45483451ce3b2d5f284",
+    "reviewer_category_distributions.csv": "b6f6e7de2a157538401edcce2f91a8eb12e91efd4bdcb54c9cfab6e72accaea9",
+    "source_hash_ledger.json": "5b5134d2a17d880c710e82aa90fcae7b16bf9ebb85893d0d52cb6f0040e641b4"
+  },
+  "schema_version": 1,
+  "scope": {
+    "archived_case_review": "three prespecified archived reports",
+    "error_analysis": "50 frozen Qwen3 report-only zero-shot errors",
+    "project_count": 25,
+    "source_review_sheets_preserved_privately": true
+  },
+  "source_hash_ledger_sha256": "5b5134d2a17d880c710e82aa90fcae7b16bf9ebb85893d0d52cb6f0040e641b4",
+  "tokenizer_replay": {
+    "model_weights_loaded": false,
+    "notebook": {
+      "file": "notebooks/qwen3_8b_tokenizer_replay_v1.ipynb",
+      "sha256": "de725ab5e3256bee5b61b6baaeb602827b47ec9be4cab5f1714063ce3cfc80a1"
+    },
+    "original_v1_token_id_hash_available": false,
+    "reason": "No local Transformers dependency was installed; replay is provided for Colab using the pinned tokenizer revision.",
+    "status": "prepared_not_executed"
+  }
+}

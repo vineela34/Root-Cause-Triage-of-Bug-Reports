@@ -1,0 +1,3 @@
+cohort,comparison,n,projects,delta_macro_f1,ci95_low,ci95_high,seed,resamples,sampling
+original,report_fewshot_minus_matched_zero_shot,369,61,-0.009647323928144935,-0.06596663397869246,0.05526618010889266,42,5000,registered integer project-index bootstrap
+exclude3_evaluation_only,report_fewshot_minus_matched_zero_shot,366,61,-0.012455295674237199,-0.06786821856882816,0.050153890872726974,42,5000,registered integer project-index bootstrap

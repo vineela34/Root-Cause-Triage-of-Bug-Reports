@@ -1,16 +1,34 @@
 # Dataset and experiment notes
 
-## Status and information boundaries (Dec 2026 revision)
+## Study Scope and Information Boundaries
 
-The cumulative [findings register](FINDINGS_REGISTER.md) records evidence
-status, methodological corrections, and pending work across all four RQs.
+The cumulative [findings register](FINDINGS_REGISTER.md) records empirical
+results, methodological corrections, and provenance across all four RQs.
 
 Gold v1: 369 unique URLs / 61 projects; 122 concurrency, 121 memory,
 126 semantic. SHA256:
 `5ae3365e515e22ceb986859cb84c65a2b1d376872bd11a804033eeebf505da8e`.
 Canonical RQ3 folds SHA256:
 `8b73d39e6d9125366db2a59656207d82e42fb32dd95641a7cba7ece5c62ff95c`.
-Do not regenerate or mutate these artifacts.
+These are the registered reference inputs; derived runs are stored separately.
+
+### RQ3 input-condition definitions
+
+- **Report-only:** title plus `description_clean`; comments and extracted
+  code/stack text are not part of this text view.
+- **Full-view:** the run-specific report representation with additional
+  archived information. Qwen3 full-view includes screened `comments_model`;
+  the hybrid uses formatted full-source text and separate code/stack flags.
+  The term does not imply identical text, fields, or truncation across models.
+- **Title-only:** title text alone; the Qwen3 result is supplementary RQ1
+  evidence.
+- **Historical placeholder-masked:** legacy replacement of matched keywords
+  with visible `<KW>` markers. These outputs retain a marker channel and are
+  not deletion robustness results.
+- **Fixed-point deletion:** repeated application of the frozen keyword lexicon
+  to the formatted input until no matches remain, replacing matches with
+  spaces. These fresh, versioned normal/deletion pairs are distinct from the
+  historical placeholder runs.
 
 RQ2 annotated subset: 201 reports / 47 projects. RQ4 primary restoration
 cohort: 295 reports / 58 projects with a separate fold map. Report-only text is
@@ -23,17 +41,36 @@ leakage-free.
 The reviewed Qwen3 handoff under
 `results/rq3/runs/qwen3_8b_zeroshot_colab_v1/review/` has been matched by URL
 to frozen gold, folds, and all four original prediction files. Both normal
-conditions are verified at the record level; tokenizer-level input replay
-remains pending. The original placeholder-masked conditions are historical,
-not robustness evidence. One invalid prediction in each report-only
-condition remains an error. The independent audit's source ZIP hash differs
-from the original import's recorded ZIP hash; see
+conditions are verified at the record level. The original placeholder-masked
+conditions are historical, not robustness evidence. One invalid prediction
+in each report-only condition remains an error. The independent audit's
+source ZIP hash differs from the original import's recorded ZIP hash; see
 [integration provenance](../../results/rq3/runs/qwen3_8b_zeroshot_colab_v1/review/INTEGRATION_PROVENANCE.md).
 
-Historical placeholder masking is preserved for provenance only and is not
-robustness evidence. Deletion-based analyses (if run) must use separate run IDs
-and cannot overwrite placeholder runs. Deletion is a sensitivity analysis, not
-a causal proof of model reasoning.
+Historical placeholder masking is preserved for provenance and is not
+robustness evidence. Fixed-point deletion results use separate run IDs and do
+not overwrite the placeholder runs. Deletion is a sensitivity analysis, not a
+causal proof of model reasoning.
+
+The versioned [Qwen3 fixed-point deletion run](../../results/rq3/runs/qwen3_8b_zeroshot_delete_v2_fixedpoint/)
+has 369 full-view and 369 report-view predictions aligned with frozen URLs,
+projects, labels, and folds. The independent audit checked frozen-input
+hashes, input-function identity, text/chat hash replay, and absence of residual
+selection-keyword matches and placeholders. The repository-standard paired
+project intervals differ slightly from the independent audit's multinomial
+resampling intervals; both implementations and endpoint differences are
+preserved in the import audit. The original V1 normal and placeholder results
+remain unchanged.
+
+The separate [Qwen3 few-shot run](../../results/rq3/runs/qwen3_8b_fewshot_colab_v1/)
+contains matched zero-shot and three-shot conditions, each with 369
+predictions. Demonstrations were selected from training projects only, one per
+class, with the three prespecified risk URLs excluded from demonstration
+candidates. All 738 rows align to frozen identities, and both conditions have
+identical target input hashes. Their macro-F1 values are 0.745975 and 0.736327;
+the registered paired 95% project interval for the difference is
+[-0.065967, +0.055266]. Raw demonstration text is excluded from the public
+manifest; source and derivative hashes are recorded with the run.
 
 The repair input builder uses repeated applications of the unchanged lexicon
 until no matches remain; a single pass left residual matches in seven report
@@ -42,9 +79,10 @@ placeholder protocol.
 The builder's `kw_present` and `kw_count` are original report-view diagnostic
 values, not deletion-model inputs. The separate `report_delete_kw_present`,
 `report_delete_kw_count`, `full_delete_kw_present`, and `full_delete_kw_count`
-are computed from their respective transformed text and must be zero.
+are computed from their respective transformed text and are zero in the
+registered deletion inputs.
 An existing private repair-input CSV created before these columns were added
-must not be treated as deletion-experiment-ready.
+is not deletion-experiment-ready.
 
 The historical hybrid runners remain unchanged and do not implement deletion.
 The new matched hybrid comparison formats the complete full-view source first,
@@ -68,15 +106,31 @@ made and the other proposes one. The extracted-stack match is hypothetical.
 This does not prove that the proposals were final fixes, that gold labels
 leaked, or that the text was added after filing. The minimal private
 URL/field/matched-string list is `local_only/fix_reference_review_v1.csv`;
-case-level findings and the pending human review are recorded in
-[F-015](FINDINGS_REGISTER.md#f-015--targeted-fix-reference-review-verified-local-text-human-review-pending).
+case-level computational findings are recorded in
+[F-015](FINDINGS_REGISTER.md#f-015--targeted-fix-reference-review-verified-local-text-human-review-pending),
+with the later two-reviewer assessment in
+[F-027](FINDINGS_REGISTER.md#f-027--independent-review-of-three-archived-reports-source-and-patch-checked-filing-time-provenance-unverified).
 The approved retrospective-input policy and frozen exclusion list are in
-[CONTAMINATION_RISKS.md](CONTAMINATION_RISKS.md); no descriptions or primary
-cohorts are silently altered. The netty raw description reproduces the nonblank
-added lines of its archive-linked public patch after whitespace normalization,
-so the planned raw-description historical reconstruction is blocked under the
-patch stop criterion. The two longer added lines were not found in its cleaned
-description or modeled comments.
+[CONTAMINATION_RISKS.md](CONTAMINATION_RISKS.md); primary descriptions and
+cohorts are unchanged. The Netty raw description reproduces the nonblank added
+lines of its archive-linked public patch after whitespace normalization. The
+raw-body variant is therefore not included in the reported model analyses; the
+two longer added lines were not found in its cleaned description or modeled
+comments.
+
+Separately, RQ4 v2 reconstructs Netty issue 440 in fold 3, with matching
+candidate-unit hashes for the linked-patch additions in `code_text` and
+`description_p1`. The missing per-condition input text and most selection IDs
+mean B4/B1 are source-reconstructed rather than independently logged runtime
+inputs. This qualification limits claims about exact runtime text, token
+retention, prediction effects, or chronology. The 28 registered RQ4 inputs
+remain unchanged; the full conditions and seed-level details are in
+[F-022](FINDINGS_REGISTER.md#f-022--rq4-netty-patch-overlap-reconstructed-inputs-provenance-qualified)
+and the [final evaluation](FINAL_RQ4_DECISION.md).
+
+The Qwen deletion audit replays effective input-text and chat-message hashes;
+it does not report tokenizer IDs.
+
 Evaluation-only run [contamination_exclusion_v3](../../results/sensitivity/contamination_exclusion_v3/manifest.json)
 removes the three prespecified cases from each applicable evaluation cohort,
 not training sets. The [case review](CONTAMINATION_RISKS.md#exclusion-sensitivity)
@@ -107,8 +161,9 @@ inputs; local-only dependencies still require byte-identical copies.
 The earlier `rq3_hybrid_cleaned_view_v1_smoke` runs
 used a superseded all-zero structural policy and are not full-run results.
 
-The silver focused set (454 rows) is weak-labeled, two-class, and pending
-author validation. It is not headline gold-evaluation evidence.
+The silver focused set (454 rows) is weak-labeled and two-class. Author
+validation is not part of this release, so it is not headline gold-evaluation
+evidence.
 
 ## 1. Dataset provenance and freeze
 
@@ -271,20 +326,23 @@ The separate [creation-time holdout](FINDINGS_REGISTER.md#f-020--creation-time-r
 uses archived creation and linked-commit timestamps. It is not proof that the
 archived text or human labels were available at the temporal cutoff.
 
-### Prepared independent review samples
+### Frozen review samples
 
 [repair_v1](../../results/review_samples/repair_v1/manifest.json) freezes
 100 gold URLs stratified by class (33 concurrency, 33 memory, 34 semantic) and
-50 sampled errors from the 93 Qwen report-normal errors, seed 42. The sample
-files and separate blank reviewer sheets are preparation only: no synthetic
-replacement descriptions, human reviews, agreement statistics, adjudication,
-or robustness predictions have been produced. Two reviewers must work
-independently; record plausibility and contradiction for generated
-replacements, then agreement and adjudication. Error-coding categories are
-insufficient evidence, category ambiguity, misinterpreted observed evidence,
-lexical-cue reliance consistent with the text, output-format failure, and
-other/unclear. Code observable evidence rather than inferred model reasoning.
-Do not treat generated corruption as a newly verified label.
+50 sampled errors from the 93 Qwen report-normal errors, seed 42. The 50-error
+subset has completed two-reviewer coding; the frozen source validation,
+category distributions, agreement, and disagreements are documented in
+[F-026](FINDINGS_REGISTER.md#f-026--independent-coding-of-sampled-qwen3-errors-pre-adjudication-reviewer-observations)
+and the [versioned analysis](../../results/review_samples/repair_v1/human_evaluation_analysis_v1/).
+The 100-URL robustness frame is a separate sample and is not included in the
+error-coding results. No additional corruption or classification predictions
+were generated. Separate V2/V3 wrong-description pilot outputs are documented in
+[`wrong_description_pilots/closure_summary.json`](../../results/review_samples/repair_v1/wrong_description_pilots/closure_summary.json);
+their raw text-bearing handoffs are not included in the public run. Reviewer
+categories are assigned from observable evidence; they do not establish the
+model's internal reasoning or convert generated corruption into a verified
+label.
 
 Project-grouped five-fold results using title, cleaned description, and
 leak-masked comments:
@@ -307,10 +365,26 @@ loi_comments_model         length  0.457
 full_keyword_masked        mask    0.667
 ```
 
-The normal-to-masked drop was 0.022. The keyword shortcut baseline is 0.773,
-so the content result is below the artifact baseline. The masked result is
-above the preliminary title/description result of 0.655. Comment-only
-results are lower bounds because comments cover 69% of reports.
+The SVM's normal-to-historical-placeholder macro-F1 drop was 0.022. The
+keyword-only macro-F1 of 0.773 is a historical reported diagnostic, not a
+verified headline comparator: its source and configuration are available, but
+the source reads `gold_369.csv`; its 369 URLs, projects, labels, titles, raw
+descriptions, and cleaned descriptions match `gold_v1.csv` in a URL-keyed
+comparison. Saved predictions and a metric output were not recovered
+([F-003](FINDINGS_REGISTER.md#f-003--selection-keyword-predictive-signal-historical-report-source-configuration-recovered)).
+The reported placeholder-only macro-F1 of 0.569 likewise has no recovered
+standalone runner or metric output
+([F-004](FINDINGS_REGISTER.md#f-004--placeholder-induced-shortcut-preservation-historical-report-standalone-artifacts-unavailable)).
+The `full_keyword_masked` result is a different full-text condition, not
+either keyword-only diagnostic.
+
+Comment availability and field-level classification performance are separate
+observations. Under the authored-date-before-fix cutoff, 254/369 reports had a
+human comment (69%); 286/369 had any archived comment. These archive counts do
+not establish filing-time availability. In the grouped hard-feature analysis,
+removing comments yielded macro-F1 0.655 and using comments alone yielded
+0.441; the corresponding length-matched results were 0.641 and 0.457. The
+coverage percentage does not make the comment-only score a lower bound.
 
 After fixing the InfoGain stopword bug, the top terms were:
 
@@ -325,8 +399,9 @@ These are report-vocabulary terms, not the C/M selection keywords.
 The detailed RQ3 report is [RQ3_RESULTS.md](RQ3_RESULTS.md). The four
 saved OOF tables are organized under `results/rq3/tables/`; their schemas and
 369-row contents are unchanged. SetFit canonical outputs and imported Qwen3
-zero-shot outputs are now present with run manifests; Qwen3 remains
-metadata-verified with tokenizer replay still pending.
+zero-shot, deletion, title-only, few-shot, and matched-control outputs are
+present as separate versioned runs. Import validation checks saved records and
+hashes; it does not rerun inference.
 
 Grouped five-fold classical results:
 
@@ -344,8 +419,8 @@ masked   tree      0.587     0.511        0.564   0.686
 
 Normal-to-masked drops were SVM 0.022, KNN 0.010, and tree 0.008.
 
-The nested grouped-CV hybrid added word and character features, structural
-features, and explicit keyword/exception features in normal mode:
+The historical nested grouped-CV hybrid used word and character features,
+structural features, and explicit keyword/exception features in normal mode:
 
 ```text
 normal hybrid: macro-F1=0.770
@@ -355,8 +430,11 @@ masked hybrid: macro-F1=0.700
 hybrid-normal vs plain-SVM McNemar exact p=0.0005
 ```
 
-The masked hybrid remains above majority (0.240) and below the keyword
-artifact baseline (0.773).
+These archived values are historical normal and placeholder-masked results,
+preserved in the [normal](../../results/rq3/tables/rq3_oof_hybrid_normal.csv)
+and [placeholder](../../results/rq3/tables/rq3_oof_hybrid_masked.csv) tables.
+The placeholder result remains above the majority baseline (0.240); the
+unverified keyword-only value is not used as a comparator.
 
 ## 6. Silver: final design, per-LF validation, focused build
 
@@ -391,7 +469,7 @@ near-duplicates removed against gold: 0
 Both `silver_unfiltered.csv` and `silver_focused.csv` are preserved for the
 before/after validation. The 40-row sheets
 `review_unfiltered.csv` and `review_focused.csv` contain blank `my_label`
-fields. Author labeling is pending; no precision result has been fabricated.
+fields. Author labels are unavailable, so no precision result is reported.
 
 ## 7. Commit tangling sub-finding
 
@@ -422,17 +500,19 @@ oracle/graal                         0.480
 hazelcast/hazelcast                  0.479
 ```
 
-The before/after precision comparison is pending author labels in the two
-40-row sheets. It must be reported as single-annotator author validation,
-not two-coder agreement.
+The before/after precision comparison requires author labels from the two
+40-row sheets; it is single-annotator author validation, not two-coder
+agreement.
 
 ## 8. Threats to validity
 
-- Gold labels and the 0.773 keyword baseline reflect keyword-selected
-  sampling, so gold precision may overstate wild-pool precision.
+- The gold cohort was keyword selected, so its label distribution and lexical
+  diagnostics may not represent a wild-pool population.
 - Grouped-by-project cross-validation is the headline protocol; any random-CV
   controls are historical diagnostics and not primary evidence.
-- Comments cover only 69% of reports under the authored-date cutoff.
+- Under the authored-date-before-fix cutoff, 254/369 reports had a human
+  comment; this archive-coverage statistic is separate from field-ablation
+  performance and does not establish filing-time availability.
 - The silver labels are weak supervision from commit evidence, not
   independent ground truth.
 - Tangled commits can mix concerns and transfer a misleading keyword across
@@ -441,8 +521,8 @@ not two-coder agreement.
 - The structure-only probe reached 0.39 macro-F1 versus 0.29 random, but its
   signal was dominated by fix size and confounded with class-dependent
   sampling, so it was not adopted.
-- LLM validation and author labels for the silver review sheets remain
-  pending; no LLM agreement or precision statistic is reported.
+- LLM validation and author labels for the silver review sheets are
+  unavailable; no LLM agreement or precision statistic is reported.
 
 ## 9. RQ2 diagnostic closure
 
@@ -498,7 +578,7 @@ confidence-times-sufficiency policy did not improve the primary AURC result.
 This is an association, not a causal claim. Full results are in
 [RQ2_RESULTS.md](RQ2_RESULTS.md).
 
-## 10. Structural correction and RQ4 feasibility
+## 10. Structural correction and RQ3 evaluations
 
 The archived hybrid implementation used nonexistent
 `description_has_stack`/`description_has_code` columns and therefore supplied
@@ -506,11 +586,24 @@ all-zero values for those intended features. Gold has nonconstant `has_stack`
 and `has_code` fields corresponding to extracted stack and code from the
 archived description, not from `description_clean`. A separate
 `rq3_hybrid_structural_corrected_v1` runner was evaluated and saved under
-`results/rq3/tables/` without changing any archived RQ3 files.
+`results/rq3/tables/` without changing archived RQ3 files. Its five-fold
+outer/four-fold inner grouped comparison, seed 42, yielded macro-F1 0.767437
+normal and 0.703271 with the historical placeholder transform. The saved
+[feature comparison](../../results/rq3/tables/rq3_structural_feature_comparison.csv)
+contrasts zeroed versus populated structural columns:
+normal 0.769849 versus 0.767437, and placeholder-masked 0.700329 versus
+0.703271. Its manifest cautions that this comparison does not establish exact
+equivalence to the archived 0.770 run.
 
-SetFit canonical and imported Qwen3 zero-shot artifacts are present in
-repository outputs; Qwen3 tokenizer-level input replay remains pending.
-ECCR remains not started.
+The fresh `rq3_hybrid_fixed_structural_v2` normal/deletion pair is a third,
+separate configuration: macro-F1 0.757513/0.644323, with frozen
+`has_code`/`has_stack` flags held fixed. This is the matched hybrid
+fixed-point sensitivity reported in [RQ3_RESULTS.md](RQ3_RESULTS.md), not a
+replay of either historical hybrid.
+
+SetFit canonical and imported Qwen3 zero-shot, deletion, title-only, and
+few-shot artifacts are present in repository outputs. ECCR is outside the
+evaluated method set summarized here.
 
 The fresh matched SetFit normal and deletion predictions in
 [`setfit_delete_full_001`](../../results/rq3/runs/setfit_delete_full_001/manifest.json)
@@ -525,7 +618,7 @@ for runtime provenance limitations and [RQ3 results](RQ3_RESULTS.md) for
 per-class metrics and confusion matrices. Earlier canonical normal and
 placeholder runs are preserved separately.
 
-## 11. RQ4 cohort and information boundaries
+## 11. RQ4 — Cohort, Design, and Findings
 
 The frozen master dataset is `data/processed/gold_v1.csv`: 369 labeled bug
 reports across concurrency, memory, and semantic root-cause classes. Not every
@@ -563,9 +656,51 @@ deployable real-time acquisition policy or a tested clarification agent.
 Evaluation uses five project-grouped folds on the 295-report RQ4 cohort; this
 fold mapping is not the canonical 369-report RQ3 fold mapping.
 
-The qualified retrospective result has an observed B3-minus-B0 macro-F1
-difference of +0.009812, with paired project-cluster 95% CI
-[-0.036973, +0.049015], spanning zero. B3 matched 252 description units and
-fell back to B0 for 43 reports. See the [source audit](RQ4_V2_SOURCE_AUDIT.md),
-[artifact register](../rq4/RQ4_ARTIFACT_REGISTER.md), [final decision](FINAL_RQ4_DECISION.md),
-and [validation output](../../results/rq4/final/validation.json).
+Across 295 reports and 58 projects, the five-fold project-grouped evaluation
+estimated B3 minus B0 macro-F1 at +0.009812 (paired project-cluster 95% CI
+[-0.036973, +0.049015]). B3 matched 252 description units and used B0 for 43
+reports. The ten-seed B1 mean was 0.609321 (range 0.591361–0.630819), and
+full restoration reached 0.627530 as a retrospective reference. In the
+three-case evaluation-only sensitivity, B3 minus B0 was +0.010099 (95% CI
+[-0.037004, +0.049735]). See the [source audit](RQ4_V2_SOURCE_AUDIT.md),
+[artifact register](../rq4/RQ4_ARTIFACT_REGISTER.md),
+[final evaluation](FINAL_RQ4_DECISION.md), and
+[validation output](../../results/rq4/final/validation.json).
+
+## 12. Human review of classifier errors and archived cases
+
+The completed reviewer files were validated against the original blank
+worksheets, the frozen 50-error sample, `gold_v1.csv`, and the saved Qwen3 V1
+report-normal predictions. All 50 unique reports are errors across 25
+projects; source text, project, gold category, prediction, status, and raw
+output were preserved. One invalid output remains counted as an error. Both
+completed case worksheets match the prepared source fields, and all six
+report/full input-text hashes match the corresponding saved V1 predictions.
+
+Reviewer-specific counts, nominal agreement statistics, the 6×6 matrix, and
+the 17-record disagreement inventory are generated by the
+[versioned analysis script](../../results/review_samples/repair_v1/human_evaluation_analysis_v1/analyze_human_review.py).
+The analysis treats the separate Reviewer A and B worksheets as independent
+observations under the supplied protocol; the files alone do not establish
+whether the reviewers remained masked from one another.
+The [source hash ledger](../../results/review_samples/repair_v1/human_evaluation_analysis_v1/source_hash_ledger.json)
+records the five supplied source-file hashes and validation references. Raw
+report text and detailed reviewer notes remain under the ignored
+`local_only/` directory; only categorical disagreements and aggregate case
+summaries are published. The supplied `CSI5187_Human_Review_Results.md` prior
+summary was not present in the Results directory, so all reported statistics
+were recomputed directly from the source worksheets.
+
+The separate 17-record third-pass file is a machine-assisted proposal, not an
+independent reviewer or approved adjudication. Its three adjudication fields
+remain blank and every student-review status remains “Pending team approval.”
+It was not used to calculate the reviewer distributions, agreement, or
+disagreement inventory.
+
+The [Colab tokenizer-only replay notebook](../../notebooks/qwen3_8b_tokenizer_replay_v1.ipynb)
+targets the pinned Qwen3 tokenizer revision and Transformers 4.57.6, without
+loading model weights. It has not been executed. Original V1 records contain
+effective-text hashes, token counts, character counts, and truncation flags,
+but do not contain token-ID or chat-message hashes; token-level comparison is
+available only against the matched zero-shot control where effective-input
+hashes agree. No tokenizer dependency was installed locally.

@@ -1,0 +1,3 @@
+comparison,n,projects,delta_macro_f1,ci95_low,ci95_high,seed,resamples,sampling
+full_delete_minus_normal,366,61,-0.15799764574964326,-0.2047574149145801,-0.12068599287928092,42,5000,registered integer project-index bootstrap
+report_delete_minus_normal,366,61,-0.13876682619381764,-0.19299373740085504,-0.10072490573319416,42,5000,registered integer project-index bootstrap

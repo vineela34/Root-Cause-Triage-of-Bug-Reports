@@ -1,0 +1,269 @@
+{
+  "metrics": {
+    "full_normal": {
+      "n": 366,
+      "projects": 61,
+      "class_counts": {
+        "concurrency": 121,
+        "memory": 120,
+        "semantic": 125
+      },
+      "macro_f1": 0.7577079236630042,
+      "weighted_f1": 0.7581874782241346,
+      "accuracy": 0.7622950819672131,
+      "mcc": 0.6542166695008107,
+      "invalid": 0,
+      "class_f1": {
+        "concurrency": 0.7698744769874477,
+        "memory": 0.7128712871287128,
+        "semantic": 0.7903780068728522
+      },
+      "confusion_matrix_rows_true_cols_pred": {
+        "labels": [
+          "concurrency",
+          "memory",
+          "semantic",
+          "__invalid__"
+        ],
+        "values": [
+          [
+            92,
+            6,
+            23,
+            0
+          ],
+          [
+            20,
+            72,
+            28,
+            0
+          ],
+          [
+            6,
+            4,
+            115,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "full_delete": {
+      "n": 366,
+      "projects": 61,
+      "class_counts": {
+        "concurrency": 121,
+        "memory": 120,
+        "semantic": 125
+      },
+      "macro_f1": 0.599710277913361,
+      "weighted_f1": 0.6006166781603685,
+      "accuracy": 0.6147540983606558,
+      "mcc": 0.45759003252908864,
+      "invalid": 0,
+      "class_f1": {
+        "concurrency": 0.5870646766169154,
+        "memory": 0.5434782608695652,
+        "semantic": 0.6685878962536023
+      },
+      "confusion_matrix_rows_true_cols_pred": {
+        "labels": [
+          "concurrency",
+          "memory",
+          "semantic",
+          "__invalid__"
+        ],
+        "values": [
+          [
+            59,
+            10,
+            52,
+            0
+          ],
+          [
+            16,
+            50,
+            54,
+            0
+          ],
+          [
+            5,
+            4,
+            116,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "report_normal": {
+      "n": 366,
+      "projects": 61,
+      "class_counts": {
+        "concurrency": 121,
+        "memory": 120,
+        "semantic": 125
+      },
+      "macro_f1": 0.7466302979839309,
+      "weighted_f1": 0.7469193113390664,
+      "accuracy": 0.7486338797814208,
+      "mcc": 0.6361723408316934,
+      "invalid": 1,
+      "class_f1": {
+        "concurrency": 0.7188940092165899,
+        "memory": 0.7476635514018691,
+        "semantic": 0.7733333333333333
+      },
+      "confusion_matrix_rows_true_cols_pred": {
+        "labels": [
+          "concurrency",
+          "memory",
+          "semantic",
+          "__invalid__"
+        ],
+        "values": [
+          [
+            78,
+            8,
+            34,
+            1
+          ],
+          [
+            15,
+            80,
+            25,
+            0
+          ],
+          [
+            3,
+            6,
+            116,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "report_delete": {
+      "n": 366,
+      "projects": 61,
+      "class_counts": {
+        "concurrency": 121,
+        "memory": 120,
+        "semantic": 125
+      },
+      "macro_f1": 0.6078634717901132,
+      "weighted_f1": 0.6084749114381864,
+      "accuracy": 0.6202185792349727,
+      "mcc": 0.468510496934803,
+      "invalid": 1,
+      "class_f1": {
+        "concurrency": 0.5376344086021505,
+        "memory": 0.6192893401015228,
+        "semantic": 0.6666666666666666
+      },
+      "confusion_matrix_rows_true_cols_pred": {
+        "labels": [
+          "concurrency",
+          "memory",
+          "semantic",
+          "__invalid__"
+        ],
+        "values": [
+          [
+            50,
+            10,
+            60,
+            1
+          ],
+          [
+            12,
+            61,
+            47,
+            0
+          ],
+          [
+            3,
+            6,
+            116,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "paired": {
+    "full_delete_minus_normal": {
+      "delta_macro_f1": -0.15799764574964326,
+      "ci95_project_cluster": [
+        -0.2047574149145801,
+        -0.12068599287928092
+      ],
+      "bootstrap": "registered scripts.contamination_sensitivity.paired_interval; sorted project groups; default_rng(42); 5000 integer-index paired project draws",
+      "paired_outcomes": {
+        "n": 366,
+        "projects": 61,
+        "changed": 75,
+        "both_correct": 220,
+        "deletion_only_correct": 5,
+        "normal_only_correct": 59,
+        "both_wrong": 82
+      }
+    },
+    "report_delete_minus_normal": {
+      "delta_macro_f1": -0.13876682619381764,
+      "ci95_project_cluster": [
+        -0.19299373740085504,
+        -0.10072490573319416
+      ],
+      "bootstrap": "registered scripts.contamination_sensitivity.paired_interval; sorted project groups; default_rng(42); 5000 integer-index paired project draws",
+      "paired_outcomes": {
+        "n": 366,
+        "projects": 61,
+        "changed": 60,
+        "both_correct": 223,
+        "deletion_only_correct": 4,
+        "normal_only_correct": 51,
+        "both_wrong": 88
+      }
+    }
+  },
+  "excluded_count": 3,
+  "excluded_urls": [
+    "https://github.com/google/ExoPlayer/issues/789",
+    "https://github.com/grpc/grpc-java/issues/6850",
+    "https://github.com/netty/netty/issues/440"
+  ],
+  "source_hashes": {
+    "full_delete_predictions_sha256": "1abdc5db55b3369001a293fcd8ff547bcd7060aeb66bec616482392ee960575a",
+    "report_delete_predictions_sha256": "043b142a7652cde66e2c92aae0c71a636f85239fd44b1716a84cf61c97ab69db",
+    "title_only_predictions_sha256": "54fdc1a14449b73ad73fd3f4a7c2bfeea9cbce154a6a60315516cc7ac42d6239",
+    "full_normal_predictions_sha256": "93edf6510eae732f63544b2ac0785dc4cef461cb02ab00fdb585aa121f2fd11e",
+    "report_normal_predictions_sha256": "d3049315c2182e3ef5551231e74d1af9892e9996f458b930975e908054442e1c",
+    "gold_sha256": "5ae3365e515e22ceb986859cb84c65a2b1d376872bd11a804033eeebf505da8e",
+    "folds_sha256": "8b73d39e6d9125366db2a59656207d82e42fb32dd95641a7cba7ece5c62ff95c",
+    "exclusions_sha256": "b3063ac06900dcb9d76dec8275329a06e5a71ec72417af338ad8b6a573f0a8d5",
+    "registered_evaluator_sha256": "02c1f2e81678e4f1867ba45a1ad56b59857d8deeacdb120f3917296d63823b14"
+  }
+}
