@@ -337,9 +337,11 @@ category distributions, agreement, and disagreements are documented in
 and the [versioned analysis](../../results/review_samples/repair_v1/human_evaluation_analysis_v1/).
 The 100-URL robustness frame is a separate sample and is not included in the
 error-coding results. No additional corruption or classification predictions
-were generated. Separate V2/V3 wrong-description pilot outputs are documented in
+were generated. V1/V2/V3 wrong-description pilot records are documented in
 [`wrong_description_pilots/closure_summary.json`](../../results/review_samples/repair_v1/wrong_description_pilots/closure_summary.json);
-their raw text-bearing handoffs are not included in the public run. Reviewer
+the V1 sheet matches the frozen sample and V2 comparison, while its recorded
+timings lack independent execution logs. Raw text-bearing handoffs are not
+included in the public run. Reviewer
 categories are assigned from observable evidence; they do not establish the
 model's internal reasoning or convert generated corruption into a verified
 label.
@@ -365,18 +367,18 @@ loi_comments_model         length  0.457
 full_keyword_masked        mask    0.667
 ```
 
-The SVM's normal-to-historical-placeholder macro-F1 drop was 0.022. The
-keyword-only macro-F1 of 0.773 is a historical reported diagnostic, not a
-verified headline comparator: its source and configuration are available, but
-the source reads `gold_369.csv`; its 369 URLs, projects, labels, titles, raw
-descriptions, and cleaned descriptions match `gold_v1.csv` in a URL-keyed
-comparison. Saved predictions and a metric output were not recovered
-([F-003](FINDINGS_REGISTER.md#f-003--selection-keyword-predictive-signal-historical-report-source-configuration-recovered)).
-The reported placeholder-only macro-F1 of 0.569 likewise has no recovered
-standalone runner or metric output
-([F-004](FINDINGS_REGISTER.md#f-004--placeholder-induced-shortcut-preservation-historical-report-standalone-artifacts-unavailable)).
-The `full_keyword_masked` result is a different full-text condition, not
-either keyword-only diagnostic.
+The SVM's normal-to-historical-placeholder macro-F1 drop was 0.022. Original
+standalone prediction and metric outputs were not recovered for the reported
+keyword-only 0.773 or placeholder-only 0.569. The post-freeze
+[F-028 diagnostic](FINDINGS_REGISTER.md#f-028--post-freeze-lexical-diagnostics-verified-new-run)
+reproduced the recovered keyword-only feature definitions on the frozen
+canonical folds (macro-F1 0.773189). Its original source uses `gold_369.csv`;
+the corresponding URL-keyed title, raw description, project, and label fields
+match `gold_v1.csv`, and its regenerated folds matched all 369 canonical
+assignments in the current environment. The new placeholder-only configuration
+uses the historical full-text masker and scores 0.558348; it does not verify
+the missing original 0.569 protocol. The `full_keyword_masked` SVM result is
+a different full-text condition, not either two-feature diagnostic.
 
 Comment availability and field-level classification performance are separate
 observations. Under the authored-date-before-fix cutoff, 254/369 reports had a
@@ -433,8 +435,9 @@ hybrid-normal vs plain-SVM McNemar exact p=0.0005
 These archived values are historical normal and placeholder-masked results,
 preserved in the [normal](../../results/rq3/tables/rq3_oof_hybrid_normal.csv)
 and [placeholder](../../results/rq3/tables/rq3_oof_hybrid_masked.csv) tables.
-The placeholder result remains above the majority baseline (0.240); the
-unverified keyword-only value is not used as a comparator.
+The placeholder result remains above the majority baseline (0.240). The new
+keyword-only result uses a different representation and is not a matched
+hybrid comparator.
 
 ## 6. Silver: final design, per-LF validation, focused build
 
@@ -526,13 +529,6 @@ agreement.
 
 ## 9. RQ2 diagnostic closure
 
-The saved-OOF diagnostics were run without refitting or overwriting the
-existing predictions:
-
-```text
-.venv\Scripts\python.exe src\rq2_diagnostics.py
-```
-
 The corrected audit instantiated the local `all-MiniLM-L6-v2` model and found
 `max_seq_length=256` and tokenizer `model_max_length=256`. It reproduced the
 title-plus-cleaned-description construction and found 53/369 truncated gold
@@ -552,31 +548,9 @@ inside. The corrected per-report audit is
 `results/rq2_embedding_truncation_audit_corrected.csv`; the previous audit is
 preserved unchanged.
 
-The saved-OOF error association was:
-
-```text
-class          reports  errors  accuracy  error_rate
-insufficient       44      16     0.636       0.364
-sufficient        157      33     0.790       0.210
-observed difference, insufficient - sufficient: 0.153
-project bootstrap 95% CI: [-0.022, 0.382]
-bootstrap attempts/usable/invalid: 2000/2000/0
-distinct projects: 47
-```
-
-The insufficiency confusion matrix remained `[[21, 23], [21, 136]]`; the
-insufficient class had precision 0.500, recall 0.477, F1 0.488, and AP 0.558.
-The always-sufficient F1 baseline was 0.877. The diagnostic summary is saved
-at `results/rq2_diagnostic_summary.csv`.
-
-The evidence audit shows that nearly all classifiable sufficient spans were
-inside the encoder window, so no chunked-embedding sensitivity check was
-implemented. Truncation remains a bounded threat to validity. The narrow RQ2
-finding is that human-insufficient reports had a higher observed error rate,
-while predicted sufficiency ranked correctness worse than confidence and the
-confidence-times-sufficiency policy did not improve the primary AURC result.
-This is an association, not a causal claim. Full results are in
-[RQ2_RESULTS.md](RQ2_RESULTS.md).
+The saved-OOF association, class-specific metrics, ranking results, and
+uncertainty are reported in [RQ2_RESULTS.md](RQ2_RESULTS.md) and
+`results/rq2_diagnostic_summary.csv`. The association is not causal.
 
 ## 10. Structural correction and RQ3 evaluations
 
@@ -635,12 +609,12 @@ not a newly sampled or independent dataset.
 The archived `description_clean` text is not verified as the exact
 filing-time snapshot and may have been edited after filing. `comments_model`
 is excluded from primary RQ4 because a cutoff before fix authorship or closure
-does not establish that a comment was available at filing. This RQ4 exclusion
-does not mean comments are absent from every other RQ: RQ1's normal full-field
-setting uses title, cleaned description, and leak-masked comments; RQ2 uses
-title and cleaned description only; RQ3's normal setting uses title, cleaned
-description, and leak-masked comments, while its masked setting additionally
-masks selected keyword shortcuts.
+does not establish that a comment was available at filing. This RQ4 exclusion does not mean comments are absent from every other RQ.
+RQ1's full-field setting uses title, cleaned description, and leak-masked
+comments; RQ2 uses title and cleaned description. RQ3 includes distinct
+report-only, full-view, and supplementary title-only inputs, as well as
+historical placeholder and fixed-point deletion conditions; constructions
+vary by model and are specified in [RQ3_RESULTS.md](RQ3_RESULTS.md).
 
 RQ4 candidate units are description paragraphs plus `code_text` and
 `stack_text`, which are derived from original descriptions rather than

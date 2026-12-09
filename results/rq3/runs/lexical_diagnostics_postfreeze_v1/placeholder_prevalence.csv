@@ -1,0 +1,4 @@
+root_cause,reports,reports_with_placeholder,prevalence,total_placeholder_count
+concurrency,122,92,0.7540983606557377,613
+memory,121,106,0.8760330578512396,451
+semantic,126,16,0.12698412698412698,48

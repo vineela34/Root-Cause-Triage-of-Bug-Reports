@@ -120,6 +120,31 @@ matches remain, replacing matches with spaces. A one-pass transform left
 residual matches in seven report views; the repaired inputs have none. This
 removes the marker channel but may also remove legitimate diagnostic evidence.
 
+### Post-freeze lexical diagnostics
+
+On the frozen 369 reports and canonical project-disjoint folds, the recovered
+keyword-only binary indicators for concurrency and memory terms in title plus
+raw description yielded macro-F1 0.773189. A new logistic regression using
+only `<KW>` presence and count in historically masked title, cleaned
+description, and `comments_model` yielded 0.558348; the training-fold majority
+reference scored 0.239706. Placeholder presence was 92/122 (75.4%)
+concurrency, 106/121 (87.6%) memory, and 16/126 (12.7%) semantic. The
+previously reported 0.569 placeholder-only score and 78.7% concurrency
+prevalence lack recoverable standalone evidence; the cause of the differences
+is unknown.
+
+Placeholder minus majority macro-F1 was +0.318642 (paired project-cluster
+95% CI [0.212260, 0.394712]); keyword-only minus majority was +0.533483
+([0.459347, 0.586759]). The
+[run manifest, predictions and detailed metrics](../../results/rq3/runs/lexical_diagnostics_postfreeze_v1/)
+record the models and cohort. The keyword-only and placeholder-only inputs
+differ, so their contrast does not isolate a masking effect. The placeholder
+signal is a preprocessing-induced predictive artifact, not necessarily
+train–test leakage. Selection terms may reflect both legitimate diagnostic
+evidence and dataset construction. Neither this diagnostic nor fixed-point
+deletion establishes complete keyword independence or a model's internal
+reasoning.
+
 | Model | Input view | Normal macro-F1 | Deletion macro-F1 | Deletion − normal | Registered paired project 95% CI |
 |---|---|---:|---:|---:|---|
 | SVM | report | 0.665995 | 0.555173 | -0.110821 | [-0.145044, -0.066530] |

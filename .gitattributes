@@ -11,6 +11,7 @@
 /results/rq3/runs/rq3_minilm_report_delete_*/** -text whitespace=cr-at-eol
 /results/rq3/runs/rq3_svm_report_delete_*/** -text whitespace=cr-at-eol
 /results/rq3/runs/rq3_temporal_report_*/** -text whitespace=cr-at-eol
+/results/rq3/runs/lexical_diagnostics_postfreeze_v1/** -text whitespace=cr-at-eol
 /results/sensitivity/** -text whitespace=cr-at-eol
 /scripts/build_repair_inputs.py -text whitespace=cr-at-eol
 /scripts/contamination_sensitivity.py -text whitespace=cr-at-eol
@@ -18,10 +19,12 @@
 /scripts/prepare_repair_review_samples.py -text whitespace=cr-at-eol
 /scripts/repair_human_crosscheck.py -text whitespace=cr-at-eol
 /scripts/validate_setfit_handoff.py -text whitespace=cr-at-eol
+/scripts/lexical_diagnostics_postfreeze.py -text whitespace=cr-at-eol
 /src/hirsch_cleaned_adaptation.py -text whitespace=cr-at-eol
 /src/repair_masking.py -text whitespace=cr-at-eol
 /src/repair_triage.py -text whitespace=cr-at-eol
 /src/rq3_setfit_delete.py -text whitespace=cr-at-eol
+/src/rq3_setfit.py -text whitespace=cr-at-eol
 /src/rq1_matched_field_ablation.py -text whitespace=cr-at-eol
 /src/rq3_hybrid_deletion.py -text whitespace=cr-at-eol
 /src/rq3_matched_deletion.py -text whitespace=cr-at-eol
@@ -34,6 +37,7 @@
 /src/masking.py text eol=crlf
 /src/rq1_final.py text eol=crlf
 /src/rq3_classical.py text eol=crlf
+/src/shortcut_baseline.py text eol=crlf
 /results/rq2_oof.csv text eol=crlf
 /results/rq2_evaluation_subset.csv text eol=crlf
 /results/rq3/tables/rq3_oof_hybrid_structural_corrected_normal.csv text eol=crlf
