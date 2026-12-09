@@ -503,13 +503,27 @@ This is an association, not a causal claim. Full results are in
 The archived hybrid implementation used nonexistent
 `description_has_stack`/`description_has_code` columns and therefore supplied
 all-zero values for those intended features. Gold has nonconstant `has_stack`
-and `has_code` fields derived from the cleaned description. A separate
+and `has_code` fields corresponding to extracted stack and code from the
+archived description, not from `description_clean`. A separate
 `rq3_hybrid_structural_corrected_v1` runner was evaluated and saved under
 `results/rq3/tables/` without changing any archived RQ3 files.
 
 SetFit canonical and imported Qwen3 zero-shot artifacts are present in
 repository outputs; Qwen3 tokenizer-level input replay remains pending.
 ECCR remains not started.
+
+The fresh matched SetFit normal and deletion predictions in
+[`setfit_delete_full_001`](../../results/rq3/runs/setfit_delete_full_001/manifest.json)
+match the manifest hashes and frozen URLs, labels, projects and folds. Replayed
+input text hashes agree with the manifest, and deletion has zero residual
+selection-keyword matches or placeholders. The normal/deletion macro-F1 values
+are 0.794423/0.716168; the paired difference is -0.078255 (95% project CI
+[-0.121584, -0.037150]). The 366-report evaluation-only sensitivity is
+-0.084413 ([-0.127438, -0.046451]); training exposure remains possible.
+See [F-021](FINDINGS_REGISTER.md#f-021--matched-setfit-deletion-verified-saved-predictions-provenance-qualified)
+for runtime provenance limitations and [RQ3 results](RQ3_RESULTS.md) for
+per-class metrics and confusion matrices. Earlier canonical normal and
+placeholder runs are preserved separately.
 
 ## 11. RQ4 cohort and information boundaries
 

@@ -1,0 +1,38 @@
+{
+  "run_id": "setfit_delete_full_001_exclusion_v3",
+  "source_run": "setfit_delete_full_001",
+  "evaluation_only": true,
+  "training_time_exposure_removed": false,
+  "input_sha256": {
+    "results/rq3/runs/setfit_delete_full_001/manifest.json": "67cdb69c80a64df0fcb285e26bb4df4071d777e8eebcbaa1a485dc12615c6b2a",
+    "data/processed/gold_v1.csv": "5ae3365e515e22ceb986859cb84c65a2b1d376872bd11a804033eeebf505da8e",
+    "results/rq3/configs/canonical_rq3_folds.csv": "8b73d39e6d9125366db2a59656207d82e42fb32dd95641a7cba7ece5c62ff95c",
+    "data/raw/keywordSearch/constants.py": "04f36a0650a84d9b9114ee04b76447c132e1cab6c3876c271ec8c75eadc0705e",
+    "results/sensitivity/contamination_exclusion_v1/excluded_urls.csv": "b3063ac06900dcb9d76dec8275329a06e5a71ec72417af338ad8b6a573f0a8d5",
+    "src/rq3_setfit_delete.py": "f443fbc259f617419c0588354889ddff3d48b0f952c81dbc0d2ff163139817f5",
+    "src/repair_masking.py": "87c11d63b2428ce2009f5915c04187ca083a2f9df315c3f7e64db3eeeb89f801",
+    "scripts/validate_setfit_handoff.py": "1181a4e805bfa94eeb23ee201efbc20d6ce698cce6963c67aadd5acc8ccd66fd",
+    "results/rq3/runs/setfit_delete_full_001/rq3_setfit_normal.csv": "2056665775e8d6f2c41df1f94ff634c8f17fa12416bcf077eddc533c4bbf9d3e",
+    "results/rq3/runs/setfit_delete_full_001/metrics_normal.json": "ba4e4860800679b342e1d28e7c658b3f1ae8ce6df817fbfcc0a7b33bcb7596dc",
+    "results/rq3/runs/setfit_delete_full_001/rq3_setfit_normal_fold1.csv": "097bdaa2b93aae2f82aa438f35a160014e5803035cf1f0c334ddf765077ad5bb",
+    "results/rq3/runs/setfit_delete_full_001/rq3_setfit_normal_fold2.csv": "b24a1368f74663beb1fc898ee7aeca7b8076c5f28342868597c82cd6d8a900d9",
+    "results/rq3/runs/setfit_delete_full_001/rq3_setfit_normal_fold3.csv": "429f749136dfd6653fd156dee435c9c14e18c0cc120bcb562ecede4838f80971",
+    "results/rq3/runs/setfit_delete_full_001/rq3_setfit_normal_fold4.csv": "037edfc58b703386c4b0f818f97b7744b3901f88752d1c17d3023abeffa03c40",
+    "results/rq3/runs/setfit_delete_full_001/rq3_setfit_normal_fold5.csv": "40c420a5c8362b5a52b40bd675806ee4d0972bb3a71e7ced173ca1589f5ca40f",
+    "results/rq3/runs/setfit_delete_full_001/rq3_setfit_delete.csv": "6d83aa64c6cf8656e108a6d55af5787592ee5b9a3649a5bb5cd9d9d0ff7e0f17",
+    "results/rq3/runs/setfit_delete_full_001/metrics_delete.json": "f1a06a08098170424c2d6adf17c2e0506e404a100a662fa5f7fd77ee362a398d",
+    "results/rq3/runs/setfit_delete_full_001/rq3_setfit_delete_fold1.csv": "523970e3e6a816dd8555c5b675b8bf8eead9aa40d6b25e18a5c51c5eec082737",
+    "results/rq3/runs/setfit_delete_full_001/rq3_setfit_delete_fold2.csv": "0875ee3cb527e351a07a20de62cfe262782e3f1f8e26c0bd44dedf32f7cc2d8e",
+    "results/rq3/runs/setfit_delete_full_001/rq3_setfit_delete_fold3.csv": "3323a21dbe812ee94d80e22e01b1596e37a78714c6aad7cf5182f9d1fdd378eb",
+    "results/rq3/runs/setfit_delete_full_001/rq3_setfit_delete_fold4.csv": "97cd80f5fdc431657a4f69f19d8c9381aa56f680f4280d65d1c7aa1bab849852",
+    "results/rq3/runs/setfit_delete_full_001/rq3_setfit_delete_fold5.csv": "034fc961bdac58791c4c232e99697aa1891bde204ca5c0a9b504134c583351db"
+  },
+  "bootstrap": {
+    "unit": "project",
+    "resamples": 5000,
+    "seed": 42,
+    "interval": "95% percentile",
+    "difference": "delete minus normal"
+  },
+  "validation": "369 unique URLs, gold labels, projects, canonical folds, per-fold files, prediction hashes and saved metrics checked"
+}

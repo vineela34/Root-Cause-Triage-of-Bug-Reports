@@ -1,0 +1,51 @@
+{
+  "condition": "delete",
+  "n_reports": 369,
+  "n_projects": 61,
+  "macro_f1": 0.7161680911680911,
+  "weighted_f1": 0.7160806522595141,
+  "accuracy": 0.7154471544715447,
+  "mcc": 0.5750029401022756,
+  "per_class_f1": {
+    "concurrency": 0.675,
+    "memory": 0.7555555555555555,
+    "semantic": 0.717948717948718
+  },
+  "classification_report": {
+    "concurrency": {
+      "precision": 0.6864406779661016,
+      "recall": 0.6639344262295082,
+      "f1-score": 0.675,
+      "support": 122.0
+    },
+    "memory": {
+      "precision": 0.8173076923076923,
+      "recall": 0.7024793388429752,
+      "f1-score": 0.7555555555555555,
+      "support": 121.0
+    },
+    "semantic": {
+      "precision": 0.6666666666666666,
+      "recall": 0.7777777777777778,
+      "f1-score": 0.717948717948718,
+      "support": 126.0
+    },
+    "accuracy": 0.7154471544715447,
+    "macro avg": {
+      "precision": 0.7234716789801535,
+      "recall": 0.7147305142834203,
+      "f1-score": 0.7161680911680911,
+      "support": 369.0
+    },
+    "weighted avg": {
+      "precision": 0.7226016083498514,
+      "recall": 0.7154471544715447,
+      "f1-score": 0.7160806522595141,
+      "support": 369.0
+    }
+  },
+  "training_duration_seconds": 10626.7206,
+  "inference_duration_seconds": 9.3916,
+  "prediction_file": "rq3_setfit_delete.csv",
+  "predictions_sha256": "6d83aa64c6cf8656e108a6d55af5787592ee5b9a3649a5bb5cd9d9d0ff7e0f17"
+}

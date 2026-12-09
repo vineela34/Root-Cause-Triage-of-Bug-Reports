@@ -2,7 +2,7 @@
 
 **Project:** Root-Cause Triage of Bug Reports: Field Contribution and Selective Abstention
 
-**Version:** 1.8 | **Last updated:** 2026-12-03
+**Version:** 1.9 | **Last updated:** 2026-12-03
 
 **Repository path:** `docs/final/FINDINGS_REGISTER.md`
 
@@ -188,6 +188,31 @@ The [temporal run](../../results/rq3/runs/rq3_temporal_report_v1/manifest.json) 
 
 On the same 74 report-only test rows, SVM macro-F1 is 0.637530 and MiniLM macro-F1 is 0.757843; MiniLM minus SVM is +0.120313 with an exploratory 5,000-replicate paired project-cluster CI [0.019066, 0.218066]. Removing the one flagged URL present in this test set leaves 73 rows and gives +0.121453 [0.019729, 0.220497]. Two flagged URLs remain among training rows: evaluation-only exclusion does not eliminate their training exposure. Full metrics and reduced outputs are in the [sensitivity run](../../results/sensitivity/rq3_temporal_report_v1_exclusion_v1/metrics.csv). This single temporal split is distinct from canonical grouped OOF evaluation.
 
+### F-021 — Matched SetFit deletion [Verified saved predictions; provenance qualified]
+
+The recovered [execution manifest](../../results/rq3/runs/setfit_delete_full_001/manifest.json)
+and saved prediction hashes, all 369 URLs, labels, projects and canonical folds,
+and individual fold files were checked. Normal/deletion macro-F1 is
+0.794423/0.716168; deletion minus normal is -0.078255 with paired 95%
+project-cluster bootstrap CI [-0.121584, -0.037150] (5,000 resamples, seed 42;
+61 projects). Weighted-F1 is 0.794343/0.716081, MCC 0.691427/0.575003,
+and accuracy 0.794038/0.715447. Per-class F1 and matrices are in
+[RQ3 results](RQ3_RESULTS.md#matched-setfit-keyword-deletion-sensitivity).
+The historical 0.797007 normal score is not the matched control.
+
+The [evaluation-only exclusion](../../results/sensitivity/setfit_delete_full_001_exclusion_v3/paired_macro_f1.csv)
+leaves 366 reports and yields -0.084413, CI [-0.127438, -0.046451]; it does
+not remove possible training exposure. The shared execution manifest reports
+the configuration and versions, and the recovered runner and reconstructed
+normal/deletion input hashes match it. The original
+[handoff report](../../results/rq3/runs/setfit_delete_full_001/SetFit_RQ3_Reproducibility_Report.md)
+nevertheless says the notebook did not embed the source or print several
+dependency versions. Thus the manifest supports, but does not independently
+prove, runtime source and dependency equivalence. Archived inputs are not
+verified filing-time snapshots. Preliminary exclusion v1 and v2 outputs are
+retained locally because their manifests contain a machine-specific path; v1's
+original validator source bytes are not retained. Use v3 for reproducibility.
+
 ## 6. Remaining work (status at this update)
 
 | Priority | Task | Status / next acceptance check |
@@ -198,7 +223,7 @@ On the same 74 report-only test rows, SVM macro-F1 is 0.637530 and MiniLM macro-
 | P0 | RQ2 human category cross-check | Saved aggregates and project-cluster intervals verified; F-008 records limitations |
 | P0 | Historical SVM + grouped reconstruction | Raw-body reconstruction remains blocked; cleaned-input random100 and grouped adaptations completed, F-017; exact historical source provenance unverified |
 | P0 | Matched SVM/MiniLM remaining analyses | Completed report-only canonical normal/deletion runs and evaluation-only exclusions; F-018 |
-| P0 | SetFit deletion | Pending; retrain on deletion inputs per fold |
+| P0 | SetFit deletion | Matched saved normal/deletion predictions validated; F-021; no retraining |
 | P0 | Qwen tokenizer replay / deletion / title-only | Pending; validate Colab pilot and shared masking |
 | P0 | Qwen few-shot + matched zero-shot | Pending; training-project-only examples and same visible target text |
 | P0 | Remaining field ablations | Hard canonical SVM/MiniLM field runs completed, F-019; historical length filler remains qualified |
@@ -233,6 +258,7 @@ Prioritize writing in parallel. Declare primary contrasts and distinguish explor
 | 2026-12-03 | 1.6 | Accepted exclusion v3 as final for prior saved predictions. Added F-017 for the separately authorized cleaned-input random and grouped baseline adaptations and F-018 for matched SVM/MiniLM deletion runs and their new evaluation-only sensitivities. The raw-body reconstruction remains blocked; no historical source or frozen result was overwritten. |
 | 2026-12-03 | 1.7 | Added F-019 for canonical hard field ablations and F-020 for the separate provenance-qualified temporal holdout, both with evaluation-only exclusion results. Froze review samples for the committed robustness probe and independent error coding; no generations or judgments are claimed. |
 | 2026-12-03 | 1.8 | Normalized machine-specific source-path keys in 18 newly produced manifests to repository-relative paths. Recorded original and normalized manifest hashes in [manifest path normalization](../../results/sensitivity/manifest_path_normalization_v1.json), updated dependent manifest hashes, and preserved private originals locally. Scoped Git attributes preserve required checkout line endings for new artifacts and tracked inputs. Prediction data, metric values, recorded source hashes, frozen datasets and registered RQ4 inputs were not changed. |
+| 2026-12-03 | 1.9 | Added F-021 for recovered matched SetFit predictions and paired three-case sensitivity; corrected the previous pending status without changing historical results. Recorded the source and dependency provenance qualification. |
 
 ### Template for subsequent updates
 
