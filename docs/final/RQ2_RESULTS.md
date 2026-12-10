@@ -10,7 +10,7 @@ for selective root-cause prediction beyond a classifier's own confidence.
 The evaluation separates two questions: whether a model predicts the human
 sufficiency label, and whether a sufficiency score ranks root-cause errors
 well enough to support abstention. Human labels supervise the sufficiency
-classifier only in each fold's training projects; held-out annotations are
+classifier only in each fold's training projects, held-out annotations are
 the evaluation reference.
 
 ## Scope and inputs
@@ -18,13 +18,13 @@ the evaluation reference.
 RQ2 evaluates report-text sufficiency and selective root-cause prediction using
 title plus cleaned description only. The archived text is not verified to be a
 filing-time snapshot, so the result is described as title-and-description-only.
-Comments, separately linked fixes, and fixing commits are excluded; some
+Comments, separately linked fixes, and fixing commits are excluded, some
 cleaned descriptions nonetheless contain solution-related prose.
 
 The frozen gold file contains 369 reports from 61 projects. Human sufficiency
 annotations cover 201 reports from 47 projects: 157 sufficient and 44
 insufficient. The annotation sample was stratified by root-cause category and
-is not naturally representative. Human labels remain the reference; GPT-6 and
+is not naturally representative. Human labels remain the reference, GPT-6 and
 Claude Haiku 5.5 annotations are supplementary model comparisons, not training
 ground truth.
 
@@ -40,11 +40,11 @@ the reports. Cluster-bootstrap intervals and class breakdowns are saved in
 the [cross-check outputs](../../results/rq2/runs/repair_human_crosscheck_v1/).
 
 The separate `repair_triage` helper can return a deterministic clarification
-when an external policy abstains; it does not select or calibrate a threshold,
+when an external policy abstains, it does not select or calibrate a threshold,
 and has not been evaluated as an interactive benefit.
 
 On the 50-report sufficiency overlap, Human A and Human B agreed on 48/50
-binary judgments (96%); Cohen's κ was 0.864499. This is inter-annotator
+binary judgments (96%), Cohen's κ was 0.864499. This is inter-annotator
 agreement on sufficiency labels, not performance of the automated sufficiency
 classifier. The saved
 [agreement summary](../../results/rq2_annotation_comparison/agreement_summary.csv)
@@ -53,7 +53,7 @@ also keeps the supplementary LLM comparisons separate from the human labels.
 The root-cause and sufficiency models use project-grouped five-fold
 `StratifiedGroupKFold`, seed 42, frozen `all-MiniLM-L6-v2` embeddings, and
 logistic regression with balanced class weights. Root-cause training uses all
-labeled reports in training projects; sufficiency training uses annotated
+labeled reports in training projects, sufficiency training uses annotated
 reports in training projects. The saved OOF outputs are the evaluation basis.
 Grouping by project prevents reports from the same codebase appearing in both
 training and held-out folds, reducing optimistic estimates from project-
@@ -68,7 +68,7 @@ sufficient class at p>=0.5 and ROC-AUC 0.794. For the insufficient class,
 precision was 0.500, recall 0.477, F1 0.488, and average precision 0.558
 against prevalence 0.219. The always-sufficient F1 baseline was 0.877.
 Human-human agreement was high in the 50-report overlap, while the
-cross-validated classifier's insufficient-class recall remained below 0.5;
+cross-validated classifier's insufficient-class recall remained below 0.5,
 the two statistics describe different stages of the measurement pipeline.
 
 Human-judged sufficiency was associated with observed root-cause errors:
@@ -93,7 +93,7 @@ error ranking are distinct objectives.
 
 Selective classification ranks reports by a score, retains the
 highest-ranked fraction at each coverage level, and measures error risk among
-retained predictions. AURC integrates risk across coverage; lower AURC means
+retained predictions. AURC integrates risk across coverage, lower AURC means
 a ranking maintains lower error over the coverage range. The analysis used
 the same annotated OOF reports and root-cause predictions:
 
@@ -113,12 +113,12 @@ The [three-case evaluation-only sensitivity](CONTAMINATION_RISKS.md#exclusion-se
 reduces the annotated cohort to 198 reports / 47 projects. Confidence-minus-
 combined AURC is -0.007322 (95% project CI [-0.025290, +0.012138]), and the
 insufficient-minus-sufficient error-rate difference is +0.162338
-([-0.016689, +0.394376]). The original 201-report results remain primary;
+([-0.016689, +0.394376]). The original 201-report results remain primary,
 removing evaluation rows does not remove potential training exposure.
 
 ## Evidence-span and truncation audit
 
-The instantiated encoder reports `max_seq_length=256`; the tokenizer reports
+The instantiated encoder reports `max_seq_length=256`, the tokenizer reports
 `model_max_length=256`. The audit used the same title plus description string
 construction as inference and tokenized without re-encoding model outputs.
 
@@ -133,7 +133,7 @@ reports, 30 were truncated. Corrected annotated span statuses were:
 All 157 sufficient reports had nonempty supporting spans. Three sufficient
 reports had supporting spans partially or wholly beyond the encoder window.
 Three additional sufficient spans were marked uncertain because exact location
-was ambiguous; the audit does not infer token coverage for these cases. Empty
+was ambiguous. The audit does not infer token coverage for these cases. Empty
 spans are a separate status and are never counted as inside.
 
 Because nearly all classifiable sufficient spans were inside the encoder
@@ -177,7 +177,7 @@ The annotation sample is stratified, the sufficiency construct is subjective,
 and the category cross-check does not prove that an evidence span establishes
 a diagnosis. The bootstrap is conditional on fixed OOF predictions and does
 not include retraining or annotation uncertainty. Project-level resampling
-preserves within-project dependence and keeps paired policy outcomes together;
+preserves within-project dependence and keeps paired policy outcomes together,
 it does not account for uncertainty in which projects entered the original
 cohort. Human-insufficient reports had a higher observed error rate, but its
 interval includes zero. Predicted sufficiency ranked correctness worse than
@@ -190,16 +190,16 @@ deployment-ready.
 
 A separate post-hoc review of 50 frozen Qwen3 report-only zero-shot errors
 complements this sufficiency analysis but measures a different construct.
-Reviewers categorized observable report–prediction mismatches; they did not
+Reviewers categorized observable report–prediction mismatches. They did not
 relabel sufficiency, adjudicate gold, or infer model reasoning. Insufficient
 evidence and root-cause ambiguity were frequent categories, but their
 association with classification errors is descriptive for the sampled errors.
-The reviewers agreed on 33/50 primary error categories (66%; unweighted
+The reviewers agreed on 33/50 primary error categories (66%, unweighted
 nominal Cohen's κ=0.547632), with both assigning insufficient evidence or
 category ambiguity to the same 21 reports. These categories provide a
 qualitative bridge between RQ2's diagnostic-sufficiency construct and RQ3's
 classification errors, but they are not the same label or sample. Reviewer
-distributions remain separate; the 17-case proposed adjudication is pending
+distributions remain separate, the 17-case proposed adjudication is pending
 team confirmation or revision and is not included in any consolidated
 distribution.
 See the [RQ3 error analysis](RQ3_RESULTS.md#independent-human-error-coding)

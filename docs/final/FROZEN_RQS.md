@@ -1,7 +1,7 @@
 # Frozen research questions
 
 These are the approved RQ statements currently used in this repository. Scope
-is frozen for the submission cycle; new analyses must be additive and cannot
+is frozen for the submission cycle, new analyses must be additive and cannot
 redefine these questions.
 
 ## RQ1 — Field Importance

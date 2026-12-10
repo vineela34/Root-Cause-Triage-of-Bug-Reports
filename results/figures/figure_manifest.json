@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "generator": "scripts/generate_publication_figures.py",
+  "matplotlib_version": "3.11.2",
+  "export_formats": [
+    "png"
+  ],
+  "png_dpi": 300,
+  "palette": {
+    "blue": "#3B6C8E",
+    "orange": "#B96C3B",
+    "green": "#4E8067",
+    "vermillion": "#A84F45",
+    "purple": "#776487",
+    "sky": "#6A9BAF",
+    "yellow": "#B49343",
+    "gray": "#747474",
+    "light_gray": "#C6C6C2",
+    "black": "#292929"
+  },
+  "generator_sha256": "380118a7c929a5bafd9daf11dd5aa4a5c7838a9d864475b1ce07cabf29f3d64b",
+  "source_sha256": {
+    "results/review_samples/repair_v1/human_evaluation_analysis_v1/interreviewer_agreement_matrix.csv": "32193e2ad1148c5a49d5590059ca9e59ede2a0b127993c9e68db1e7a260f0951",
+    "results/review_samples/repair_v1/human_evaluation_analysis_v1/reviewer_category_distributions.csv": "b6f6e7de2a157538401edcce2f91a8eb12e91efd4bdcb54c9cfab6e72accaea9",
+    "results/rq1/runs/rq1_minilm_hard_canonical_v1/predictions.csv": "fca6fc5a3e6abf06a892d13bfcb7d56c9c2a370049b16125a9675730ee45d404",
+    "results/rq1/runs/rq1_svm_hard_canonical_v1/predictions.csv": "7eb46536428f8fc9d9ede6b183f1032457199d5df65f0f2c937efa1e4e750ac2",
+    "results/rq1_final.csv": "2fe8d610c2863f7a55e34c44a8adc757e27b1b50864cb416b7a4e6e41867f575",
+    "results/rq2_correctness_by_human_sufficiency.csv": "70c48e94ef1f9071d9a85320d7c22c7d41ed2d2759db61f3273826ab83477399",
+    "results/rq2_diagnostic_subset.csv": "d1aea03d7963fe7b4fd554383fbd1f0be8d46047f4a2c8ecace6f8c9ccf2cab6",
+    "results/rq2_diagnostic_summary.csv": "0c2fd66a2960c640cd825b39737934bf4ea0705f0d3ec89ea25fd36809f9cfda",
+    "results/rq3/runs/lexical_diagnostics_postfreeze_v1/metrics.json": "d79bbd53e969da62c2b50734d182b5a41b4a7bf08cbd09ec6e9032a10f216357",
+    "results/rq3/runs/lexical_diagnostics_postfreeze_v1/paired_project_bootstrap.csv": "3e458d04281285f7829e193bc8e0637237685ffac85c40782298c536fd1a3d2b",
+    "results/rq3/runs/qwen3_8b_fewshot_colab_v1/report_fewshot.csv": "41dc453a6e35e3534b1fcb925afb6ba2b28785bed94833610585eb85119f7fec",
+    "results/rq3/runs/qwen3_8b_fewshot_colab_v1/report_zero_matched.csv": "8d3402a92c1cf628aa268fc4f65ce1d036f4603eed7b8280e61d5546fe3a56e2",
+    "results/rq3/runs/qwen3_8b_zeroshot_colab_v1/full_normal.csv": "93edf6510eae732f63544b2ac0785dc4cef461cb02ab00fdb585aa121f2fd11e",
+    "results/rq3/runs/rq3_hybrid_fixed_structural_v2_normal/predictions.csv": "2ec6c61caecfff8a786c6c2d6cbc953d7fb9bc2de380902c01cdce452e302c14",
+    "results/rq3/runs/rq3_minilm_report_delete_v1/predictions.csv": "e8b4b9c766335f8ce966ef1c661f5bbc08b7b9cbfd3f91fc53d9d1eb120be6ce",
+    "results/rq3/runs/rq3_svm_report_delete_v1/predictions.csv": "6b2db96e923d84182bab95cfa14c4985a0c833aa7c9a6984d6c768ee89af1e5a",
+    "results/rq3/runs/setfit_delete_full_001/rq3_setfit_normal.csv": "2056665775e8d6f2c41df1f94ff634c8f17fa12416bcf077eddc533c4bbf9d3e",
+    "results/rq3/tables/computational_cost_v1.csv": "eeee0472827d6a81c0d907d26b08cd6ae9e3722f688454663a970b9aaf51d46d",
+    "results/rq3/tables/matched_keyword_deletion_comparisons_v1.csv": "6f299d79dd4fd643c87341c886f76fca272fcf566f0f177009f30f5d9670e98e",
+    "results/rq3/tables/normal_model_performance_v1.csv": "821cb3c07752ebbe709b992f5d2a5cabdb0a6130a9d3cf7f52c8a557d88f6332",
+    "results/rq4/final/bootstrap_ci.csv": "fea1681779b0e5e0d4ca0e72baee12dbdaee1c747a158f4ad09afacb089b69ff",
+    "results/rq4/final/table_primary.csv": "66d2cd764d2cd2382cf942d76574cb6dae37ea27cdde8fdc76b56e6997e8fe79",
+    "results/rq4/final/table_supplementary.csv": "c88a76a719ffbd0886489b50728fd549449762522c58b0b89c56c57f2e86847f",
+    "results/rq4b/egda_audit_v1/audit_summary.json": "711fe473007e42ac9f5e2d35c6230d7cc0a1c1d3781bbb0857c6b480fee0c8a2",
+    "results/rq4b/egda_v1/manifest.json": "87888ea2c8b84c71ca77ca4fa76d9946bf22bf9a766a8991b2934f1247a65b67",
+    "results/rq4b/egda_v1/public_predictions.csv": "9eae1ab613c5dd19fc233586486df1292909ba563fa2f0c1e3ab0837e93d5d4b",
+    "results/rq4b/egda_v1/summary.json": "61c29c7cdbcf05d82c65f5b7a41b84c0eb7bc9002ed1d6b0d64062b40382b950",
+    "results/sensitivity/contamination_exclusion_v3/rq2_paired_aurc.csv": "c5a51cb3c2d2d86eacd6ff78b58a869979ee15ee5ba4453af6afe7311c1f34b8",
+    "results/sensitivity/rq1_minilm_hard_canonical_v1_exclusion_v1/paired_macro_f1.csv": "5d4efbb730d810bf6ce8b0c49238d2846a7f5961ae116e18379ef7cd745d96c3",
+    "results/sensitivity/rq1_svm_hard_canonical_v1_exclusion_v1/paired_macro_f1.csv": "cd9fb96591c8a59b9c794f52ea863bed83eaca733e56b0a710b428f78358796a",
+    "src/egda.py": "6ececde41886ad84e0d497d4cdde5532bb10d93064cd939bf3e7109ed3fb8084"
+  },
+  "figures": [
+    {
+      "id": "RQ1-F01",
+      "title": "Grouped field ablation",
+      "recommendation": "Main manuscript",
+      "metric_definition": "Hard leave-one-out removes one field from the full input; leave-one-in uses only that field. Macro-F1 is computed from the canonical saved predictions.",
+      "interpretation": "Field interventions are conditional input comparisons, not unique-information decompositions.",
+      "caption": "Grouped five-fold project-held-out macro-F1 for hard leave-one-out and leave-one-in conditions on the 369-report, 61-project cohort. Panels compare SVM and MiniLM plus logistic regression; the leave-one-in conditions are hatched.",
+      "source_artifacts": [
+        "results/rq1/runs/rq1_svm_hard_canonical_v1/predictions.csv",
+        "results/rq1/runs/rq1_minilm_hard_canonical_v1/predictions.csv",
+        "results/rq1_final.csv"
+      ],
+      "status": "generated",
+      "missing_sources": [],
+      "files": [
+        {
+          "path": "results/figures/rq1/rq1_01_field_ablation.png",
+          "sha256": "1a4c62e0b9b501e900387c4b78074d69a016d20f44fb0bfe1c68ffa4793d9cc6",
+          "bytes": 154067,
+          "dpi": 300
+        }
+      ]
+    },
+    {
+      "id": "RQ1-F02",
+      "title": "Paired field-intervention effects",
+      "recommendation": "Main manuscript",
+      "metric_definition": "Macro-F1 difference for each field intervention versus full input; intervals are the saved project-cluster 95% CIs.",
+      "interpretation": "CIs crossing zero do not establish a nonzero paired effect.",
+      "caption": "Paired macro-F1 differences versus full input for hard leave-one-out and leave-one-in field conditions. Project-cluster 95% intervals use the saved 5,000-resample analyses (369 reports, 61 projects).",
+      "source_artifacts": [
+        "results/sensitivity/rq1_svm_hard_canonical_v1_exclusion_v1/paired_macro_f1.csv",
+        "results/sensitivity/rq1_minilm_hard_canonical_v1_exclusion_v1/paired_macro_f1.csv"
+      ],
+      "status": "generated",
+      "missing_sources": [],
+      "files": [
+        {
+          "path": "results/figures/rq1/rq1_02_field_effects_ci.png",
+          "sha256": "878c620a87129a4482d6288b9f75c1e28edb31b0853df15f7013e0d7f8331b69",
+          "bytes": 133186,
+          "dpi": 300
+        }
+      ]
+    },
+    {
+      "id": "RQ1-F03",
+      "title": "Fixed-point keyword deletion",
+      "recommendation": "Main manuscript",
+      "metric_definition": "Normal and fixed-point deletion macro-F1; right panel shows saved paired deletion-minus-normal differences and project-cluster intervals.",
+      "interpretation": "The six model/view configurations differ in representation and protocol; this is a matched within-configuration sensitivity comparison.",
+      "caption": "Normal versus fixed-point keyword deletion across six matched RQ3 configurations, with paired deletion-minus-normal macro-F1 differences and saved 95% project-cluster confidence intervals (n = 369; 61 projects).",
+      "source_artifacts": [
+        "results/rq3/tables/matched_keyword_deletion_comparisons_v1.csv"
+      ],
+      "status": "generated",
+      "missing_sources": [],
+      "files": [
+        {
+          "path": "results/figures/rq1/rq1_03_keyword_deletion.png",
+          "sha256": "3e6e3e4003174ff28168d6fd83049b50f2ce1c8e9cdb53d077cb47a5b1cd68b9",
+          "bytes": 188441,
+          "dpi": 300
+        }
+      ]
+    },
+    {
+      "id": "RQ1-F04",
+      "title": "Lexical and placeholder baselines",
+      "recommendation": "Supplementary",
+      "metric_definition": "Macro-F1 for keyword-only, placeholder-only, and training-fold-majority baselines; paired difference intervals are from the saved project bootstrap.",
+      "interpretation": "The keyword-selected cohort permits predictive lexical signal; keyword-only scores are not evidence of pure spuriousness.",
+      "caption": "Keyword-only, placeholder-only, and training-fold-majority macro-F1 on 369 reports, alongside saved paired project-cluster intervals for differences between baselines.",
+      "source_artifacts": [
+        "results/rq3/runs/lexical_diagnostics_postfreeze_v1/metrics.json",
+        "results/rq3/runs/lexical_diagnostics_postfreeze_v1/paired_project_bootstrap.csv"
+      ],
+      "status": "generated",
+      "missing_sources": [],
+      "files": [
+        {
+          "path": "results/figures/rq1/rq1_04_lexical_baselines.png",
+          "sha256": "0641ceb0a6317f8860ff8373b8e367e3434eb69bb8aa0d1ab8dc771f2dc47d0b",
+          "bytes": 109622,
+          "dpi": 300
+        }
+      ]
+    },
+    {
+      "id": "RQ2-F01",
+      "title": "Selective risk and coverage",
+      "recommendation": "Main manuscript",
+      "metric_definition": "Risk is the cumulative error rate after stable descending-score ranking of the annotated OOF subset. AURC is the unweighted mean risk over all nonzero coverages.",
+      "interpretation": "No pointwise uncertainty bands are shown because none are saved; the available paired AURC interval is annotated.",
+      "caption": "Risk-coverage curves for confidence, predicted sufficiency, and their product on the 201 annotated OOF reports (47 projects). The confidence-minus-combined AURC difference and its saved project-cluster interval are shown; no thresholds were tuned.",
+      "source_artifacts": [
+        "results/rq2_diagnostic_subset.csv",
+        "results/sensitivity/contamination_exclusion_v3/rq2_paired_aurc.csv"
+      ],
+      "status": "generated",
+      "missing_sources": [],
+      "files": [
+        {
+          "path": "results/figures/rq2/rq2_01_risk_coverage.png",
+          "sha256": "ab1bd3d8b492ff926b008d9ce1ff6d53191f90d536e53515fc5d4e378dfa4f76",
+          "bytes": 130746,
+          "dpi": 300
+        }
+      ]
+    },
+    {
+      "id": "RQ2-F02",
+      "title": "Diagnostic sufficiency discrimination",
+      "recommendation": "Main manuscript",
+      "metric_definition": "ROC and precision-recall curves use saved held-out probabilities; positive class is human-assessed insufficient.",
+      "interpretation": "Curves describe the annotated 201-report OOF cohort; no confidence bands are available in the saved outputs.",
+      "caption": "ROC and precision-recall curves for identifying human-assessed insufficient reports from out-of-fold predicted-sufficiency scores (201 reports, 47 projects). The precision-recall baseline is the insufficient-class prevalence.",
+      "source_artifacts": [
+        "results/rq2_diagnostic_subset.csv",
+        "results/rq2_diagnostic_summary.csv"
+      ],
+      "status": "generated",
+      "missing_sources": [],
+      "files": [
+        {
+          "path": "results/figures/rq2/rq2_02_sufficiency_roc_pr.png",
+          "sha256": "6d5337fe9ba2304e0be9d27e3fc47e958765e6e7a405db5cdb6ce06f4f3f597e",
+          "bytes": 126328,
+          "dpi": 300
+        }
+      ]
+    },
+    {
+      "id": "RQ2-F03",
+      "title": "Sufficiency confusion matrix",
+      "recommendation": "Main manuscript",
+      "metric_definition": "Counts at the pre-existing p(sufficient) >= 0.5 operating point; rows are human labels and columns are predicted labels.",
+      "interpretation": "The threshold is the saved evaluation threshold, not selected from the held-out results.",
+      "caption": "Confusion matrix for the cross-validated diagnostic-sufficiency classifier at p(sufficient) >= 0.5 on 201 annotated reports (47 projects).",
+      "source_artifacts": [
+        "results/rq2_diagnostic_subset.csv"
+      ],
+      "status": "generated",
+      "missing_sources": [],
+      "files": [
+        {
+          "path": "results/figures/rq2/rq2_03_sufficiency_confusion.png",
+          "sha256": "a070aa082084387596f0aaa9ae7d136d11978a67bc4f2485a7dd8303357ef804",
+          "bytes": 74592,
+          "dpi": 300
+        }
+      ]
+    },
+    {
+      "id": "RQ2-F04",
+      "title": "Root-cause errors by human sufficiency",
+      "recommendation": "Main manuscript",
+      "metric_definition": "Bars show the observed root-cause error rate in each human-sufficiency group; the interval applies to the insufficient-minus-sufficient difference.",
+      "interpretation": "The observed association is not causal; no separate group-specific intervals are supplied.",
+      "caption": "Root-cause error rates by human-assessed sufficiency (44 insufficient; 157 sufficient), with the saved paired project-cluster 95% interval for the rate difference.",
+      "source_artifacts": [
+        "results/rq2_correctness_by_human_sufficiency.csv",
+        "results/rq2_diagnostic_summary.csv"
+      ],
+      "status": "generated",
+      "missing_sources": [],
+      "files": [
+        {
+          "path": "results/figures/rq2/rq2_04_error_by_human_sufficiency.png",
+          "sha256": "62cd5fc59795552871c66c51739808ea9950f17fbe3416e2f8525d3f324bd019",
+          "bytes": 65261,
+          "dpi": 300
+        }
+      ]
+    },
+    {
+      "id": "RQ3-F01",
+      "title": "Normal-condition macro-F1 comparison",
+      "recommendation": "Main manuscript",
+      "metric_definition": "Macro-F1 is recomputed from each saved prediction file and checked against the consolidated performance table; view and protocol are stated per row.",
+      "interpretation": "Descriptive comparison only; input views and evaluation protocols differ.",
+      "caption": "Normal-condition macro-F1 for supervised and prompted model configurations on 369 reports. Input view and evaluation protocol are identified for each row; differing views and protocols preclude a controlled leaderboard interpretation.",
+      "source_artifacts": [
+        "results/rq3/tables/normal_model_performance_v1.csv",
+        "results/rq3/runs/rq3_svm_report_delete_v1/predictions.csv",
+        "results/rq3/runs/rq3_minilm_report_delete_v1/predictions.csv",
+        "results/rq3/runs/rq3_hybrid_fixed_structural_v2_normal/predictions.csv",
+        "results/rq3/runs/setfit_delete_full_001/rq3_setfit_normal.csv",
+        "results/rq3/runs/qwen3_8b_zeroshot_colab_v1/full_normal.csv",
+        "results/rq3/runs/qwen3_8b_fewshot_colab_v1/report_zero_matched.csv",
+        "results/rq3/runs/qwen3_8b_fewshot_colab_v1/report_fewshot.csv"
+      ],
+      "status": "generated",
+      "missing_sources": [],
+      "files": [
+        {
+          "path": "results/figures/rq3/rq3_01_model_macro_f1.png",
+          "sha256": "8b6abed62e872863f57f0bc832a083be918872c9cf17f4467eaf137b428cf56c",
+          "bytes": 120448,
+          "dpi": 300
+        }
+      ]
+    },
+    {
+      "id": "RQ3-F02",
+      "title": "Per-class F1 comparison",
+      "recommendation": "Supplementary",
+      "metric_definition": "Per-class F1 is computed from saved predictions using the three frozen root-cause labels; invalid generations remain errors for the named classes.",
+      "interpretation": "No uncertainty intervals are available for this descriptive cross-model display.",
+      "caption": "Classwise F1 for the normal-condition RQ3 configurations, computed from their saved 369-report predictions. Report/full input views and training/inference regimes differ.",
+      "source_artifacts": [
+        "results/rq3/tables/normal_model_performance_v1.csv",
+        "results/rq3/runs/rq3_svm_report_delete_v1/predictions.csv",
+        "results/rq3/runs/rq3_minilm_report_delete_v1/predictions.csv",
+        "results/rq3/runs/rq3_hybrid_fixed_structural_v2_normal/predictions.csv",
+        "results/rq3/runs/setfit_delete_full_001/rq3_setfit_normal.csv",
+        "results/rq3/runs/qwen3_8b_zeroshot_colab_v1/full_normal.csv",
+        "results/rq3/runs/qwen3_8b_fewshot_colab_v1/report_zero_matched.csv",
+        "results/rq3/runs/qwen3_8b_fewshot_colab_v1/report_fewshot.csv"
+      ],
+      "status": "generated",
+      "missing_sources": [],
+      "files": [
+        {
+          "path": "results/figures/rq3/rq3_02_per_class_f1.png",
+          "sha256": "a255cbfe5e9f139483172827af46f1b43fdc2d2bce0900e207656d38f461fcc5",
+          "bytes": 162085,
+          "dpi": 300
+        }
+      ]
+    },
+    {
+      "id": "RQ3-F03",
+      "title": "Matched Qwen3 zero-shot and three-shot",
+      "recommendation": "Main manuscript",
+      "metric_definition": "Classification metrics and recorded input/generated tokens and inference seconds are summed over 369 reports; hardware is from the cost table.",
+      "interpretation": "This is the matched report-view comparison; latency is recorded inference time, not end-to-end wall time or monetary cost.",
+      "caption": "Matched report-view Qwen3 zero-shot and three-shot performance, token counts, and recorded inference latency on 369 reports; measurements were recorded on a Tesla T4.",
+      "source_artifacts": [
+        "results/rq3/tables/computational_cost_v1.csv",
+        "results/rq3/tables/normal_model_performance_v1.csv"
+      ],
+      "status": "generated",
+      "missing_sources": [],
+      "files": [
+        {
+          "path": "results/figures/rq3/rq3_03_qwen_zero_vs_three_shot_cost.png",
+          "sha256": "f1ca807c930ea5ecbaf72e70347cb7dcebe37100f952ec9cbd3560b634d2a272",
+          "bytes": 141589,
+          "dpi": 300
+        }
+      ]
+    },
+    {
+      "id": "RQ3-F04",
+      "title": "Human error-category distributions",
+      "recommendation": "Supplementary",
+      "metric_definition": "Reviewer proportions are computed over the same 50 sampled errors per reviewer; categories are kept separate.",
+      "interpretation": "Post-hoc descriptions of the sampled Qwen3 errors, not model reasoning.",
+      "caption": "Reviewer A and Reviewer B distributions over six observable error categories in the same 50-report Qwen3 error sample. Counts are shown as percentages; reviewer judgments are not pooled.",
+      "source_artifacts": [
+        "results/review_samples/repair_v1/human_evaluation_analysis_v1/reviewer_category_distributions.csv"
+      ],
+      "status": "generated",
+      "missing_sources": [],
+      "files": [
+        {
+          "path": "results/figures/rq3/rq3_04_error_category_reviewers.png",
+          "sha256": "ee441f34f8c1b700275c6a94fd7aa6a2faf2f44f7d9f0b982f0dfe14e8e6501b",
+          "bytes": 90266,
+          "dpi": 300
+        }
+      ]
+    },
+    {
+      "id": "RQ3-F05",
+      "title": "Human reviewer agreement",
+      "recommendation": "Supplementary",
+      "metric_definition": "Saved six-by-six primary-category cross-tabulation; rows are Reviewer A and columns Reviewer B.",
+      "interpretation": "Agreement describes the sampled error coding only and is not root-cause model accuracy.",
+      "caption": "Confusion matrix of primary error-category assignments for the 50 reviewed Qwen3 errors (Reviewer A rows; Reviewer B columns).",
+      "source_artifacts": [
+        "results/review_samples/repair_v1/human_evaluation_analysis_v1/interreviewer_agreement_matrix.csv"
+      ],
+      "status": "generated",
+      "missing_sources": [],
+      "files": [
+        {
+          "path": "results/figures/rq3/rq3_05_reviewer_agreement.png",
+          "sha256": "d6278e35cf5d6441e9fca72a465ecd91201c6d6ab32c55b6569e02ce0c5d5fce",
+          "bytes": 166698,
+          "dpi": 300
+        }
+      ]
+    },
+    {
+      "id": "RQ4A-F01",
+      "title": "Information-restoration conditions",
+      "recommendation": "Main manuscript",
+      "metric_definition": "Macro-F1 for B0, B1 mean, B2, B3, B4, and REF; the B1 interval is its observed ten-seed range, not a confidence interval.",
+      "interpretation": "REF is retrospective context, not a prospective policy or guaranteed ceiling.",
+      "caption": "Macro-F1 for B0, B1, B2, B3, B4, and full-information REF on 295 reports across 58 projects. The B1 whisker denotes the observed range across ten predeclared random seeds.",
+      "source_artifacts": [
+        "results/rq4/final/table_primary.csv",
+        "results/rq4/final/table_supplementary.csv"
+      ],
+      "status": "generated",
+      "missing_sources": [],
+      "files": [
+        {
+          "path": "results/figures/rq4a/rq4a_01_restoration_conditions.png",
+          "sha256": "4c86017e5214c4f18ab363b8ed9c6100ed23bb525bc1b5aa8361f03f8879277a",
+          "bytes": 87791,
+          "dpi": 300
+        }
+      ]
+    },
+    {
+      "id": "RQ4A-F02",
+      "title": "B1 random-seed variability",
+      "recommendation": "Supplementary",
+      "metric_definition": "Ten saved seed-level macro-F1 results; dashed line is their arithmetic mean.",
+      "interpretation": "Seeds are shown individually; no best-seed selection or confidence interval is implied.",
+      "caption": "Macro-F1 for each of the ten predeclared B1 random-reveal seeds (295 reports and 58 projects per seed), with the mean across seeds.",
+      "source_artifacts": [
+        "results/rq4/final/table_primary.csv",
+        "results/rq4/final/table_supplementary.csv"
+      ],
+      "status": "generated",
+      "missing_sources": [],
+      "files": [
+        {
+          "path": "results/figures/rq4a/rq4a_02_b1_seed_variability.png",
+          "sha256": "964350b3102476d77033d4711651af2dc6763714d58f49cae498e6cc06e7d01c",
+          "bytes": 68456,
+          "dpi": 300
+        }
+      ]
+    },
+    {
+      "id": "RQ4A-F03",
+      "title": "Paired restoration effect",
+      "recommendation": "Main manuscript",
+      "metric_definition": "B3 minus B0 macro-F1 and accuracy differences with saved paired project-cluster 95% intervals.",
+      "interpretation": "The intervals span zero; these data do not establish an average benefit.",
+      "caption": "Paired B3 same-type restoration minus B0 no-reveal differences in macro-F1 and accuracy, with saved 5,000-resample project-cluster 95% intervals.",
+      "source_artifacts": [
+        "results/rq4/final/table_primary.csv",
+        "results/rq4/final/bootstrap_ci.csv"
+      ],
+      "status": "generated",
+      "missing_sources": [],
+      "files": [
+        {
+          "path": "results/figures/rq4a/rq4a_03_paired_effect.png",
+          "sha256": "4dda1a1d30988e98f1595d51d8d7cd001b17af596b9e2df62e87cce139db9c34",
+          "bytes": 32761,
+          "dpi": 300
+        }
+      ]
+    },
+    {
+      "id": "RQ4B-F01",
+      "title": "EGDA architecture and workflow",
+      "recommendation": "Main manuscript",
+      "metric_definition": "Workflow diagram of the evaluated deterministic TF-IDF/LinearSVC classifier, training-project sufficiency model, source-linked attribution, fixed-pair counterfactual, and fixed decision gate.",
+      "interpretation": "This figure depicts the deterministic evaluated system, not the optional LLM-controlled notebook.",
+      "caption": "Evaluated deterministic EGDA workflow: classify the report, rank and source-check one evidence unit, re-score the original class pair after removal, and diagnose only when the fixed margin, sufficiency, and positive margin-drop conditions pass.",
+      "source_artifacts": [
+        "src/egda.py",
+        "results/rq4b/egda_v1/manifest.json"
+      ],
+      "status": "generated",
+      "missing_sources": [],
+      "files": [
+        {
+          "path": "results/figures/rq4b/rq4b_01_egda_workflow.png",
+          "sha256": "5f62e46564959b3aa0d598a6cac4db685929ad779c7d630181a5a724338d876a",
+          "bytes": 232076,
+          "dpi": 300
+        }
+      ]
+    },
+    {
+      "id": "RQ4B-F02",
+      "title": "Evidence compression and prediction retention",
+      "recommendation": "Main manuscript",
+      "metric_definition": "Saved selected-evidence proportion quartiles and observed prediction-retention rates in the registered proportion strata.",
+      "interpretation": "Retention means unchanged predicted label, not correctness; no stratum confidence intervals are available.",
+      "caption": "Selected evidence occupies a median 21.36% of report text (IQR shown); prediction retention is shown across saved evidence-proportion strata. Overall, 360/369 selected-evidence inputs retain the original prediction.",
+      "source_artifacts": [
+        "results/rq4b/egda_audit_v1/audit_summary.json"
+      ],
+      "status": "generated",
+      "missing_sources": [],
+      "files": [
+        {
+          "path": "results/figures/rq4b/rq4b_02_evidence_compression_retention.png",
+          "sha256": "bc9d5b3653031839ccd4f8f8ac11ddd546ce17ca577076904d645eace1b6051f",
+          "bytes": 116357,
+          "dpi": 300
+        }
+      ]
+    },
+    {
+      "id": "RQ4B-F03",
+      "title": "Counterfactual evidence contribution",
+      "recommendation": "Main manuscript",
+      "metric_definition": "Selected-minus-random reduction in the original predicted-versus-competing-class score difference for 152 matched reports; same class pair is retained after perturbation.",
+      "interpretation": "A positive result is model-relative contribution under this removal intervention, not proof of software causality.",
+      "caption": "Selected versus same-field length-matched random unit removal on 152 reports (44 projects). The paired selected-minus-random reduction in fixed-pair margin is +0.276753 (95% project-cluster CI [0.236511, 0.319804]).",
+      "source_artifacts": [
+        "results/rq4b/egda_v1/public_predictions.csv",
+        "results/rq4b/egda_v1/summary.json"
+      ],
+      "status": "generated",
+      "missing_sources": [],
+      "files": [
+        {
+          "path": "results/figures/rq4b/rq4b_03_counterfactual_margin_contribution.png",
+          "sha256": "0ee870953e65a2b451a7ee7fcaf4c630ff247773bf8b482c2dc97d1023aa049f",
+          "bytes": 82303,
+          "dpi": 300
+        }
+      ]
+    },
+    {
+      "id": "RQ4B-F04",
+      "title": "Human evidence alignment",
+      "recommendation": "Main manuscript",
+      "metric_definition": "Mean character-overlap F1 for selected, equal-budget random, and first-unit spans; paired project-cluster intervals are shown for selected-minus-control differences.",
+      "interpretation": "Human spans are contextual evidence references and do not independently verify software causality.",
+      "caption": "Character-overlap F1 between selected EGDA spans and 198 uniquely locatable human evidence references, compared with equal-budget random and first-unit spans. Paired project-cluster intervals are shown for the two selected-minus-control contrasts.",
+      "source_artifacts": [
+        "results/rq4b/egda_v1/summary.json"
+      ],
+      "status": "generated",
+      "missing_sources": [],
+      "files": [
+        {
+          "path": "results/figures/rq4b/rq4b_04_human_evidence_alignment.png",
+          "sha256": "e62d22e8de940cb19ae9dddde1769bb747407404e19b86d5788f9c9201331973",
+          "bytes": 87340,
+          "dpi": 300
+        }
+      ]
+    },
+    {
+      "id": "RQ4B-F05",
+      "title": "EGDA selective risk and coverage",
+      "recommendation": "Main manuscript",
+      "metric_definition": "Risk curves use the saved 201-report annotated cohort; margin-only ranks by original margin and URL tie-break, while EGDA places accepted diagnoses first. Saved paired CI concerns risk at the original 133/201 accepted sets.",
+      "interpretation": "No pointwise confidence bands are available; the paired interval does not establish improved or equivalent performance.",
+      "caption": "Selective risk-coverage curves for deterministic EGDA and descending-margin selection on the 201 annotated reports (47 projects). Markers show the registered 133/201 coverage comparison and its paired project-cluster interval.",
+      "source_artifacts": [
+        "results/rq4b/egda_v1/public_predictions.csv",
+        "results/rq4b/egda_audit_v1/audit_summary.json",
+        "results/rq4b/egda_v1/summary.json",
+        "results/rq2_diagnostic_subset.csv"
+      ],
+      "status": "generated",
+      "missing_sources": [],
+      "files": [
+        {
+          "path": "results/figures/rq4b/rq4b_05_selective_risk_coverage.png",
+          "sha256": "634e2caa6438286ee7122214d10c64e0980955ef0b6df2a99e7896a527e1b205",
+          "bytes": 127137,
+          "dpi": 300
+        }
+      ]
+    },
+    {
+      "id": "RQ4B-F06",
+      "title": "EGDA sufficiency confusion matrix",
+      "recommendation": "Supplementary",
+      "metric_definition": "Saved aggregate confusion matrix; rows are human labels and columns are predictions.",
+      "interpretation": "This is the EGDA training-project sufficiency model, not the separate RQ2 embedding-based classifier.",
+      "caption": "Confusion matrix for the deterministic EGDA sufficiency model on 201 annotated reports (47 projects). Rows are human-assessed labels; columns are predicted labels.",
+      "source_artifacts": [
+        "results/rq4b/egda_audit_v1/audit_summary.json"
+      ],
+      "status": "generated",
+      "missing_sources": [],
+      "files": [
+        {
+          "path": "results/figures/rq4b/rq4b_06_sufficiency_confusion.png",
+          "sha256": "9e7adb7b24cd9c948694ecee80d384f0925f24fe2d4a39ef43965dfbbedce615",
+          "bytes": 82684,
+          "dpi": 300
+        }
+      ]
+    }
+  ],
+  "missing_source_count": 0
+}

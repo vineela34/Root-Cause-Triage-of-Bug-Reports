@@ -11,7 +11,7 @@ remain unchanged.
 
 The three prediction CSVs, their metric JSON files, the run manifest, and
 summary table are byte-identical to their source ZIP members. The source
-notebook and independent audit are preserved privately; a public notebook
+notebook and independent audit are preserved privately, a public notebook
 derivative with execution outputs removed is available at
 [`notebooks/qwen3_8b_zeroshot_delete_v2_fixedpoint.ipynb`](../../../../../notebooks/qwen3_8b_zeroshot_delete_v2_fixedpoint.ipynb).
 Source and
@@ -22,12 +22,12 @@ private IP addresses.
 Repository-standard paired intervals use sorted project identifiers and
 5,000 integer project-index bootstrap draws with NumPy `default_rng(42)`.
 The independent audit used paired multinomial project resampling. The two
-interval implementations produce slightly different endpoints; both support
+interval implementations produce slightly different endpoints, both support
 the same direction and substantive conclusion. Registered intervals are
 reported in the research tables and both sets of endpoints are retained in
 `import_audit.json`.
 
-The audit verifies saved files and text/chat hashes; it does not reproduce
+The audit verifies saved files and text/chat hashes. It does not reproduce
 model generation. Deletion is a sensitivity intervention that can remove
 legitimate diagnostic evidence as well as selection-associated terms.
 Archived text is not verified to be a filing-time snapshot.

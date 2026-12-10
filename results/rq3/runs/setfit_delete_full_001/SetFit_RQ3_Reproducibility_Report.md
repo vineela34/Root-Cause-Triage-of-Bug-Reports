@@ -2,7 +2,7 @@
 
 ## Included artifacts
 
-- `runner/rq3_setfit_delete.py`: runner source file available in the conversation. **Caution:** the notebook invokes `src.rq3_setfit_delete`; the notebook does not embed the source file or record its hash at execution time. Therefore this copy cannot be proven byte-for-byte identical to the exact Colab runner used.  
+- `runner/rq3_setfit_delete.py`: runner source file available in the conversation. **Caution:** the notebook invokes `src.rq3_setfit_delete`. The notebook does not embed the source file or record its hash at execution time. Therefore this copy cannot be proven byte-for-byte identical to the exact Colab runner used.  
 - `results/setfit_delete_full_001.zip`: execution results, manifest, metrics, combined and per-fold predictions, trainer logs.  
 - `folds/canonical_rq3_folds.csv`: canonical five-fold assignment file.
 
@@ -46,10 +46,10 @@
 
 ## Final metrics
 
-- Normal: macro-F1=0.794423; weighted-F1=0.794343; accuracy=0.794038; MCC=0.691427  
-- Deletion: macro-F1=0.716168; weighted-F1=0.716081; accuracy=0.715447; MCC=0.575003  
-- Training time: normal=10645.1682s; deletion=10626.7206s  
-- Inference time: normal=9.4480s; deletion=9.3916s
+- Normal: macro-F1=0.794423, weighted-F1=0.794343, accuracy=0.794038, MCC=0.691427  
+- Deletion: macro-F1=0.716168, weighted-F1=0.716081, accuracy=0.715447, MCC=0.575003  
+- Training time: normal=10645.1682s, deletion=10626.7206s  
+- Inference time: normal=9.4480s, deletion=9.3916s
 
 ## Runtime logs and caveats
 

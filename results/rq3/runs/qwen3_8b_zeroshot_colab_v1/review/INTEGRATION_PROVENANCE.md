@@ -13,7 +13,7 @@ On integration, the reviewed join-ready CSV was joined by URL against the
 local frozen gold, canonical folds, and each original condition CSV:
 
 - All three datasets contain the same 369 unique URLs. Gold and fold SHA-256
-  match the manifest; project, gold label, and fold agree for every URL.
+  match the manifest, project, gold label, and fold agree for every URL.
 - Across each of the four conditions, prediction, status, truncation flag, input
   SHA-256, project, fold, and label agree for all 369 URLs. Full-view visible
   comment counts also agree. Invalid original predictions are mapped to

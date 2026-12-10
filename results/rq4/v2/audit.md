@@ -9,7 +9,7 @@
 | Same-report model | PASS | B0/B1/B2/B3/B4/B5 use one withheld-fitted model per outer test report in v1 construction, except selector-specific invalid v1 actions. |
 | Comments time boundary | UNKNOWN | `src/build_processed.py:35-54` applies fix/closed comment cutoffs, but filing-time timestamps are unavailable. Comments are excluded from the primary robust v2 cohort. |
 | Code/stack provenance | MIXED | `src/clean.py:25-63` extracts code and stack text from the archived description. `src/build_processed.py:86-100` renames extracted fields. These units can duplicate description content. |
-| Unit offsets | PARTIAL | Unit audit stores offsets for exact description extracts; code/stack offsets are source-linked to description where found. |
+| Unit offsets | PARTIAL | Unit audit stores offsets for exact description extracts, code/stack offsets are source-linked to description where found. |
 | Project boundaries | PASS | Reuse one 5-fold `StratifiedGroupKFold(seed=42)` mapping for the robust v2 cohort. |
 | V1 archive | PASS | v1 CSV files were not overwritten. New artifacts are under `results/rq4/v2/`. |
 

@@ -11,7 +11,7 @@
 | `report_normal` | 74.60% | 74.80% | 276/369 | 368/369 | 1 |
 | `report_masked` | 60.42% | 61.79% | 228/369 | 368/369 | 1 |
 
-The key with-minus-without-comments differences: normal **+1.06 pp** macro-F1; masked **-0.36 pp**. Neither project-cluster bootstrap 95% interval excludes zero. Do not claim an established comments benefit.
+The key with-minus-without-comments differences: normal **+1.06 pp** macro-F1, masked **-0.36 pp**. Neither project-cluster bootstrap 95% interval excludes zero. Do not claim an established comments benefit.
 
 ## Recommended files
 

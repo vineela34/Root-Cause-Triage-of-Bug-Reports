@@ -12,6 +12,10 @@
 /results/rq3/runs/rq3_svm_report_delete_*/** -text whitespace=cr-at-eol
 /results/rq3/runs/rq3_temporal_report_*/** -text whitespace=cr-at-eol
 /results/rq3/runs/lexical_diagnostics_postfreeze_v1/** -text whitespace=cr-at-eol
+/results/rq4b/egda_v1/** -text whitespace=cr-at-eol
+/results/rq4b/egda_audit_v1/** -text whitespace=cr-at-eol
+/results/rq4b/egda_refit_v1/** -text whitespace=cr-at-eol
+/results/rq4b/llm_pilot_v1/** -text whitespace=cr-at-eol
 /results/sensitivity/** -text whitespace=cr-at-eol
 /scripts/build_repair_inputs.py -text whitespace=cr-at-eol
 /scripts/contamination_sensitivity.py -text whitespace=cr-at-eol
@@ -20,6 +24,13 @@
 /scripts/repair_human_crosscheck.py -text whitespace=cr-at-eol
 /scripts/validate_setfit_handoff.py -text whitespace=cr-at-eol
 /scripts/lexical_diagnostics_postfreeze.py -text whitespace=cr-at-eol
+/scripts/evaluate_egda.py -text whitespace=cr-at-eol
+/scripts/freeze_egda_pilot.py -text whitespace=cr-at-eol
+/scripts/summarize_egda.py -text whitespace=cr-at-eol
+/scripts/audit_egda_saved.py -text whitespace=cr-at-eol
+/scripts/refit_egda_models.py -text whitespace=cr-at-eol
+/scripts/supplement_egda_audit.py -text whitespace=cr-at-eol
+/src/egda.py -text whitespace=cr-at-eol
 /src/hirsch_cleaned_adaptation.py -text whitespace=cr-at-eol
 /src/repair_masking.py -text whitespace=cr-at-eol
 /src/repair_triage.py -text whitespace=cr-at-eol

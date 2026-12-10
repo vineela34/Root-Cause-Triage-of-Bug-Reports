@@ -58,12 +58,12 @@ remain archived unchanged under `results/rq4/`.
 
 The v2 primary cohort excludes `comments_model` because filing-time provenance
 is not established. It contains 295 reports across 58 projects after
-description/code/stack eligibility recomputation; it is not a newly sampled or
+description/code/stack eligibility recomputation. It is not a newly sampled or
 independent dataset. The current four-row primary table reports B0, qualified
 B3, the ten-seed B1 summary, and retrospective REF. The same-type control had
 macro-F1 `0.607874`, versus `0.598062` withheld. The paired project-cluster
 bootstrap 95% interval for the macro-F1 difference was `[-0.036973, 0.049015]`,
-and the accuracy interval was `[-0.032111, 0.053628]`; neither establishes a
+and the accuracy interval was `[-0.032111, 0.053628]`. Neither establishes a
 reliable advantage.
 
 The 10-seed random reveal macro-F1 mean was approximately `0.609321`, spanning

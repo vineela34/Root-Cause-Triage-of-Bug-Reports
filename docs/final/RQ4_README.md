@@ -1,64 +1,55 @@
-# RQ4 — Final Evaluation
+# RQ4 — Information Restoration and Evidence-Guided Diagnosis
 
-The retrospective information-restoration study evaluates 295 reports across
-58 projects using five project-grouped folds. It compares withheld inputs,
-matched description-unit restoration, random single-unit reveals, and a
-full-information reference. The [final decision](FINAL_RQ4_DECISION.md)
-provides the complete analysis and methodological context.
+RQ4 comprises two complementary evaluations: **RQ4-A — Information
+Restoration** and **RQ4-B — Evidence-Guided Diagnostic Agent (EGDA)**.
+They address different parts of evidence-grounded root-cause diagnosis and
+should not be interpreted as interchangeable measures.
 
-Each fold uses one LinearSVC trained on project-disjoint reports with
-candidate units withheld; that same fitted model scores every test-side
-condition. The no-comments candidate units are description paragraphs and
-code/stack excerpts extracted from those descriptions. B3 selects a distinct
-same-type description unit closest in character length to the B2 shortest-unit
-control, with B0 fallback when no match is available. The ten B1 seeds
-measure variation across random single-unit choices. Because candidate
-availability and metadata come from complete archived reports, this is a
-retrospective controlled evaluation, not a prospective acquisition workflow.
+## RQ4-A — Information Restoration
 
-## Key Findings
+The retrospective study covers 295 reports across 58 projects using five
+project-grouped folds. The B3 same-type, nearest-available-length unit
+matched 252 reports and used the B0 no-reveal prediction for 43. B3 macro-F1
+was 0.6079 versus 0.5981 for B0. The difference was +0.0098
+(paired project-cluster 95% CI [-0.036973, +0.049015]). Ten random reveals
+averaged 0.6093 macro-F1 (range 0.5914–0.6308), full restoration scored
+0.6275 as a retrospective reference. The three-case evaluation-only
+sensitivity was +0.0101 (95% CI [-0.037004, +0.049735]).
 
-| Strategy | Macro-F1 | Role |
-|---|---:|---|
-| B0 — withhold candidate information | 0.598062 | Primary reference |
-| B3 — same-type, nearest-available-length unit | 0.607874 | 252 matched reports; B0 used for 43 |
-| B1 — random single-unit reveal | 0.609321 mean | Ten seeds; range 0.591361–0.630819 |
-| REF — full-information restoration | 0.627530 | Retrospective reference |
+The interval spans zero and does not establish an average benefit under this
+protocol. The complete design, condition table, results, provenance and
+manuscript-ready synthesis are in the [final RQ4 evaluation](FINAL_RQ4_DECISION.md).
 
-B3 minus B0 was +0.009812 macro-F1 (paired project-cluster 95% CI
-[-0.036973, +0.049015]). In the three-case evaluation-only sensitivity, the
-difference was +0.010099 (95% CI [-0.037004, +0.049735]). The full results
-report paired accuracy intervals, per-class results, and seed-level outcomes.
-The positive point estimate and interval spanning zero do not establish an
-average performance benefit under this restoration protocol. Project-cluster
-resampling preserves report dependence within projects and pairs the two
-conditions; its interval is conditional on the saved fold predictions.
+## RQ4-B — Evidence-Guided Diagnostic Agent (EGDA)
 
-## Methodological Considerations
+The evaluated deterministic EGDA combines root-cause classification,
+sufficiency assessment, source-linked evidence attribution, fixed-pair
+counterfactual verification and selective diagnosis. Across 369 reports,
+source offsets were verified for all selected spans, 360/369 evidence-only
+inputs retained the original prediction, and median selected evidence was
+21.36% of report text. In 152 matched reports, selected-minus-random
+fixed-pair margin reduction was +0.2768 (95% CI [0.236511, 0.319804]).
 
-The study does not evaluate source-linked evidence faithfulness or developer
-usefulness; REF is not a prospective ceiling. Archived descriptions are not
-verified filing-time snapshots. Code/stack excerpts can overlap descriptions.
-The
-[Netty patch-overlap reconstruction](FINAL_RQ4_DECISION.md#netty-patch-overlap-reconstruction-f-022)
-is source-reconstructed rather than an independent runtime text log.
-Evaluation-only sensitivity retains the original training folds.
+At 133/201 coverage, EGDA risk was 0.2707 versus 0.2632 for margin-only
+selection. The difference (+0.0075, 95% CI [-0.032807, 0.039631]) does
+not establish an improvement. Human-span overlap F1 was 0.234243 for
+selected evidence and 0.2441 for random spans. Recorded CPU inference
+totaled 8.8705 seconds, excluding fitting. The [RQ4-B results](RQ4B_RESULTS.md)
+provide the architecture, full metrics, control eligibility, limitations and
+saved-output provenance.
 
-## Reproducibility Notes
+## Scope and reproducibility
 
-From the repository root, [`scripts/rq4_finalize_report.py`](../../scripts/rq4_finalize_report.py)
-verifies registered input hashes and derives report tables from saved
-predictions without fitting models. The 28-entry immutable input inventory is
-[`docs/rq4/RQ4_ARTIFACT_REGISTER.md`](../rq4/RQ4_ARTIFACT_REGISTER.md).
+RQ4-A uses candidate metadata from complete archived reports, filing-time
+availability is not established, and derived code/stack units can overlap
+description text. RQ4-B's random-control result is conditional on 152/369
+eligible reports. Human evidence spans are contextual references, not
+independent verification of software causality. Archived reports are not
+verified filing-time snapshots. No performance from the optional
+LLM-controlled configuration is included.
 
-| Artifact | Contents |
-|---|---|
-| [table_primary.csv](../../results/rq4/final/table_primary.csv) | B0, B3 with documented fallbacks, B1 ten-seed summary, and REF |
-| [Supplementary](../../results/rq4/final/table_supplementary.csv), [subset](../../results/rq4/final/table_matchable_subset.csv), [classwise](../../results/rq4/final/table_classwise.csv) | Additional results |
-| [paired outcomes](../../results/rq4/final/paired_outcomes.csv), [intervals](../../results/rq4/final/bootstrap_ci.csv) | Paired comparisons |
-| [cohort and controls](../../results/rq4/final/cohort_and_controls.csv), [archive checks](../../results/rq4/final/table_invalid_debug.csv) | Cohort and identity checks |
-| [validation](../../results/rq4/final/validation.json), [provenance](../../results/rq4/final/provenance.json) | Hash and generation checks |
-
+RQ4-A inputs and hashes are listed in the
+[artifact register](../rq4/RQ4_ARTIFACT_REGISTER.md). The RQ4-B run, audit and
+refit records are linked from the [artifact index](../../results/ARTIFACT_INDEX.csv).
 The [source audit](RQ4_V2_SOURCE_AUDIT.md) and
-[legacy inventory](RQ4_LEGACY_INVENTORY.md) preserve implementation and
-historical variant details.
+[legacy inventory](RQ4_LEGACY_INVENTORY.md) retain historical RQ4-A details.
