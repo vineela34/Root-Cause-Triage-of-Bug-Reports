@@ -1,0 +1,69 @@
+{
+  "run_id": "lexical_diagnostics_postfreeze_v1",
+  "execution": "post-freeze CPU-only diagnostic; no historical artifacts overwritten",
+  "execution_script_sha256": "625a205b0b4e70fb63ebc26b53822f11e5bfa4dde4f5c99deb13764f919252f0",
+  "script_provenance_note": "After execution, the script's manifest source key was changed from an absolute path to a repository-relative path; diagnostic computations were unchanged.",
+  "executed_at_utc": "2026-12-09T19:21:31.302961+00:00",
+  "cohort": {
+    "reports": 369,
+    "projects": 61,
+    "labels": [
+      "concurrency",
+      "memory",
+      "semantic"
+    ],
+    "folds": 5
+  },
+  "keyword_only": {
+    "features": [
+      "concurrency regex present",
+      "memory regex present"
+    ],
+    "input": "lowercased title plus raw description",
+    "provenance": "features from historical shortcut baseline; canonical frozen folds"
+  },
+  "placeholder_only": {
+    "features": [
+      "binary <KW> presence",
+      "count of <KW>"
+    ],
+    "input": "title plus cleaned description plus comments_model; historical whole-text masker",
+    "provenance": "new diagnostic; historical standalone protocol not recovered"
+  },
+  "fitting": {
+    "logistic_regression": "sklearn LogisticRegression(max_iter=1000), other defaults",
+    "majority": "sklearn DummyClassifier(strategy=most_frequent)",
+    "preprocessing": "fixed regex features only; no learned preprocessing",
+    "training": "fit on four canonical folds; predict held-out fifth fold"
+  },
+  "bootstrap": {
+    "implementation": "scripts.contamination_sensitivity.paired_interval",
+    "sampling": "paired project clusters with replacement; percentile 95% CI",
+    "seed": 42,
+    "resamples": 5000
+  },
+  "versions": {
+    "python": "3.13.7",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.9.1"
+  },
+  "source_sha256": {
+    "data/processed/gold_v1.csv": "5ae3365e515e22ceb986859cb84c65a2b1d376872bd11a804033eeebf505da8e",
+    "results/rq3/configs/canonical_rq3_folds.csv": "8b73d39e6d9125366db2a59656207d82e42fb32dd95641a7cba7ece5c62ff95c",
+    "data/raw/keywordSearch/constants.py": "04f36a0650a84d9b9114ee04b76447c132e1cab6c3876c271ec8c75eadc0705e",
+    "src/masking.py": "31d80171d2e173298d0a1dce838c215e96daf95df35fc517e756ab627ce3699f",
+    "src/shortcut_baseline.py": "cf2acf01b2751d06ac3f4970928cea8acd629b2251614b91624f3f6497ed90e8",
+    "src/rq3_classical.py": "01e5bb9566d6a21eee8fb87bfca770a94712e8c3ef8825aa73eda7b3a714a8c1",
+    "src/rq3_setfit.py": "b4104c05057bf120d01e9a0773c5ba3fb5f7c6ea31b599c2f6048f286f784fc4",
+    "scripts/contamination_sensitivity.py": "02c1f2e81678e4f1867ba45a1ad56b59857d8deeacdb120f3917296d63823b14",
+    "scripts/lexical_diagnostics_postfreeze.py": "5974495ee14994f48d6e2d697223850e852c21a8914133f5b6407e15b5c1cc68"
+  },
+  "output_sha256": {
+    "oof_predictions.csv": "1187241ca22c61a873970db675bfb95c89d96fb13c128074d5ba0f88c6636a56",
+    "placeholder_prevalence.csv": "72b2b76a49d848c5b3286953cc6cab1e231412094d2fa2c6bc6f59c6f32be529",
+    "paired_project_bootstrap.csv": "3e458d04281285f7829e193bc8e0637237685ffac85c40782298c536fd1a3d2b",
+    "metrics.json": "d79bbd53e969da62c2b50734d182b5a41b4a7bf08cbd09ec6e9032a10f216357"
+  }
+}

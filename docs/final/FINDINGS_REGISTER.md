@@ -2,7 +2,7 @@
 
 **Project:** Root-Cause Triage of Bug Reports: Field Contribution and Selective Abstention
 
-**Version:** 2.2 | **Last updated:** 2026-12-09
+**Version:** 2.6 | **Last updated:** 2026-12-09
 
 **Repository path:** `docs/final/FINDINGS_REGISTER.md`
 
@@ -50,7 +50,10 @@ Gold contains 194 nonempty code fields and 135 nonempty stack fields, with corre
 
 ### F-003 — Selection-keyword predictive signal [Historical report; source configuration recovered]
 
-An earlier audit reported a keyword-only macro-F1 of 0.773. The recovered [`src/shortcut_baseline.py`](../../src/shortcut_baseline.py) constructs two binary indicators from the concurrency and memory keyword regexes over title plus raw description, then uses five-fold `StratifiedGroupKFold` (`shuffle=True`, `random_state=42`) and default `LogisticRegression(max_iter=1000)`. It reads `data/processed/gold_369.csv` and prints macro-F1 rounded to three decimals. A direct URL-keyed comparison confirmed that all 369 rows match `gold_v1.csv` on project, label, title, raw description, and cleaned description. The source and referenced lexicon are available, but no saved predictions or metric output were recovered; therefore 0.773 remains a historical reported diagnostic, not an independently verified headline result. The sample was selected in part through keyword search, so lexical information can correlate with class independently of broader diagnostic evidence. Keyword terms can also be genuine diagnostic evidence; the association is not evidence of pure spuriousness.
+An earlier audit reported a keyword-only macro-F1 of 0.773. The recovered [`src/shortcut_baseline.py`](../../src/shortcut_baseline.py) constructs two binary indicators from the concurrency and memory keyword regexes over title plus raw description, then uses five-fold `StratifiedGroupKFold` (`shuffle=True`, `random_state=42`) and default `LogisticRegression(max_iter=1000)`. It reads `data/processed/gold_369.csv` and prints macro-F1 rounded to three decimals. A direct URL-keyed comparison confirmed that all 369 rows match `gold_v1.csv` on project, label, title, raw description, and cleaned description. The source and referenced lexicon are available, but no original saved predictions or metric output were recovered; the original observation remains a historical report. The sample was selected in part through keyword search, so lexical information can correlate with class independently of broader diagnostic evidence. Keyword terms can also be genuine diagnostic evidence; the association is not evidence of pure spuriousness.
+
+Subsequent post-freeze reproduction of the recovered configuration is recorded
+separately as F-028; the original standalone output remains unavailable.
 
 ### F-004 — Placeholder-induced shortcut preservation [Historical report; standalone artifacts unavailable]
 
@@ -310,10 +313,19 @@ and [evaluation-only run](../../results/sensitivity/qwen3_8b_zeroshot_delete_v2_
 
 The V2 and V3 source handoffs are preserved privately; the public
 [closure summary](../../results/review_samples/repair_v1/wrong_description_pilots/closure_summary.json)
-contains hashes and aggregate outcomes. The original V1 notebook and five-row
-runtime artifacts were not supplied; its 10.86-second median and zero-retry
-count remain teammate-reported only. The available records do not include
-V2 approval documentation. V3 used ten reports across six projects, and all
+contains hashes and aggregate outcomes. A subsequently supplied V1 sheet has
+five distinct URLs from the frozen sample, all from one project. Its titles,
+cleaned descriptions, projects and fold IDs match the frozen records; all five
+generated descriptions also match the V1 entries in the archived V2
+comparison. The sheet records all five as pending human review, zero retries,
+and a median latency of 10.8555 seconds, consistent with the earlier
+teammate-reported 10.86 seconds and zero retries. The sheet's recorded prompt
+hash and model revision are preserved in the closure summary. Its word and
+selection-keyword counts match recomputation. The original notebook and
+independent execution logs or runtime manifest remain unavailable, so the
+sheet's recorded timing and model metadata are not independently verified
+execution provenance. The available records do not include V2 approval
+documentation. V3 used ten reports across six projects, and all
 ten requests completed. Structural compliance was a prerequisite for
 semantic-quality assessment: six outputs failed the word-count threshold and
 four were structurally eligible but remained pending human review. Because
@@ -368,11 +380,50 @@ training folds. Detailed case summaries are in
 [CONTAMINATION_RISKS.md](CONTAMINATION_RISKS.md) and the
 [versioned aggregate outputs](../../results/review_samples/repair_v1/human_evaluation_analysis_v1/).
 
+### F-028 — Post-freeze lexical diagnostics [Verified new run]
+
+Run [`lexical_diagnostics_postfreeze_v1`](../../results/rq3/runs/lexical_diagnostics_postfreeze_v1/)
+uses the 369-report, 61-project gold cohort and canonical five project-disjoint
+folds. The recovered keyword-only features are binary concurrency and memory
+regex indicators over lowercased title plus raw description. In the current
+environment, the historical seed-42 grouped split regenerated all 369
+canonical fold assignments. The new placeholder-only configuration counts
+`<KW>` after the historical masker processes title, cleaned description and
+`comments_model`; it fits logistic regression using only binary presence and
+count. Both classifiers use `LogisticRegression(max_iter=1000)` with other
+defaults; a `most_frequent` reference is refit on each training fold. No
+learned preprocessing uses held-out data.
+
+| Condition | Macro-F1 | Weighted-F1 | MCC | Accuracy | F1 concurrency / memory / semantic |
+|---|---:|---:|---:|---:|---|
+| Keyword-only | 0.773189 | 0.773371 | 0.666155 | 0.775068 | 0.735426 / 0.789916 / 0.794224 |
+| Placeholder-only | 0.558348 | 0.560693 | 0.411464 | 0.596206 | 0.300578 / 0.591549 / 0.782918 |
+| Training-fold majority | 0.239706 | 0.241546 | -0.049419 | 0.308943 | 0 / 0.295720 / 0.423398 |
+
+Placeholder presence was 92/122 concurrency, 106/121 memory and 16/126
+semantic. Paired project-cluster macro-F1 differences versus majority were
++0.533483 (95% CI [0.459347, 0.586759]) for keyword-only and +0.318642
+([0.212260, 0.394712]) for placeholder-only. Keyword-only minus placeholder-only
+was +0.214840 ([0.155075, 0.294520]), but their input views differ, so this is
+not an isolated masking contrast. Intervals use the registered integer-draw
+project bootstrap (5,000 replicates, seed 42), conditional on the fitted OOF
+predictions. Confusion matrices, URL-keyed predictions, source hashes and
+full-precision outputs are in the run directory.
+
+The original placeholder-only 0.569 and concurrency prevalence 78.7% remain
+historical reports without recovered standalone artifacts. The new 0.558348
+and 75.4% are not presented as reproductions of that unknown protocol. The
+lexicon source is ignored raw material and must be obtained separately at the
+recorded hash to rerun this diagnostic. Placeholder features demonstrate a
+preprocessing artifact, not proof of train–test leakage or model reasoning.
+Keywords may also carry genuine diagnostic information; fixed-point deletion
+does not establish independence from every lexical signal.
+
 ## 6. Evaluation Records and Review Materials
 
 | Study | Findings | Main record |
 |---|---|---|
-| RQ1 — field construction and keyword sensitivity | F-003–F-006, F-014, F-019, F-024 | [RQ3 results](RQ3_RESULTS.md) |
+| RQ1 — field construction and keyword sensitivity | F-003–F-006, F-014, F-019, F-024, F-028 | [RQ3 results](RQ3_RESULTS.md) |
 | RQ2 — sufficiency and selective prediction | F-007–F-008, F-026 (context) | [RQ2 results](RQ2_RESULTS.md) |
 | RQ3 — supervised, LLM, and error analysis | F-009–F-011, F-017–F-021, F-023–F-027 | [RQ3 results](RQ3_RESULTS.md) |
 | RQ4 — retrospective information restoration | F-012, F-022 | [Final evaluation](FINAL_RQ4_DECISION.md) |
@@ -420,6 +471,8 @@ contains aggregate outputs and source hashes.
 | 2026-12-09 | 2.2 | Reframed manuscript-facing RQ4 documentation around the completed retrospective restoration evaluation, with its estimates, intervals, seed analysis, full-information reference, and exclusion sensitivity. Consolidated evaluation boundaries and presented the wrong-description pilots as a feasibility assessment. Numerical findings, registered artifacts, and historical provenance were not changed. |
 | 2026-12-09 | 2.3 | Added F-026 and F-027 from the completed independent error-coding and archived-case reviews. Preserved original reviewer files and the unapproved third-pass proposal by hash; published only categorical aggregates, source-checked case summaries, and reproducible analysis. Prepared a tokenizer-only Colab replay notebook and recorded its unexecuted status; no model weights, inference, or local tokenizer dependencies were used. |
 | 2026-12-09 | 2.4 | Reconciled the reported keyword-only and placeholder-only diagnostics with available source and saved outputs; clarified RQ3 input conditions and hybrid result lineage; separated comment coverage from field-level performance; expanded RQ2 agreement and selective-prediction metrics; and corrected the wrong-description feasibility gate. Independent reviewer distributions and the separate pending adjudication proposal remain unchanged. No model or annotation work was performed. |
+| 2026-12-09 | 2.5 | Added F-028, a post-freeze CPU-only canonical-fold lexical diagnostic with saved predictions, metrics, prevalence and paired project-cluster intervals. Preserved historical reports and recorded the unknown original placeholder protocol; no frozen inputs or historical results were changed. |
+| 2026-12-09 | 2.6 | Reconciled F-025 with the subsequently supplied five-row V1 sheet and archived V2 comparison. Recorded the sheet hash, matched fields and recorded timing while retaining the lack of independently verified runtime provenance; no new generation or review was performed. |
 
 ### Template for subsequent updates
 

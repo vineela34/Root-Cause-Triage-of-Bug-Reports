@@ -1,6 +1,7 @@
 {
   "status": "pilot-only feasibility closure; not a completed robustness experiment",
   "source_sha256": {
+    "wrong_desc_v1.csv": "fba4bb4345d81e40846fbce4370b69952f6713491b685d383faa0a2c12e598ca",
     "wrong_desc_v2_PILOT_FOR_APPROVAL.zip": "2b8e5abfdeb785f601624ccf1bdeee45289bce7583ec4f6f33c91ffa2f3438eb",
     "wrong_desc_v3_PILOT_FOR_TEAM.zip": "f4834f354ce6e8092532db1f25f45b3185056d064f3e52f9cab9b6b38e49b176",
     "CSI5187_Qwen3_Wrong_Descriptions_V2.ipynb": "4c81e9045b8f417d1d7499c128e9fca3ed6bc16f82efc99b50bec6f0dbb96ae9",
@@ -8,10 +9,29 @@
   },
   "v1": {
     "original_notebook_present": false,
-    "original_five_row_runtime_artifacts_present": false,
+    "supplied_five_row_sheet_present": true,
+    "independent_execution_logs_or_runtime_manifest_present": false,
+    "sheet_rows": 5,
+    "unique_urls": 5,
+    "projects": 1,
+    "sample_url_matches": 5,
+    "gold_title_description_project_matches": 5,
+    "canonical_fold_matches": 5,
+    "v2_comparison_title_original_and_v1_generated_matches": 5,
+    "generated_matches_raw_and_first_attempt_output": 5,
+    "recorded_generation_status": "unverified_pending_human_review",
+    "recorded_retry_counts": [0, 0, 0, 0, 0],
+    "recorded_word_counts": [75, 92, 104, 93, 95],
+    "recorded_selection_keyword_counts": [0, 0, 3, 0, 0],
+    "selection_keyword_counts_recomputed_matching": 5,
+    "recorded_prompt_sha256": "34100af3697c7c91cbf6331daf995dbd13587c29ac58ef7491276e9553149d1a",
+    "recorded_model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "sheet_recorded_median_seconds": 10.8555,
+    "sheet_recorded_total_seconds": 54.58453,
     "teammate_reported_median_seconds": 10.86,
     "teammate_reported_retries": 0,
-    "status": "reported only; original notebook/runtime manifest not supplied"
+    "status": "sheet values and cross-record matches verified; runtime provenance and semantic quality unverified",
+    "interpretation": "Sheet latencies and retry fields are recorded values, not independently verified execution measurements; no human quality approval is established."
   },
   "v2": {
     "model_id": "Qwen/Qwen3-8B",

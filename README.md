@@ -47,102 +47,53 @@ verified as a filing-time snapshot; fixing commits establish labels but are
 not predictive inputs. The project-specific construction and information
 boundaries are documented in [DATA_NOTES.md](docs/final/DATA_NOTES.md).
 
-RQ3 distinguishes report-only (title plus cleaned description), run-specific
-full-view inputs, supplementary title-only Qwen3 inference, historical
-placeholder masking with visible `<KW>` markers, and fresh fixed-point keyword
-deletion. Placeholder masking retains marker information and is not equivalent
-to deletion. Full-view representations vary by model and are not assumed to be
-identical text inputs.
-
-Where applicable, evaluation uses five project-disjoint folds. Keeping every
-report from a project within one fold reduces leakage of project-specific
-vocabulary and issue-reporting conventions and estimates transfer to projects
-not used for training. Macro-F1 weights the three root-cause classes equally;
-accuracy, weighted-F1, MCC, class-level scores, and invalid-output counts
-provide complementary views. For paired contrasts, project-cluster bootstrap
-resampling keeps reports from a sampled project together and scores both
-conditions on the same resampled projects. These intervals describe
-uncertainty conditional on the saved out-of-fold predictions; they do not
-include retraining, annotation, or model-selection uncertainty.
+Where applicable, five project-disjoint folds reduce exposure to project-specific
+vocabulary across training and test. Macro-F1 weights the three classes equally.
+Paired project-cluster bootstrap intervals preserve condition pairing and
+within-project dependence; they are conditional on saved predictions and do not
+include retraining or annotation uncertainty. Input views and transformations
+are specified in the [RQ3 results](docs/final/RQ3_RESULTS.md).
 
 ## Empirical Findings
 
 ### RQ1 — Field contribution and lexical sensitivity
 
-The RQ1 hard-field protocol reports macro-F1 for the full input and after
-removing one field:
-
-| Model | Full | No title | No description | No comments |
-|---|---:|---:|---:|---:|
-| SVM | 0.689154 | 0.617909 | 0.668957 | 0.654642 |
-| MiniLM + logistic regression | 0.769432 | 0.704568 | 0.739566 | 0.758440 |
-
-These are RQ1-specific input constructions and are not directly interchangeable
-with the fresh matched SVM and MiniLM baselines in RQ3. Full field-level
-contrasts and project-cluster intervals are in
+Title removal produced the largest observed conditional drop: macro-F1 fell
+0.071245 for SVM (paired project-cluster 95% CI [-0.103519, -0.031954])
+and 0.064863 for MiniLM ([-0.116198, -0.023939]). These field contrasts do
+not decompose unique information. Qwen3 title-only macro-F1 was 0.725712.
+Full field results and controls are in
 [F-019](docs/final/FINDINGS_REGISTER.md#f-019--canonical-hard-field-ablations-verified-new-runs-exploratory-cis).
 
-Title removal produced the largest observed drop for both models. The paired
-project-cluster intervals were [-0.103519, -0.031954] for SVM and
-[-0.116198, -0.023939] for MiniLM. Description and comment omissions also
-reduced the point estimates, but these effects are conditional field
-contrasts, not a decomposition of unique information; archived comments are
-not verified as available at filing time. The historical SVM leave-one-in
-scores were 0.618876 for title, 0.533202 for description, and 0.441079 for
-comments; that saved table has no confidence intervals. Qwen3 title-only
-macro-F1 was 0.725712 and is retained as supplementary RQ1 evidence.
-
-The gold set was selected in part through keyword search, so selection
-keywords can be both genuine diagnostic evidence and selection-induced
-predictive artifacts. Earlier placeholder masking retained a visible marker
-and is not evidence of keyword-independent robustness. The fixed-point
-deletion analysis repeatedly applies the frozen lexicon until no matches
-remain, avoiding the residual matches left by a single pass. Across six
-matched model–input configurations, deletion reduced macro-F1 by 7.83–15.68
-percentage points; every registered paired project-cluster interval was below
-zero. This establishes lexical sensitivity under the tested constructions,
-not that the terms are exclusively spurious or that deletion isolates a
-causal mechanism. Historical keyword-only and placeholder-only baseline
-values remain reported diagnostics because their standalone metric outputs
-were not recovered; they are not treated as verified headline comparisons.
+The keyword-selected cohort yielded macro-F1 0.773189 from two keyword
+indicators. Historical masking leaves visible `<KW>` markers: a new
+presence/count classifier scored 0.558348 versus 0.239706 for the
+training-fold majority reference. Fixed-point deletion removes matches without
+replacement markers; across six matched model–input configurations macro-F1
+fell 7.83–15.68 percentage points and all paired intervals excluded zero.
+This is lexical sensitivity, not automatically train–test leakage: keywords
+may carry legitimate diagnostic information as well as selection signals.
+Methods and limitations are documented in
+[F-028](docs/final/FINDINGS_REGISTER.md#f-028--post-freeze-lexical-diagnostics-verified-new-run).
 
 ### RQ2 — Diagnostic sufficiency and selective prediction
 
-Human sufficiency annotations cover 201 reports from 47 projects (157
-sufficient, 44 insufficient) in a stratified sample. Insufficient reports
-had a 0.153 higher observed root-cause error rate than sufficient reports,
-but the 95% project-cluster interval [-0.022, 0.382] includes zero. This is
-descriptive evidence of an association, not proof that insufficiency causes
-errors. Human A and Human B agreed on 48/50 sufficiency judgments (96%;
-Cohen's κ=0.864499). The held-out sufficiency classifier had ROC-AUC 0.794;
-for the insufficient class, recall was 0.477 and average precision was 0.558
-at prevalence 0.219. Human agreement and automated detection measure
-different stages and are not interchangeable.
-
-On the same annotated out-of-fold predictions, confidence ranked correctness
-better than predicted sufficiency or their product: AURC was 0.0897 for
-confidence, 0.1831 for sufficiency, and 0.0978 for the combined ranking
-(lower is better). Confidence-minus-combined AURC was -0.0081 (95% CI
-[-0.0255, +0.0106]), so the study does not establish an improvement from the
-product heuristic. AURC summarizes error risk across coverage levels; the
-correctness-ranking ROC-AUC was 0.791 for confidence and 0.614 for predicted
-sufficiency. The full [RQ2 results](docs/final/RQ2_RESULTS.md) report
-fixed-coverage risks, class-specific sufficiency performance, and the
-annotation and truncation audits.
+Human sufficiency annotations cover 201 reports from 47 projects. On the
+50-report overlap, human agreement was 96% (κ=0.864499). The held-out
+sufficiency classifier achieved ROC-AUC 0.794 and insufficient-class recall
+0.477. AURC was 0.0897 for confidence, 0.1831 for predicted sufficiency,
+and 0.0978 for their product (lower is better); confidence minus product
+was -0.0081 (95% CI [-0.0255, +0.0106]). The interval does not establish a
+benefit from the product. See [RQ2 results](docs/final/RQ2_RESULTS.md) for
+class-specific metrics, fixed-coverage risks, and the annotation audit.
 
 ### RQ3 — Model comparison and performance–cost trade-offs
 
-The matched fixed-point deletion results span supervised TF-IDF and
-embedding-based models, a hybrid structural model, SetFit, and zero-shot
-Qwen3-8B. Within each condition pair, deletion reduced macro-F1 by 0.078255
-to 0.156834, with all six registered paired project-cluster intervals below
-zero. Supervised configurations retrained under each input condition; Qwen
-used the same frozen model with perturbed inference text. The interpretation
-therefore distinguishes training-and-test interventions from
-inference-only perturbations.
-Historical hybrid outputs, the separate structural correction with
-placeholder masking, and the fresh matched structural normal/deletion runs
-remain distinct in the [RQ3 report](docs/final/RQ3_RESULTS.md).
+The matched deletion study spans supervised TF-IDF, embeddings, a structural
+hybrid, SetFit, and zero-shot Qwen3-8B. Supervised models were retrained under
+each input condition; Qwen used fixed weights with perturbed inference text.
+Historical and corrected hybrid conditions remain distinct in the
+[RQ3 report](docs/final/RQ3_RESULTS.md).
 
 Matched Qwen3 three-shot prompting scored 0.736327 macro-F1 versus 0.745975
 for zero-shot, a difference of -0.009647 (95% paired project-cluster CI
@@ -205,18 +156,28 @@ Across the four questions, the study contributes:
 - Versioned experimental runs, frozen folds, manifests, prediction
   validation, and registered artifact-hash checks to support reproduction.
 
-These are empirical contributions using established model and statistical
-methods; the repository does not claim algorithmic novelty for those methods.
+These are empirical contributions using established model and statistical methods.
 
 ## Reproducibility and Scope
 
-The repository preserves frozen datasets, fold assignments, versioned run
-directories, manifests, prediction outputs, and registered hashes. Saved
-artifact validation is distinguished from fresh model execution. The
-[findings register](docs/final/FINDINGS_REGISTER.md) records empirical
-claims and provenance; [FINAL_PROJECT_STATUS.md](FINAL_PROJECT_STATUS.md)
-provides a project summary; and the RQ-specific results pages link to
-condition-level metrics and artifacts.
+The [data notes](docs/final/DATA_NOTES.md), [findings register](docs/final/FINDINGS_REGISTER.md),
+[RQ2](docs/final/RQ2_RESULTS.md), [RQ3](docs/final/RQ3_RESULTS.md), and
+[RQ4](docs/final/RQ4_README.md) pages link methods to versioned predictions,
+manifests, human-review summaries, and registered hashes. The
+[artifact index](results/ARTIFACT_INDEX.csv) lists selected preserved runs;
+the [post-freeze lexical manifest](results/rq3/runs/lexical_diagnostics_postfreeze_v1/manifest.json)
+documents the later diagnostic. Smoke runs and earlier sensitivity versions
+remain at their original paths as historical evidence, not headline results.
+Using the existing environment, run the regression suite from the repository root:
+
+```powershell
+.venv\Scripts\python.exe -m pytest -q tests
+```
+
+Re-executing model pipelines is distinct from checking saved artifacts and may
+require separately obtained data, model dependencies, or hardware. The
+post-freeze lexical run requires the separately obtained frozen lexicon at the
+hash recorded in its manifest. The tokenizer-only notebook is unexecuted.
 
 The results concern this keyword-selected, retrospective dataset and the
 registered evaluation protocols. Cross-model scores from different input
