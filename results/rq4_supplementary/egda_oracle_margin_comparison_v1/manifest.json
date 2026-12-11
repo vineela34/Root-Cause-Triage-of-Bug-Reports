@@ -1,0 +1,43 @@
+{
+  "run_id": "egda_oracle_margin_comparison_v1",
+  "status": "verified exploratory saved-output comparison",
+  "cohort": {
+    "reports": 201,
+    "projects": 47
+  },
+  "estimands": {
+    "natural_oracle": "margin >= 0.2 AND human sufficient AND source-verified positive fixed-pair contribution",
+    "oracle_top_133": "oracle-gate-passing reports first, then original margin descending, then URL ascending",
+    "margin_top_n": "original classification margin descending, then URL ascending",
+    "risk": "incorrect accepted root-cause predictions divided by accepted reports",
+    "risk_difference": "left selection risk minus right selection risk"
+  },
+  "bootstrap": {
+    "method": "paired percentile project-cluster resampling with replacement",
+    "projects": 47,
+    "draws": 5000,
+    "seed": 42,
+    "invalid_draws": 0
+  },
+  "selection_counts": {
+    "margin_only_top_119_failing_oracle_gates": 20,
+    "oracle_ranked_top_133_failing_oracle_gates": 14
+  },
+  "source_sha256": {
+    "results/rq4b/egda_v1/public_predictions.csv": "9eae1ab613c5dd19fc233586486df1292909ba563fa2f0c1e3ab0837e93d5d4b",
+    "data/interim/sufficiency_labels.csv": "b4344c10b70afe5aeed87ef8822ae4781f722dafb973be2e43eb7dc6a82484d7",
+    "data/processed/gold_v1.csv": "5ae3365e515e22ceb986859cb84c65a2b1d376872bd11a804033eeebf505da8e",
+    "results/rq4b/egda_v1/human_alignment.csv": "fc15b9487a978be6453f57a8b27d952fb85bf4326358ffaca8a887f6c0496004",
+    "scripts/egda_component_ablation.py": "18e0715e0324ccbabf064206c6de67a2cdd064243019b3ce9bbeae470f35aad2",
+    "scripts/egda_oracle_margin_comparison.py": "991c2217524c4d1ce38d743b317fb80166277a9b3de73a5c24bb3262aefceebb",
+    "tests/test_egda_component_ablation.py": "b8c650b5eb2db6c4bb42c0d2744dd1d409e5cce2f3f5c9b81cac60a627e925fa",
+    "tests/test_egda_oracle_margin_comparison.py": "b844f4be773ae4643812661f430a1d8ce2d59b5cb71b0de87615957aaa58cd15"
+  },
+  "output_sha256": {
+    "oracle_margin_policy_metrics.csv": "3c20dedb1e2272627cc461e857d5a05ed3ee6a7e9939d2c6ad100b9e22712ef1",
+    "paired_project_bootstrap.csv": "ce602bee17876f7604f89236350b170f133050d7e432d73c9af3bf14b2834a66",
+    "validation_report.json": "cec9ac5c5d2d7cc451baf0a6a20ec6681635d14f348ddc9d0fef6246a53c86aa",
+    "README.md": "3492f156c82a9292c6f6d30b0c40e35da9fb3900be6a9799551536ce248d888b",
+    "inputs/public_predictions.csv": "9eae1ab613c5dd19fc233586486df1292909ba563fa2f0c1e3ab0837e93d5d4b"
+  }
+}

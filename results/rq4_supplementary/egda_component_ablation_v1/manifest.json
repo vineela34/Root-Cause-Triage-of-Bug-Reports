@@ -1,0 +1,78 @@
+{
+  "run_id": "egda_component_ablation_v1",
+  "status": "exploratory saved-output analysis; no fitting or inference",
+  "cohort": {
+    "reports": 201,
+    "projects": 47,
+    "human_sufficiency_annotated": 201
+  },
+  "definitions": {
+    "margin_pass": "saved original classification margin >= 0.2",
+    "predicted_sufficient": "saved fold-held-out sufficiency prediction equals 1",
+    "positive_evidence_contribution": "source_verified and saved fixed-original-class-pair margin_drop > 0",
+    "complete_egda": "margin_pass AND predicted_sufficient AND positive_evidence_contribution",
+    "human_sufficiency_oracle": "replace predicted_sufficient with held-out human_sufficient; exploratory oracle only",
+    "matched_coverage": "133/201 per configuration, gate-passing reports first, then original margin descending, URL ascending",
+    "risk": "incorrect accepted root-cause predictions divided by accepted reports",
+    "macro_f1": "macro-F1 on accepted reports over the three fixed labels; undefined when no reports are accepted",
+    "counterfactual_margin": "fixed original predicted and competitor class scores; competitor is not recomputed after removal"
+  },
+  "bootstrap": {
+    "method": "paired percentile project-cluster resampling with replacement",
+    "draws": 5000,
+    "seed": 42,
+    "projects": 47,
+    "estimand": "risk difference between named configurations at their natural or matched-133 operating point"
+  },
+  "case_selection": {
+    "A": "Correct accepted prediction with maximum uniquely locatable human evidence overlap. Tie-break by URL ascending.",
+    "B": "Correct accepted prediction with minimum uniquely locatable human overlap among positive-contribution cases, then larger contribution, margin, and URL ascending.",
+    "C": "Incorrect accepted prediction with the largest original margin among positive-contribution cases. Tie-break by URL ascending.",
+    "D": "Human-insufficient abstention requesting clarification with the most model gates passed, then largest original margin and URL ascending."
+  },
+  "private_case_details": "local_only/egda_component_ablation_v1/four_case_analysis_for_review.md",
+  "source_sha256": {
+    "results/rq4b/egda_v1/public_predictions.csv": "9eae1ab613c5dd19fc233586486df1292909ba563fa2f0c1e3ab0837e93d5d4b",
+    "results/rq4b/egda_v1/predictions_and_counterfactuals.csv": "a04de32795edf3cafe52c5bb9fe83fc7abe01a76f100ec1881eb74847f2179a1",
+    "results/rq4b/egda_v1/human_alignment.csv": "fc15b9487a978be6453f57a8b27d952fb85bf4326358ffaca8a887f6c0496004",
+    "data/interim/sufficiency_labels.csv": "b4344c10b70afe5aeed87ef8822ae4781f722dafb973be2e43eb7dc6a82484d7",
+    "data/processed/gold_v1.csv": "5ae3365e515e22ceb986859cb84c65a2b1d376872bd11a804033eeebf505da8e",
+    "src/egda.py": "6ececde41886ad84e0d497d4cdde5532bb10d93064cd939bf3e7109ed3fb8084",
+    "scripts/evaluate_egda.py": "13e3dd7953a472718a173bbfe86ea439c082e0254d484cbe19a550004cdf4aab",
+    "scripts/audit_egda_saved.py": "915497dd047b42ac2537af4391dc1367bf0c55fa9c9a381fc5d149e8cb828433",
+    "scripts/egda_component_ablation.py": "18e0715e0324ccbabf064206c6de67a2cdd064243019b3ce9bbeae470f35aad2",
+    "results/rq4b/egda_v1/summary.json": "61c29c7cdbcf05d82c65f5b7a41b84c0eb7bc9002ed1d6b0d64062b40382b950",
+    "results/rq4b/egda_v1/sufficiency_metrics.json": "1d58313126eea171b73e9bf9fad9278e4aa4535003b89e574befab917516c422",
+    "results/rq4b/egda_v1/statistical_comparisons.csv": "a094f88c4498fb58245b21f8602fc997c4193b46e75c9204c414f005708146df",
+    "results/rq4b/egda_audit_v1/audit_summary.json": "711fe473007e42ac9f5e2d35c6230d7cc0a1c1d3781bbb0857c6b480fee0c8a2",
+    "results/rq2/runs/rq2_sufficiency_oracle_v1/README.md": "f7f90fd596cf560b631e7d08f8dd00f20b046e2c9548f524970599551d99e333",
+    "results/rq2/runs/rq2_sufficiency_oracle_v1/manifest.json": "752672f120d54bcd8ff678e4013a5a70fbb275d0ae296ae7539ec5f9c317f93c",
+    "results/rq2/runs/rq2_sufficiency_oracle_v1/aurc.csv": "17e95bde45e783588f3a51ec06f08aba536fa94437bdfbcd4f3d8862ed54314e",
+    "results/rq2/runs/rq2_sufficiency_oracle_v1/paired_project_bootstrap.csv": "6080d13b12b22b093932a285f2c4c01e08dbf679298f115c4dbbf3485af59d4a",
+    "results/rq2/runs/rq2_sufficiency_oracle_v1/diagnostics.json": "963de30be326dd3f26ea7a4a6fb52c6a16677e0724be1a9d21e99ea17c4585e4",
+    "results/rq2/runs/rq2_sufficiency_oracle_v1/rq2_sufficiency_oracle.py": "39225119f2803ad581434e5e8490b781d78184260800377171375117fd91261f",
+    "results/rq2/runs/rq2_sufficiency_oracle_v1/integration_validation.json": "ce1acd474927ab499e0386c41bce280c896b9513e23857f2b6306edf27c13c83"
+  },
+  "software": {
+    "python": "3.13.7",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1"
+  },
+  "output_sha256": {
+    "component_ablation.csv": "4d5b8b3cc77ff4215c03e79eedfeb4b30a94beee9f6761301cbcf43a08797005",
+    "matched_coverage_133.csv": "9ca97347ccfde87d14fb193c86c05272f0a2319257c3cc8942f8c68aab06c21c",
+    "paired_project_bootstrap.csv": "01f4110965da002232c4de69cfdc5fa5761180aa1034a3c0f091b59b50378b56",
+    "condition_redundancy.csv": "2658c2dd281f15090ccf071d64f46b3829241d4577431b6e43e6a19464d6ef3f",
+    "human_sufficiency_oracle.csv": "51acbc4005f1afb321f9363fe3fb42c632f932ee0c3c4985cc23cb3282d236fe",
+    "case_selection_criteria.json": "7e459b5065991e8d8bd42e00b506f0a41b89aee3ce52fb2339d96a27d66bbc50",
+    "public_release_manifest.json": "1ee04c81003f4474cbeecdecc227c7b51117e8405f728f6c528fe5243f32a9da",
+    "inputs/public_predictions.csv": "9eae1ab613c5dd19fc233586486df1292909ba563fa2f0c1e3ab0837e93d5d4b",
+    "inputs/core_egda_summary.json": "61c29c7cdbcf05d82c65f5b7a41b84c0eb7bc9002ed1d6b0d64062b40382b950",
+    "inputs/core_sufficiency_metrics.json": "1d58313126eea171b73e9bf9fad9278e4aa4535003b89e574befab917516c422",
+    "inputs/core_statistical_comparisons.csv": "a094f88c4498fb58245b21f8602fc997c4193b46e75c9204c414f005708146df",
+    "inputs/core_egda_audit_summary.json": "711fe473007e42ac9f5e2d35c6230d7cc0a1c1d3781bbb0857c6b480fee0c8a2",
+    "RUN_README.md": "0b6ac48fc85e6010f149dc033dfde8e62cbd50aebd3912b58e2997fb792fd9db",
+    "validation_report.json": "25ddbabf411d4d834207c01e21eb1003f9e9ef9817d86dbe1fce1c17d984bd98"
+  }
+}

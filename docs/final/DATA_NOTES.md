@@ -696,3 +696,55 @@ Source grounding, model-relative contribution, human-span alignment and
 correct root-cause diagnosis are distinct outcomes. The run, audit and refit
 records are linked from the [artifact index](../../results/ARTIFACT_INDEX.csv)
 and documented in [F-029](FINDINGS_REGISTER.md#f-029--evidence-guided-diagnostic-agent-egda-verified-new-run)–[F-030](FINDINGS_REGISTER.md#f-030--egda-saved-output-verification-and-matched-coverage-verified).
+
+## 14. Supplementary exploratory analyses
+
+The [RQ2 human-sufficiency oracle run](../../results/rq2/runs/rq2_sufficiency_oracle_v1/)
+uses the saved 201-report, 47-project diagnostic subset. The raw CRLF
+SHA-256 of `results/rq2_diagnostic_subset.csv` is
+`d1aea03d7963fe7b4fd554383fbd1f0be8d46047f4a2c8ecace6f8c9ccf2cab6`.
+After CRLF-to-LF normalization, its hash is
+`2f70ddd73386820c08ce0b86eed9c3385d20d80f6db19224723331a550a24a19`,
+matching the supplied manifest. The frozen input was not rewritten. The
+supplied numerical outputs are preserved exactly. A local replay matched
+their contents after line-ending normalization because local Windows text
+writers emitted CRLF. This run uses 5,000 project-cluster bootstrap draws
+with seed 42 and URL-ascending tie-breaking. Human sufficiency is an
+exploratory oracle unavailable at inference. The original RQ2 results and
+their bootstrap provenance remain separate.
+
+The [EGDA component-ablation run](../../results/rq4_supplementary/egda_component_ablation_v1/)
+is a saved-output-only analysis of the existing 201 annotated reports. It
+preserves the 0.2 margin threshold and the saved predicted-sufficiency and
+fixed-pair evidence-contribution gates. It does not refit models or execute
+inference. Matched-coverage risk intervals use 5,000 paired project-cluster
+bootstrap draws with seed 42. The held-out human-sufficiency substitution is
+an oracle analysis. Four row-level case reviews, including annotation text,
+remain under ignored `local_only/`.
+
+The original EGDA run files under `results/rq4b/` are excluded by the current
+`.gitignore` rule and are not present in the remote `main` tree. The
+supplementary run provides an annotation-stripped prediction export,
+approved aggregate metrics, reproducible analysis code, hashes, and an
+independent-verification ZIP outside that ignored directory. The existing
+repository-wide `*.zip` rule currently excludes the bundle from Git. The
+private annotation source remains local and is not included in the ZIP.
+
+The separate [EGDA oracle-versus-margin run](../../results/rq4_supplementary/egda_oracle_margin_comparison_v1/)
+uses the natural human-sufficiency gate at 119 reports and two predefined
+margin rankings. The top-133 oracle-first ranking adds 14 reports that fail
+the natural oracle gates to match EGDA coverage. Paired project-cluster
+intervals use 5,000 resamples with seed 42. The annotation source is recorded
+by hash but remains private and is excluded from the verification ZIP.
+
+## Repository validation caveats
+
+The legacy archived raw-tree test imports a pretrained `artifact_detection.joblib`
+model that is intentionally absent from the repository because of its size.
+Current RQ analyses do not depend on it. The original RQ4 V2 audit note remains
+unchanged. Its registered SHA-256 is
+`7a3190b81580026b36a4fa2470407799cac85c585dd8ccc4e40adf0fd1bdeb9d`, while
+the tracked file hashes to
+`b50779a9942f589617163809579a74ae9942f49b10b139ee1610fa55b868e5f4`.
+line-ending normalization does not reconcile the mismatch. The audit file and
+registered hash are preserved as-is.

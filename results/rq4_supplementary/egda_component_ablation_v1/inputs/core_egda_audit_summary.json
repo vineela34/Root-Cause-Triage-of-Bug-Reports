@@ -1,0 +1,321 @@
+{
+  "policy": {
+    "always_predict": {
+      "n": 201,
+      "correct": 129,
+      "incorrect": 72,
+      "risk": 0.3582089552238806,
+      "accuracy": 0.6417910447761195,
+      "macro_f1": 0.6436993126888597,
+      "weighted_f1": 0.6436993126888597,
+      "mcc": 0.46523267452043976
+    },
+    "margin_only": {
+      "n": 133,
+      "correct": 98,
+      "incorrect": 35,
+      "risk": 0.2631578947368421,
+      "accuracy": 0.736842105263158,
+      "macro_f1": 0.7388123634333459,
+      "weighted_f1": 0.7401232875135947,
+      "mcc": 0.6093851135634618
+    },
+    "evidence_guided": {
+      "n": 133,
+      "correct": 97,
+      "incorrect": 36,
+      "risk": 0.2706766917293233,
+      "accuracy": 0.7293233082706767,
+      "macro_f1": 0.7290749608282447,
+      "weighted_f1": 0.7306537221232583,
+      "mcc": 0.5956832428512595
+    },
+    "margin_ranking": "descending original top-versus-second score difference; URL ascending for ties",
+    "evidence_minus_margin_risk": 0.007518796992481203,
+    "paired_project_interval": {
+      "draws": 5000,
+      "usable": 5000,
+      "invalid": 0,
+      "seed": 42,
+      "ci_low": -0.03280718407030252,
+      "ci_high": 0.03963142259746193,
+      "method": "paired project resampling of the fixed original accepted sets; risk is computed separately in each resample"
+    },
+    "always_sufficient_accuracy": 0.7810945273631841,
+    "sufficiency": {
+      "n": 201,
+      "interpretation": "Outer-project-held-out predicted sufficiency against human labels; not the separate RQ2 embedding model.",
+      "accuracy": 0.7910447761194029,
+      "cohen_kappa": 0.1902934970266642,
+      "confusion_matrix_rows_human_columns_predicted_order_0_1": [
+        [
+          8,
+          36
+        ],
+        [
+          6,
+          151
+        ]
+      ],
+      "class_metrics": {
+        "insufficient": {
+          "precision": 0.5714285714285714,
+          "recall": 0.18181818181818182,
+          "f1-score": 0.27586206896551724,
+          "support": 44.0
+        },
+        "sufficient": {
+          "precision": 0.8074866310160428,
+          "recall": 0.9617834394904459,
+          "f1-score": 0.877906976744186,
+          "support": 157.0
+        },
+        "accuracy": 0.7910447761194029,
+        "macro avg": {
+          "precision": 0.689457601222307,
+          "recall": 0.5718008106543139,
+          "f1-score": 0.5768845228548516,
+          "support": 201.0
+        },
+        "weighted avg": {
+          "precision": 0.7558122299123177,
+          "recall": 0.7910447761194029,
+          "f1-score": 0.7461160516583084,
+          "support": 201.0
+        }
+      }
+    }
+  },
+  "evidence": {
+    "reports": 369,
+    "selected_chars": {
+      "n": 369,
+      "min": 4.0,
+      "q1": 47.0,
+      "median": 75.0,
+      "q3": 133.0,
+      "max": 761.0
+    },
+    "report_chars_with_newline_separator": {
+      "n": 369,
+      "min": 24.0,
+      "q1": 225.0,
+      "median": 412.0,
+      "q3": 674.0,
+      "max": 4944.0
+    },
+    "proportion": {
+      "n": 369,
+      "min": 0.016869728209934397,
+      "q1": 0.11238532110091744,
+      "median": 0.21359223300970873,
+      "q3": 0.3790035587188612,
+      "max": 0.9894736842105263
+    },
+    "single_unit_reports": 11,
+    "title_only_reports": 16,
+    "field_counts": {
+      "description_clean": 253,
+      "title": 116
+    },
+    "retained": 360,
+    "retention_by_proportion": [
+      {
+        "proportion_bin": "0-0.10",
+        "reports": 79,
+        "retained": 76,
+        "retention_rate": 0.9620253164556962
+      },
+      {
+        "proportion_bin": ">0.10-0.25",
+        "reports": 129,
+        "retained": 126,
+        "retention_rate": 0.9767441860465116
+      },
+      {
+        "proportion_bin": ">0.25-0.50",
+        "reports": 100,
+        "retained": 98,
+        "retention_rate": 0.98
+      },
+      {
+        "proportion_bin": ">0.50-1.00",
+        "reports": 61,
+        "retained": 60,
+        "retention_rate": 0.9836065573770492
+      }
+    ],
+    "evidence_only_unintended_content": 0
+  },
+  "random_control": {
+    "matched": 152,
+    "unmatched": 217,
+    "unmatched_reasons": {
+      "no_same_field_alternative": 115,
+      "length_mismatch": 102
+    },
+    "cohorts": {
+      "matched": {
+        "n": 152,
+        "projects": 44,
+        "unit_count": {
+          "n": 152,
+          "min": 2.0,
+          "q1": 6.0,
+          "median": 11.0,
+          "q3": 18.0,
+          "max": 217.0
+        },
+        "same_field_alternatives": {
+          "n": 152,
+          "min": 1.0,
+          "q1": 4.0,
+          "median": 8.0,
+          "q3": 15.0,
+          "max": 213.0
+        },
+        "nearest_same_field_length_gap": {
+          "n": 152,
+          "min": 0.0,
+          "q1": 3.0,
+          "median": 6.0,
+          "q3": 14.0,
+          "max": 59.0
+        },
+        "evidence_chars": {
+          "n": 152,
+          "min": 4.0,
+          "q1": 46.5,
+          "median": 79.0,
+          "q3": 121.0,
+          "max": 306.0
+        },
+        "report_chars": {
+          "n": 152,
+          "min": 45.0,
+          "q1": 377.5,
+          "median": 590.0,
+          "q3": 991.0,
+          "max": 3526.0
+        },
+        "selected_fields": {
+          "description_clean": 143,
+          "title": 9
+        }
+      },
+      "unmatched": {
+        "n": 217,
+        "projects": 55,
+        "unit_count": {
+          "n": 217,
+          "min": 1.0,
+          "q1": 2.0,
+          "median": 4.0,
+          "q3": 8.0,
+          "max": 118.0
+        },
+        "same_field_alternatives": {
+          "n": 217,
+          "min": 0.0,
+          "q1": 0.0,
+          "median": 0.0,
+          "q3": 3.0,
+          "max": 80.0
+        },
+        "nearest_same_field_length_gap": {
+          "n": 102,
+          "min": 21.0,
+          "q1": 38.25,
+          "median": 64.0,
+          "q3": 113.75,
+          "max": 506.0
+        },
+        "evidence_chars": {
+          "n": 217,
+          "min": 4.0,
+          "q1": 49.0,
+          "median": 70.0,
+          "q3": 141.0,
+          "max": 761.0
+        },
+        "report_chars": {
+          "n": 217,
+          "min": 24.0,
+          "q1": 177.0,
+          "median": 314.0,
+          "q3": 496.0,
+          "max": 4944.0
+        },
+        "selected_fields": {
+          "description_clean": 110,
+          "title": 107
+        }
+      }
+    }
+  },
+  "human_alignment": {
+    "annotation_reference": "Human evidence_span; insufficient records have inferred_category=none and require missing_info, so their spans are contextual evidence, not necessarily support for a root-cause category.",
+    "groups": {
+      "0": {
+        "n": 44,
+        "nonempty": 44,
+        "inferred_none": 44,
+        "missing_info_nonempty": 44,
+        "status_counts": {
+          "unique_whitespace_normalized": 44
+        },
+        "eligible": 44,
+        "mean_f1": {
+          "selected": 0.29765800844438245,
+          "random": 0.21834542924969533,
+          "first": 0.1496915434606768
+        }
+      },
+      "1": {
+        "n": 157,
+        "nonempty": 157,
+        "inferred_none": 0,
+        "missing_info_nonempty": 122,
+        "status_counts": {
+          "unique_whitespace_normalized": 154,
+          "ambiguous": 3
+        },
+        "eligible": 154,
+        "mean_f1": {
+          "selected": 0.21612463468529836,
+          "random": 0.2514388235697549,
+          "first": 0.11124665526893071
+        }
+      }
+    },
+    "eligible": 198,
+    "random_exact_budget": 198,
+    "first_equal_budget": 84,
+    "first_shorter_budget": 114,
+    "selected_length": {
+      "n": 198,
+      "min": 4.0,
+      "q1": 47.25,
+      "median": 74.5,
+      "q3": 138.5,
+      "max": 761.0
+    },
+    "random_length": {
+      "n": 198,
+      "min": 4.0,
+      "q1": 47.25,
+      "median": 74.5,
+      "q3": 138.5,
+      "max": 761.0
+    },
+    "first_length": {
+      "n": 198,
+      "min": 2.0,
+      "q1": 29.0,
+      "median": 45.0,
+      "q3": 58.75,
+      "max": 153.0
+    }
+  },
+  "margin_formula": "(score_original_predicted - score_original_competitor) on original minus the same fixed class-pair score difference on perturbed text; the strongest alternative is not recomputed"
+}

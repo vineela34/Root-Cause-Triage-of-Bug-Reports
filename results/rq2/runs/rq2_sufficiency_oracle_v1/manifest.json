@@ -1,0 +1,16 @@
+{
+  "run_id": "rq2_sufficiency_oracle_v1",
+  "status": "exploratory post-hoc diagnostic, not prespecified",
+  "input": "results/rq2_diagnostic_subset.csv",
+  "input_sha256": "2f70ddd73386820c08ce0b86eed9c3385d20d80f6db19224723331a550a24a19",
+  "bootstrap": {
+    "type": "paired project-cluster percentile",
+    "draws": 5000,
+    "seed": 42
+  },
+  "tie_break": "URL ascending",
+  "oracle_note": "human sufficiency labels are unavailable at inference",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5"
+}

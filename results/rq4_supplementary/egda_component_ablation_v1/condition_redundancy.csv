@@ -1,0 +1,4 @@
+condition,reports_passing_condition,full_egda_accepted,accepted_if_condition_omitted,additional_acceptances_if_omitted,redundant_given_other_conditions
+margin_pass,145,133,181,48,False
+predicted_sufficient,187,133,142,9,False
+positive_evidence_contribution,195,133,136,3,False

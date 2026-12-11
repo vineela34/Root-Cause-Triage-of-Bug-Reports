@@ -1,0 +1,65 @@
+{
+  "run_id": "rq2_sufficiency_oracle_v1",
+  "status": "verified supplied outputs and local replay",
+  "source_zip_sha256": "507b98268937224f246cd5c1be52cb562391fbaff87479ff7648e30543c200a7",
+  "input": {
+    "path": "results/rq2_diagnostic_subset.csv",
+    "raw_sha256": "d1aea03d7963fe7b4fd554383fbd1f0be8d46047f4a2c8ecace6f8c9ccf2cab6",
+    "lf_normalized_sha256": "2f70ddd73386820c08ce0b86eed9c3385d20d80f6db19224723331a550a24a19",
+    "manifest_sha256": "2f70ddd73386820c08ce0b86eed9c3385d20d80f6db19224723331a550a24a19",
+    "line_ending_normalization_required": true
+  },
+  "local_replay": {
+    "python": "3.13.7",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "output_content_equal_after_line_ending_normalization": true,
+    "note": "Local Windows text writers emitted CRLF; supplied LF output bytes were preserved unchanged.",
+    "files": {
+      "aurc.csv": {
+        "identical_after_line_ending_normalization": true,
+        "generated_sha256": "b0c614c25378e47db1dbac35fa0c7b9c33235631d547e69f521ec8f312c526b2",
+        "supplied_sha256": "17e95bde45e783588f3a51ec06f08aba536fa94437bdfbcd4f3d8862ed54314e"
+      },
+      "paired_project_bootstrap.csv": {
+        "identical_after_line_ending_normalization": true,
+        "generated_sha256": "7af74a5b61b9c2d80440af65482f1a9aec1ba7e7ab4855b9ef2d6dde833deb95",
+        "supplied_sha256": "6080d13b12b22b093932a285f2c4c01e08dbf679298f115c4dbbf3485af59d4a"
+      },
+      "diagnostics.json": {
+        "identical_after_line_ending_normalization": true,
+        "generated_sha256": "b70e43a64a4e73ad4e0a3fa8e604b1b21cea32155bdf4597e1e742b9d7924823",
+        "supplied_sha256": "963de30be326dd3f26ea7a4a6fb52c6a16677e0724be1a9d21e99ea17c4585e4"
+      }
+    }
+  },
+  "integrated_files": {
+    "manifest.json": {
+      "sha256": "752672f120d54bcd8ff678e4013a5a70fbb275d0ae296ae7539ec5f9c317f93c",
+      "byte_identical_to_archive": true
+    },
+    "aurc.csv": {
+      "sha256": "17e95bde45e783588f3a51ec06f08aba536fa94437bdfbcd4f3d8862ed54314e",
+      "byte_identical_to_archive": true
+    },
+    "diagnostics.json": {
+      "sha256": "963de30be326dd3f26ea7a4a6fb52c6a16677e0724be1a9d21e99ea17c4585e4",
+      "byte_identical_to_archive": true
+    },
+    "paired_project_bootstrap.csv": {
+      "sha256": "6080d13b12b22b093932a285f2c4c01e08dbf679298f115c4dbbf3485af59d4a",
+      "byte_identical_to_archive": true
+    },
+    "rq2_sufficiency_oracle.py": {
+      "sha256": "39225119f2803ad581434e5e8490b781d78184260800377171375117fd91261f",
+      "byte_identical_to_archive": true
+    }
+  },
+  "protocol": {
+    "type": "paired project-cluster percentile",
+    "draws": 5000,
+    "seed": 42
+  },
+  "tie_break": "URL ascending",
+  "oracle_is_deployable": false
+}

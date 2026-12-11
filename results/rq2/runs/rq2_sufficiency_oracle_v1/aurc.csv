@@ -1,0 +1,6 @@
+ranking,oracle,aurc
+confidence,False,0.08971846170205787
+predicted_sufficiency,False,0.18312087824189338
+confidence_x_predicted_sufficiency,False,0.097833442261793
+ORACLE_human_sufficient_then_confidence,True,0.09465283846821024
+ORACLE_confidence_x_human_sufficiency,True,0.09244960317063035

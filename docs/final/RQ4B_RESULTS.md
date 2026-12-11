@@ -170,6 +170,121 @@ This is the EGDA sufficiency model, not the separate embedding-based RQ2
 model. The low recall for insufficient reports limits the effectiveness of
 this decision gate.
 
+## Supplementary exploratory component ablation
+
+This post-hoc analysis reuses the saved 201-report OOF predictions and
+annotations. It does not refit models, rerun inference, or adjust the fixed
+thresholds. Natural operating points apply only the configured gates:
+original margin at least 0.2, predicted sufficient, and source-verified
+positive fixed-pair margin contribution. The human-sufficiency oracle replaces
+the predicted-sufficiency gate with the held-out human label and is not
+deployable. Macro-F1 is computed over the three fixed classes and would be
+undefined if no reports were accepted. No configuration had zero accepted
+reports.
+
+**Table 5.** Natural gate operating points on the 201 annotated reports
+(44 human-insufficient, 157 human-sufficient).
+
+| Configuration | Accepted / rejected | Correct / errors | Coverage | Risk | Accepted macro-F1 | Insufficient rejected | Sufficient rejected |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Always predict | 201 / 0 | 129 / 72 | 1.0000 | 0.3582 | 0.6437 | 0/44 (0.00%) | 0/157 (0.00%) |
+| Margin only | 145 / 56 | 106 / 39 | 0.7214 | 0.2690 | 0.7323 | 21/44 (47.73%) | 35/157 (22.29%) |
+| Sufficiency only | 187 / 14 | 120 / 67 | 0.9303 | 0.3583 | 0.6419 | 8/44 (18.18%) | 6/157 (3.82%) |
+| Evidence contribution only | 195 / 6 | 125 / 70 | 0.9701 | 0.3590 | 0.6431 | 1/44 (2.27%) | 5/157 (3.18%) |
+| Margin + sufficiency | 136 / 65 | 100 / 36 | 0.6766 | 0.2647 | 0.7351 | 26/44 (59.09%) | 39/157 (24.84%) |
+| Margin + evidence contribution | 142 / 59 | 103 / 39 | 0.7065 | 0.2746 | 0.7266 | 21/44 (47.73%) | 38/157 (24.20%) |
+| Sufficiency + evidence contribution | 181 / 20 | 116 / 65 | 0.9005 | 0.3591 | 0.6410 | 9/44 (20.45%) | 11/157 (7.01%) |
+| Complete EGDA | 133 / 68 | 97 / 36 | 0.6617 | 0.2707 | 0.7291 | 26/44 (59.09%) | 42/157 (26.75%) |
+| Human-sufficiency oracle | 119 / 82 | 95 / 24 | 0.5920 | 0.2017 | 0.7983 | 44/44 (100.00%) | 38/157 (24.20%) |
+
+Each condition changes natural acceptance. Omitting the margin gate from the
+complete policy adds 48 diagnoses, omitting predicted sufficiency adds 9, and
+omitting evidence contribution adds 3. None is redundant at the natural
+thresholded operating point.
+
+Matched-coverage ranking was specified before interpreting these results.
+For each configuration, gate-passing reports rank first, then original margin
+descending, then URL ascending. Always-predict has no failed gates and is
+ranked by margin and URL. Each row selects exactly 133/201 reports. This is a
+ranking comparison, not the natural gate policy and not threshold tuning.
+
+**Table 6.** Paired project-cluster risk differences versus complete EGDA.
+The first interval compares natural operating points. The second compares
+the predefined 133-report selections. Positive values indicate higher risk
+for the named configuration.
+
+| Configuration | Natural risk difference (95% CI) | Matched-133 risk difference (95% CI) |
+|---|---:|---:|
+| Always predict | +0.0875 [0.0418, 0.1422] | -0.0075 [-0.0396, 0.0328] |
+| Margin only | -0.0017 [-0.0203, 0.0221] | -0.0075 [-0.0396, 0.0328] |
+| Sufficiency only | +0.0876 [0.0454, 0.1380] | -0.0150 [-0.0305, 0.0000] |
+| Evidence contribution only | +0.0883 [0.0410, 0.1450] | -0.0075 [-0.0394, 0.0325] |
+| Margin + sufficiency | -0.0060 [-0.0139, 0.0000] | -0.0150 [-0.0305, 0.0000] |
+| Margin + evidence contribution | +0.0040 [-0.0139, 0.0280] | -0.0075 [-0.0394, 0.0325] |
+| Sufficiency + evidence contribution | +0.0884 [0.0451, 0.1414] | 0.0000 [0.0000, 0.0000] |
+| Human-sufficiency oracle | -0.0690 [-0.1176, -0.0318] | -0.0301 [-0.0601, -0.0016] |
+
+Intervals use paired percentile project-cluster bootstrap resampling with
+5,000 draws and seed 42. The oracle has different natural coverage from EGDA.
+At matched coverage, its ranking includes 14 reports that fail the oracle
+gate to reach 133, so that comparison is not an operating policy. The
+sufficiency-plus-evidence and complete EGDA matched selections are identical
+at 133, although the margin gate changes the natural accepted set.
+
+The human-sufficiency oracle accepts 119 reports at its natural operating
+point, rejects all 44 human-insufficient reports, and has risk 0.2017. Its
+lower risk is an exploratory oracle comparison, not evidence that a
+deployable system can use human labels.
+
+## Supplementary oracle comparison with margin rankings
+
+These saved-output comparisons use the existing 201 annotated reports across
+47 projects. The natural human-sufficiency oracle applies the fixed margin,
+human-sufficiency, and source-verified positive fixed-pair contribution
+gates. Margin-only top-\(n\) selections rank by original margin descending
+and URL ascending.
+They match coverage but do not represent the oracle's natural gate policy.
+
+**Table 7.** Natural oracle versus margin-only top-119 selection.
+
+| Selection | Accepted | Correct | Incorrect | Coverage | Selective risk |
+|---|---:|---:|---:|---:|---:|
+| Natural human-sufficiency oracle | 119 | 95 | 24 | 0.5920 | 0.2017 |
+| Margin-only top-119 | 119 | 90 | 29 | 0.5920 | 0.2437 |
+
+The oracle-minus-margin risk difference was -0.042017 (paired project-cluster
+95% CI [-0.124798, +0.027851]). The interval includes zero.
+
+**Table 8.** Oracle-first ranking versus margin-only top-133 selection.
+
+| Selection | Accepted | Correct | Incorrect | Coverage | Selective risk |
+|---|---:|---:|---:|---:|---:|
+| Oracle gates first, then margin, top-133 | 133 | 101 | 32 | 0.6617 | 0.2406 |
+| Margin-only top-133 | 133 | 98 | 35 | 0.6617 | 0.2632 |
+
+The oracle-ranked-minus-margin risk difference was -0.022556 (paired
+project-cluster 95% CI [-0.058538, +0.004935]). The top-133 oracle ranking
+includes 14 reports that fail the natural oracle gates. Both comparisons use
+5,000 paired project-cluster percentile resamples with seed 42. Both intervals
+include zero. These are exploratory retrospective comparisons and do not
+establish that human sufficiency improves a deployable policy.
+
+The comparison tables, bootstrap outputs, source hashes, validation report,
+and reproduction guide are in the versioned
+[oracle-margin run](../../results/rq4_supplementary/egda_oracle_margin_comparison_v1/).
+The optional verification ZIP is excluded from Git by the existing `*.zip` rule.
+
+## Supplementary qualitative case review
+
+Four distinct reports were selected by deterministic criteria recorded in the
+run manifest. The detailed review includes public URLs, source offsets,
+selected excerpts, human references, fixed-pair margins, evidence-only
+predictions, sufficiency labels, and decision-gate outcomes. It is stored
+under ignored `local_only/egda_component_ablation_v1/` because it includes
+row-level human annotation content. The case-selection rules and aggregate
+results are in the versioned public run. The review draft is not approved for
+publication.
+
 ## Publication figure and table inventory
 
 | Item | Location | Manuscript preparation note |
@@ -199,11 +314,12 @@ workflow.
 
 | Artifact | Record |
 |---|---|
-| Aggregate run record | [summary](../../results/rq4b/egda_v1/summary.json) and [manifest](../../results/rq4b/egda_v1/manifest.json) |
-| Public per-report predictions | [public_predictions.csv](../../results/rq4b/egda_v1/public_predictions.csv) and [release manifest](../../results/rq4b/egda_v1/public_release_manifest.json) |
-| Saved-output and policy audit | [egda_audit_v1](../../results/rq4b/egda_audit_v1/) |
-| Model-refit comparison | [egda_refit_v1](../../results/rq4b/egda_refit_v1/) |
-| Findings | [F-029](FINDINGS_REGISTER.md#f-029--evidence-guided-diagnostic-agent-egda-verified-new-run), [F-030](FINDINGS_REGISTER.md#f-030--egda-saved-output-verification-and-matched-coverage-verified) |
+| Aggregate run record | [EGDA summary copy](../../results/rq4_supplementary/egda_component_ablation_v1/inputs/core_egda_summary.json), [manifest](../../results/rq4_supplementary/egda_component_ablation_v1/manifest.json), and [validation report](../../results/rq4_supplementary/egda_component_ablation_v1/validation_report.json) |
+| Public per-report predictions | [annotation-stripped export](../../results/rq4_supplementary/egda_component_ablation_v1/inputs/public_predictions.csv) and [release manifest](../../results/rq4_supplementary/egda_component_ablation_v1/public_release_manifest.json) |
+| Saved-output and policy audit | [aggregate audit summary](../../results/rq4_supplementary/egda_component_ablation_v1/inputs/core_egda_audit_summary.json) |
+| Model-refit comparison | Local-only source record, excluded from the public verification bundle |
+| Oracle-versus-margin results | [policy metrics](../../results/rq4_supplementary/egda_oracle_margin_comparison_v1/oracle_margin_policy_metrics.csv), [paired bootstrap](../../results/rq4_supplementary/egda_oracle_margin_comparison_v1/paired_project_bootstrap.csv), [run guide](../../results/rq4_supplementary/egda_oracle_margin_comparison_v1/README.md), and [manifest](../../results/rq4_supplementary/egda_oracle_margin_comparison_v1/manifest.json). The optional verification ZIP is excluded from Git. |
+| Findings | [Findings register, F-029–F-034](FINDINGS_REGISTER.md) |
 | Artifact index | [ARTIFACT_INDEX.csv](../../results/ARTIFACT_INDEX.csv) |
 
 The run manifests register hashes for the frozen gold data, canonical folds,

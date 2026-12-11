@@ -1,0 +1,17 @@
+{
+  "validation_status": "passed",
+  "cohort_reports": 201,
+  "projects": 47,
+  "natural_oracle_accepts": 119,
+  "margin_only_top_119_reports": 119,
+  "oracle_ranked_top_133_reports": 133,
+  "margin_only_top_133_reports": 133,
+  "margin_only_top_119_failing_oracle_gates": 20,
+  "oracle_ranked_top_133_failing_oracle_gates": 14,
+  "all_predictions_match_frozen_gold": true,
+  "registered_egda_hashes_verified": true,
+  "model_fit_or_inference_performed": false,
+  "annotations_in_public_outputs": false,
+  "bootstrap_draws": 5000,
+  "bootstrap_seed": 42
+}

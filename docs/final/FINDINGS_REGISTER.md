@@ -2,7 +2,7 @@
 
 **Project:** Root-Cause Triage of Bug Reports: Field Contribution and Selective Abstention
 
-**Version:** 2.10 | **Last updated:** 2026-12-10
+**Version:** 2.12 | **Last updated:** 2026-12-11
 
 **Repository path:** `docs/final/FINDINGS_REGISTER.md`
 
@@ -434,7 +434,7 @@ does not establish independence from every lexical signal.
 
 ### F-029 — Evidence-Guided Diagnostic Agent (EGDA) [Verified new run]
 
-The [deterministic EGDA run](../../results/rq4b/egda_v1/)
+The [public deterministic EGDA run](../../results/rq4_supplementary/egda_component_ablation_v1/)
 fits a unigram/bigram TF-IDF and LinearSVC classifier on each canonical
 outer-training project set. A separate TF-IDF and class-balanced logistic
 sufficiency model uses only training-project human annotations. Inputs are
@@ -484,7 +484,7 @@ Recorded CPU inference latency summed to 8.870495 seconds, with a median of
 
 ### F-030 — EGDA saved-output verification and matched coverage [Verified]
 
-The [saved-output audit](../../results/rq4b/egda_audit_v1/)
+The [released aggregate saved-output audit](../../results/rq4_supplementary/egda_component_ablation_v1/inputs/core_egda_audit_summary.json)
 uses the original 201 held-out annotated reports without refitting. Always
 predicting yields 129/201 correct (accuracy 0.641791, macro-F1 0.643699).
 Descending classification margin, with URL-ascending ties, accepts 133:
@@ -524,10 +524,9 @@ median 11/4 total candidate units, 44/55 represented projects and class counts
 48/47/57 versus 74/74/69 for concurrency/memory/semantic. The original
 152-report matched contrast remains conditional on that cohort. The median
 nearest same-field length gap is 6 characters for matched reports versus
-64 for the 102 unmatched reports with same-field alternatives. Full
-[project](../../results/rq4b/egda_audit_v1/random_control_projects.csv)
-and [class](../../results/rq4b/egda_audit_v1/random_control_classes.csv)
-counts are preserved.
+64 for the 102 unmatched reports with same-field alternatives. Detailed
+project- and class-level breakdowns remain in ignored local outputs and are
+not part of the public verification bundle.
 
 All 201 human evidence references are nonempty, 198 are uniquely locatable,
 three ambiguous and none unlocatable. The eligible set includes 154
@@ -540,21 +539,120 @@ Random spans have the same character budget as selected spans, first units
 are shorter in 114/198 cases. These are human-reference overlap measures,
 not independent proof of software causality.
 
-The [refit record](../../results/rq4b/egda_refit_v1/) documents the
-independently reproduced saved outputs and their comparison boundaries.
+The separate refit verification remains local and is excluded from the public
+verification bundle. It documents the independently reproduced saved outputs
+and their comparison boundaries.
 Original sufficiency decision scores and probabilities were not saved.
 Controller-specific clarification behavior and LLM performance are not part
 of these findings.
+
+### F-031 — RQ2 human-sufficiency oracle [Verified supplied run]
+
+The versioned [oracle run](../../results/rq2/runs/rq2_sufficiency_oracle_v1/)
+uses the saved 201-report, 47-project OOF subset. All five AURCs and all four
+paired project-cluster comparisons were reproduced from the supplied source
+script and outputs. The run uses 5,000 percentile project-cluster resamples,
+seed 42, and URL-ascending tie-breaking. Human sufficiency is an exploratory
+oracle unavailable at inference.
+
+The AURCs for confidence, predicted sufficiency, confidence × predicted
+sufficiency, human-sufficient then confidence, and confidence × human
+sufficiency are 0.089718, 0.183121, 0.097833, 0.094653, and 0.092450.
+The three AURC contrasts against confidence are +0.004934
+([-0.017349, +0.021581]), +0.002731 ([-0.023000, +0.021137]), and +0.008115
+([-0.011371, +0.025870]) for human-sufficient then confidence, confidence ×
+human sufficiency, and confidence × predicted sufficiency, respectively.
+Human-sufficient gate risk minus confidence top-157 risk is +0.025478
+([-0.038097, +0.068066]). These intervals include zero. The oracle rankings
+do not improve AURC over confidence.
+
+The raw source input hash is
+`d1aea03d7963fe7b4fd554383fbd1f0be8d46047f4a2c8ecace6f8c9ccf2cab6`.
+After CRLF-to-LF normalization, its hash
+`2f70ddd73386820c08ce0b86eed9c3385d20d80f6db19224723331a550a24a19`
+matches the supplied manifest. The supplied result bytes were preserved.
+The local Windows replay matched numerical output contents after line-ending
+normalization. This run has separate provenance from F-007 and does not
+replace its original bootstrap results.
+
+### F-032 — EGDA component ablation [Verified exploratory saved-output analysis]
+
+The [versioned run](../../results/rq4_supplementary/egda_component_ablation_v1/)
+uses existing saved predictions and annotations for 201 reports across 47
+projects. It does not refit a model or execute inference. At the fixed natural
+thresholds, always-predict accepts 201/201 with risk 0.358209. Margin-only
+accepts 145/201 with risk 0.268966. Sufficiency-only accepts 187/201 with
+risk 0.358289. Evidence-contribution-only accepts 195/201 with risk 0.358974.
+The combined margin-plus-sufficiency, margin-plus-evidence, and
+sufficiency-plus-evidence policies accept 136, 142, and 181 reports with
+risks 0.264706, 0.274648, and 0.359116. Complete EGDA accepts 133/201 with
+97 correct, 36 errors, risk 0.270677, and accepted macro-F1 0.729075.
+
+All three gates affect natural acceptance. Omitting margin, predicted
+sufficiency, or evidence contribution adds 48, 9, or 3 accepted reports.
+None is redundant at the natural operating point. Each matched-coverage
+ranking selects 133 reports using gate pass first, original margin descending,
+and URL ascending. Margin-only risk is 0.263158 versus EGDA risk 0.270677,
+for a difference of -0.007519 (paired project-cluster 95% CI
+[-0.039631, +0.032807]). The confidence interval does not establish an
+improvement.
+
+Replacing predicted sufficiency with human sufficiency accepts 119 reports,
+with 95 correct, 24 errors, risk 0.201681, and accepted macro-F1 0.798308.
+This oracle rejects all 44 human-insufficient cases at the natural operating
+point, but is unavailable in deployment. At matched coverage, its risk
+difference from EGDA is -0.030075 ([-0.060050, -0.001597]), with 14
+non-oracle-gate-passing cases selected to reach 133. This is exploratory and
+not an operational-policy estimate. Paired project-cluster intervals use
+5,000 resamples with seed 42. The full tables, source hashes, validation
+report, and public prediction export are in the run directory. The optional
+annotation-excluding verification ZIP is excluded from Git by the existing
+`*.zip` rule.
+
+### F-033 — EGDA qualitative case review [Verified deterministic selection]
+
+Four distinct reports were selected by recorded deterministic criteria from
+the saved predictions and existing annotations. The cases include a correct
+accepted prediction with maximum human-span overlap, a correct accepted
+prediction with zero overlap and positive fixed-pair contribution, an
+incorrect accepted prediction with high margin and positive contribution,
+and a human-insufficient report clarified because its predicted-sufficiency
+gate failed. The examples distinguish correctness, model-relative
+contribution, human-reference overlap, and selective decisions. They are
+purposive illustrations, not a representative sample or additional human
+judgments. Case URLs, excerpts, offsets, and row-level annotation references
+remain in ignored `local_only/egda_component_ablation_v1/` for team review.
+
+### F-034 — EGDA human-sufficiency oracle versus margin ranking [Verified exploratory saved-output comparison]
+
+The [versioned comparison](../../results/rq4_supplementary/egda_oracle_margin_comparison_v1/)
+uses the existing 201 annotated reports across 47 projects. The natural
+human-sufficiency oracle applies the fixed margin, human-sufficiency, and
+source-verified positive fixed-pair contribution gates. It accepts 119/201
+reports, with 95 correct, 24 errors, and risk 0.201681. Margin-only
+top-119, ranked by original margin descending and URL ascending, has 90
+correct, 29 errors, and risk 0.243697. Oracle-minus-margin risk difference
+is -0.042017 (paired project-cluster 95% CI [-0.124798, +0.027851]).
+
+At matched 133-report coverage, ranking oracle-gate-passing reports first,
+then by original margin and URL, selects 101 correct and 32 incorrect
+predictions, risk 0.240602. Margin-only top-133 has 98 correct, 35 errors,
+and risk 0.263158. Oracle-ranked-minus-margin risk difference is -0.022556
+(95% CI [-0.058538, +0.004935]). The oracle-first ranking adds 14 reports
+that fail the natural oracle gates. Both intervals include zero. Each uses
+5,000 paired project-cluster percentile resamples with seed 42. These are
+exploratory comparisons, not evidence that human labels can improve a
+deployable policy.
 
 ## 6. Evaluation Records and Review Materials
 
 | Study | Findings | Main record |
 |---|---|---|
 | RQ1 — field construction and keyword sensitivity | F-003–F-006, F-014, F-019, F-024, F-028 | [RQ3 results](RQ3_RESULTS.md) |
-| RQ2 — sufficiency and selective prediction | F-007–F-008, F-026 (context) | [RQ2 results](RQ2_RESULTS.md) |
+| RQ2 — sufficiency and selective prediction | F-007–F-008, F-026 (context), F-031 (exploratory oracle) | [RQ2 results](RQ2_RESULTS.md) |
 | RQ3 — supervised, LLM, and error analysis | F-009–F-011, F-017–F-021, F-023–F-027 | [RQ3 results](RQ3_RESULTS.md) |
 | RQ4-A — information restoration | F-012, F-022 | [Integrated RQ4 results](RQ4_README.md) |
-| RQ4-B — Evidence-Guided Diagnostic Agent | F-029–F-030 | [Detailed RQ4-B results](RQ4B_RESULTS.md) |
+| RQ4-B — Evidence-Guided Diagnostic Agent | F-029–F-030, F-032–F-034 (exploratory) | [Detailed RQ4-B results](RQ4B_RESULTS.md) |
 | Wrong-description generation feasibility | F-025 | [Aggregate closure record](../../results/review_samples/repair_v1/wrong_description_pilots/closure_summary.json) |
 | Archived-report review and evaluation-cohort sensitivity | F-027 | [Contamination review](CONTAMINATION_RISKS.md) |
 
@@ -572,7 +670,9 @@ public analysis contains aggregate outputs and source hashes.
    sample showed a 0.153 observed insufficient-minus-sufficient error-rate
    difference (95% project CI [-0.022, 0.382]). Confidence × sufficiency did
    not improve AURC over confidence (difference -0.0081, 95% CI
-   [-0.0255, 0.0106]). The interval includes zero.
+   [-0.0255, 0.0106]). The interval includes zero. A separate exploratory
+   human-sufficiency oracle analysis also found no AURC improvement over
+   confidence, see F-031.
 3. **RQ3 — Model comparison.** SetFit had the highest macro-F1 in the
    descriptive normal-condition table (0.7944, full view). Matched Qwen3
    three-shot minus zero-shot macro-F1 was -0.009647 (95% CI
@@ -591,7 +691,13 @@ public analysis contains aggregate outputs and source hashes.
    At 133/201 coverage, EGDA risk was 0.270677 versus 0.263158 for margin-only
    selection (difference +0.007519, 95% CI [-0.032807, +0.039631]). This does
    not establish improved selective performance. Human-span alignment does
-   not verify software causality.
+   not verify software causality. Supplementary component ablations and a
+   non-deployable human-sufficiency oracle are in F-032. Four purposively
+   selected cases in F-033 illustrate the distinction among correctness,
+   model-relative contribution, human evidence overlap, and selective action.
+   F-034 compares the natural oracle with margin-only top-119 and compares
+   oracle-first ranking with margin-only top-133. Both risk intervals include
+   zero.
 6. **Cross-cutting reviewer evidence.** Independent coding of sampled Qwen3
    errors showed 66% raw agreement (κ=0.548), both reviewers assigned
    insufficient evidence or category ambiguity to 21/50 reports. These are
@@ -621,6 +727,8 @@ public analysis contains aggregate outputs and source hashes.
 | 2026-12-09 | 2.8 | Added F-030 for saved-output coverage, evidence, reference-alignment and random-control audits, recorded the separately authorized CPU fold-model refit and unavailable original sufficiency scores. Prepared targeted Qwen clarification without LLM execution or changes to F-029 outputs. |
 | 2026-12-10 | 2.9 | Reconciled RQ4-A and RQ4-B across the research summaries, preserved F-013's earlier scope as historical provenance, added F-029/F-030 to manuscript findings, and removed obsolete pending-work references. No experiments or model inference were performed. |
 | 2026-12-10 | 2.10 | Integrated EGDA architecture and results, verified margin-only AURC and latency, added an annotation-stripped public prediction export while keeping row-level annotation outputs ignored, and linked the run in the artifact index. Recomputed metrics from saved predictions and verified all 28 registered RQ4-A hashes, no model training or inference was performed. |
+| 2026-12-11 | 2.11 | Added F-031 for the independently supplied RQ2 human-sufficiency oracle outputs and recorded the normalized input-hash check without rewriting the frozen source. Added F-032 and F-033 for saved-output EGDA component ablations and deterministic case selection. Preserved original results and local-only annotation details. No model fitting or inference was performed. |
+| 2026-12-11 | 2.12 | Added F-034 for natural and matched-coverage EGDA oracle-versus-margin comparisons with paired project-cluster intervals. Updated publication links to use the public supplementary copies while retaining annotation, refit, and granular audit files as local-only. Preserved registered EGDA and RQ2 outputs. No model fitting or inference was performed. |
 
 ### Template for subsequent updates
 

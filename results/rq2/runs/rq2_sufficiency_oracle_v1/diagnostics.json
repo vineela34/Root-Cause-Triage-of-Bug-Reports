@@ -1,0 +1,15 @@
+{
+  "reports": 201,
+  "projects": 47,
+  "errors": 49,
+  "errors_on_human_insufficient": 16,
+  "human_sufficient_gate": {
+    "accepted": 157,
+    "errors": 33,
+    "risk": 0.21019108280254772,
+    "confidence_topk_risk": 0.18471337579617833
+  },
+  "roc_auc_confidence_for_human_sufficiency": 0.6795020266357846,
+  "roc_auc_predicted_sufficiency_for_human_sufficiency": 0.7940069484655473,
+  "roc_auc_human_sufficiency_for_correctness": 0.5711600429645542
+}

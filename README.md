@@ -171,6 +171,37 @@ Across the four questions, the study contributes:
 
 These are empirical contributions using established model and statistical methods.
 
+## Supplementary exploratory analyses
+
+The supplied [RQ2 human-sufficiency oracle run](results/rq2/runs/rq2_sufficiency_oracle_v1/README.md)
+adds five AURC rankings and four paired project-cluster comparisons on the
+existing 201-report OOF cohort. Neither human-oracle ranking improved AURC
+over confidence, and the intervals include zero. Human sufficiency is not
+available to a deployed prediction policy.
+
+The [EGDA component-ablation run](results/rq4_supplementary/egda_component_ablation_v1/RUN_README.md)
+uses saved predictions and annotations only. At natural thresholds, the full
+policy diagnoses 133/201 reports at risk 0.2707. Margin-only accepts 145/201
+at risk 0.2690. At matched 133-report coverage, the saved risk difference
+between EGDA and margin ranking remains +0.0075 (95% project-cluster CI
+[-0.0328, +0.0396]). The human-sufficiency oracle accepts 119/201 at risk
+0.2017, but uses unavailable human labels and is not deployable.
+
+The RQ4-B gates each change the natural acceptance set. Removing the margin,
+sufficiency, or evidence-contribution gate adds 48, 9, or 3 reports to the
+full policy, respectively. The four-case review draft stays in ignored
+`local_only/` because it includes report excerpts and row-level human
+evidence references.
+
+The [oracle-versus-margin comparison](results/rq4_supplementary/egda_oracle_margin_comparison_v1/README.md)
+compares the natural 119-report human oracle with margin-only top-119
+(risk difference -0.0420, 95% project-cluster CI [-0.1248, +0.0279]).
+At ranked top-133 coverage, the oracle-first selection includes 14 reports
+that fail its gates and has a risk difference of -0.0226 versus margin-only
+top-133 (95% CI [-0.0585, +0.0049]). Both intervals include zero. These are
+exploratory saved-output comparisons, not deployable oracle performance.
+Details are recorded as F-034 in the [findings register](docs/final/FINDINGS_REGISTER.md).
+
 ## Reproducibility and Scope
 
 The [data notes](docs/final/DATA_NOTES.md), [findings register](docs/final/FINDINGS_REGISTER.md),

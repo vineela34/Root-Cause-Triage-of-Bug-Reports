@@ -1,0 +1,43 @@
+{
+  "n": 201,
+  "interpretation": "Outer-project-held-out predicted sufficiency against human labels; not the separate RQ2 embedding model.",
+  "accuracy": 0.7910447761194029,
+  "cohen_kappa": 0.1902934970266642,
+  "confusion_matrix_rows_human_columns_predicted_order_0_1": [
+    [
+      8,
+      36
+    ],
+    [
+      6,
+      151
+    ]
+  ],
+  "class_metrics": {
+    "insufficient": {
+      "precision": 0.5714285714285714,
+      "recall": 0.18181818181818182,
+      "f1-score": 0.27586206896551724,
+      "support": 44.0
+    },
+    "sufficient": {
+      "precision": 0.8074866310160428,
+      "recall": 0.9617834394904459,
+      "f1-score": 0.877906976744186,
+      "support": 157.0
+    },
+    "accuracy": 0.7910447761194029,
+    "macro avg": {
+      "precision": 0.689457601222307,
+      "recall": 0.5718008106543139,
+      "f1-score": 0.5768845228548516,
+      "support": 201.0
+    },
+    "weighted avg": {
+      "precision": 0.7558122299123177,
+      "recall": 0.7910447761194029,
+      "f1-score": 0.7461160516583084,
+      "support": 201.0
+    }
+  }
+}

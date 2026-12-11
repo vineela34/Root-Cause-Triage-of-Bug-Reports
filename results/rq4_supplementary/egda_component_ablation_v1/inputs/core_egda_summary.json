@@ -1,0 +1,77 @@
+{
+  "classification": {
+    "n": 369,
+    "macro_f1": 0.6546416546416546,
+    "weighted_f1": 0.654225028208768,
+    "mcc": 0.48080991612154345,
+    "accuracy": 0.6531165311653117
+  },
+  "inference_latency_seconds": {
+    "sum": 8.870495300012408,
+    "median": 0.022115899999334943
+  },
+  "policy_annotated": {
+    "n": 201,
+    "diagnoses": 133,
+    "clarifications": 68,
+    "coverage": 0.6616915422885572,
+    "selective_error": 0.2706766917293233,
+    "aurc": 0.2060726861151153,
+    "ranking": "diagnoses first, then margin descending; URL ascending breaks ties",
+    "clarification_template": "steps or minimal input and observed behavior"
+  },
+  "evidence": {
+    "eligible": 369,
+    "source_verified": 369,
+    "mean_selected_margin_drop": 0.3215482505927179,
+    "retained_original_prediction": 360,
+    "random_control_matched": 152,
+    "random_control_unmatched": 217,
+    "selected_minus_random_drop": {
+      "n": 152,
+      "projects": 44,
+      "mean": 0.27675286187396797,
+      "ci_low": 0.23651050678150826,
+      "ci_high": 0.31980392041374756,
+      "draws": 5000,
+      "seed": 42
+    }
+  },
+  "human_alignment": {
+    "annotated": 201,
+    "status_counts": {
+      "unique_whitespace_normalized": 198,
+      "ambiguous": 3
+    },
+    "eligible": 198,
+    "mean_metrics": {
+      "selected_precision": 0.2222725161762532,
+      "selected_recall": 0.30554364898955155,
+      "selected_f1": 0.23424316218731703,
+      "random_precision": 0.2541482932534639,
+      "random_recall": 0.31103490624444924,
+      "random_f1": 0.244084735943075,
+      "first_precision": 0.14256574402516325,
+      "first_recall": 0.11955975848115963,
+      "first_f1": 0.1197899637559854
+    },
+    "selected_minus_random_f1": {
+      "n": 198,
+      "projects": 46,
+      "mean": -0.009841573755757954,
+      "ci_low": -0.060880532365213826,
+      "ci_high": 0.0425977550923549,
+      "draws": 5000,
+      "seed": 42
+    },
+    "selected_minus_first_f1": {
+      "n": 198,
+      "projects": 46,
+      "mean": 0.11445319843133166,
+      "ci_low": 0.0576397425384022,
+      "ci_high": 0.16421155739074345,
+      "draws": 5000,
+      "seed": 42
+    }
+  }
+}

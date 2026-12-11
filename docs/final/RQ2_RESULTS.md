@@ -116,6 +116,48 @@ insufficient-minus-sufficient error-rate difference is +0.162338
 ([-0.016689, +0.394376]). The original 201-report results remain primary,
 removing evaluation rows does not remove potential training exposure.
 
+## Supplementary human-sufficiency oracle analysis
+
+The versioned [oracle run](../../results/rq2/runs/rq2_sufficiency_oracle_v1/)
+is a separate exploratory post-hoc analysis of the same 201 reports and 47
+projects. It uses saved OOF predictions and labels only. Human sufficiency is
+an oracle unavailable at inference, not a deployable policy. URL-ascending
+tie-breaking was used for every ranking.
+
+| Ranking | AURC |
+|---|---:|
+| Confidence | 0.089718 |
+| Predicted sufficiency | 0.183121 |
+| Confidence × predicted sufficiency | 0.097833 |
+| Human-sufficient first, then confidence | 0.094653 |
+| Confidence × human sufficiency | 0.092450 |
+
+| Paired contrast | Difference | Project-cluster 95% CI |
+|---|---:|---:|
+| Human-sufficient first, then confidence minus confidence AURC | +0.004934 | [-0.017349, +0.021581] |
+| Confidence × human sufficiency minus confidence AURC | +0.002731 | [-0.023000, +0.021137] |
+| Confidence × predicted sufficiency minus confidence AURC | +0.008115 | [-0.011371, +0.025870] |
+| Human-sufficient gate risk minus confidence top-157 risk | +0.025478 | [-0.038097, +0.068066] |
+
+The bootstrap used 5,000 project-cluster percentile replicates with seed 42.
+The oracle gate accepts the 157 human-sufficient reports at risk 0.210191,
+compared with confidence-ranked risk 0.184713 at the same coverage. Confidence
+had ROC-AUC 0.679502 and model-predicted sufficiency had ROC-AUC 0.794007 for
+human sufficiency. Human sufficiency had ROC-AUC 0.571160 for root-cause
+correctness. The oracle rankings did not improve AURC over confidence, and
+the intervals include zero.
+
+This run retains its own bootstrap provenance. Its
+confidence-times-predicted-sufficiency contrast is reported in the reverse
+direction from the original confidence-minus-combined contrast above. The
+point estimate changes sign as expected, while the interval differs because
+the supplied analysis uses a separate bootstrap implementation and 5,000
+replicates. The original RQ2 outputs and uncertainty estimates are unchanged.
+The source input's LF-normalized SHA-256 matches the supplied manifest. No
+frozen source file was rewritten.
+EGDA-specific human-sufficiency oracle comparisons against margin-ranked
+selections are documented separately in the [RQ4-B results](RQ4B_RESULTS.md).
+
 ## Evidence-span and truncation audit
 
 The instantiated encoder reports `max_seq_length=256`, the tokenizer reports

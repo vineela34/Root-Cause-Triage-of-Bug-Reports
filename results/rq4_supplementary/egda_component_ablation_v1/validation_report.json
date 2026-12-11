@@ -1,0 +1,17 @@
+{
+  "validation_status": "passed",
+  "rows": 201,
+  "projects": 47,
+  "annotated_reports": 201,
+  "human_insufficient": 44,
+  "human_sufficient": 157,
+  "saved_complete_egda_decisions_match_gate_reconstruction": true,
+  "registered_egda_input_and_output_hashes_verified": true,
+  "public_prediction_rows_match_frozen_gold": true,
+  "annotation_source_fields_match_frozen_gold": true,
+  "predictions_unchanged": true,
+  "model_fit_or_inference_performed": false,
+  "private_annotation_values_written_to_public_output": false,
+  "full_case_analysis_local_only": true,
+  "matched_coverage_count": 133
+}

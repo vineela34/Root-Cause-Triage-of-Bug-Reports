@@ -1,0 +1,5 @@
+contrast,estimate,ci95_low,ci95_high
+ORACLE_human_sufficient_then_confidence minus confidence (AURC),0.004934376766152368,-0.017349169489926614,0.021580524325345542
+ORACLE_confidence_x_human_sufficiency minus confidence (AURC),0.002731141468572479,-0.023000417338374095,0.021137203998717713
+confidence_x_predicted_sufficiency minus confidence (AURC),0.008114980559735127,-0.011371082908818927,0.02587037847577283
+ORACLE accept human-sufficient minus confidence top-k risk (k=157),0.025477707006369393,-0.038097055616139616,0.06806580199904799

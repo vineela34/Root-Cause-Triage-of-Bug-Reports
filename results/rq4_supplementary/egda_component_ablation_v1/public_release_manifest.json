@@ -1,0 +1,26 @@
+{
+  "source": "results/rq4b/egda_v1/public_predictions.csv",
+  "source_sha256": "9eae1ab613c5dd19fc233586486df1292909ba563fa2f0c1e3ab0837e93d5d4b",
+  "public_copy": "inputs/public_predictions.csv",
+  "public_copy_sha256": "9eae1ab613c5dd19fc233586486df1292909ba563fa2f0c1e3ab0837e93d5d4b",
+  "rows": 369,
+  "human_annotation_columns_included": false,
+  "aggregate_inputs": {
+    "core_egda_summary.json": {
+      "source": "results/rq4b/egda_v1/summary.json",
+      "sha256": "61c29c7cdbcf05d82c65f5b7a41b84c0eb7bc9002ed1d6b0d64062b40382b950"
+    },
+    "core_sufficiency_metrics.json": {
+      "source": "results/rq4b/egda_v1/sufficiency_metrics.json",
+      "sha256": "1d58313126eea171b73e9bf9fad9278e4aa4535003b89e574befab917516c422"
+    },
+    "core_statistical_comparisons.csv": {
+      "source": "results/rq4b/egda_v1/statistical_comparisons.csv",
+      "sha256": "a094f88c4498fb58245b21f8602fc997c4193b46e75c9204c414f005708146df"
+    },
+    "core_egda_audit_summary.json": {
+      "source": "results/rq4b/egda_audit_v1/audit_summary.json",
+      "sha256": "711fe473007e42ac9f5e2d35c6230d7cc0a1c1d3781bbb0857c6b480fee0c8a2"
+    }
+  }
+}

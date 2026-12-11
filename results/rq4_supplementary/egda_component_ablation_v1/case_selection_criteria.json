@@ -1,0 +1,10 @@
+{
+  "selection_criteria": {
+    "A": "Correct accepted prediction with maximum uniquely locatable human evidence overlap. Tie-break by URL ascending.",
+    "B": "Correct accepted prediction with minimum uniquely locatable human overlap among positive-contribution cases, then larger contribution, margin, and URL ascending.",
+    "C": "Incorrect accepted prediction with the largest original margin among positive-contribution cases. Tie-break by URL ascending.",
+    "D": "Human-insufficient abstention requesting clarification with the most model gates passed, then largest original margin and URL ascending."
+  },
+  "case_details_location": "local_only/egda_component_ablation_v1/",
+  "private_annotation_values_included": false
+}
